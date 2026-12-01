@@ -807,16 +807,16 @@ function CasosList() {
       url: '#',
     },
     {
-      tag: 'Restaurante & Brunch',
-      title: 'Mamboreta Coffee',
-      desc: 'SPA interactivo con menú, reservaciones y animaciones',
-      url: '#',
+      tag: 'Implementación SaaS',
+      title: 'Bigote Rojo',
+      desc: 'Agenda, contacto y experiencia de marca sobre Axionix Core',
+      url: 'https://bigote-rojo.vercel.app',
     },
     {
       tag: 'Bar & Bebidas',
       title: 'Clamatos JJ',
       desc: 'SPA con carrito, LocalStorage y datos reales de productos',
-      url: '#',
+      url: 'https://clamatos-jj-eight.vercel.app',
     },
   ];
 
@@ -910,12 +910,6 @@ function Testimoniales() {
       role: 'Dueño, BR Studio Barbershop',
       text: 'La página quedó exactamente como la imaginé. Profesional, rápida y con reservas automáticas por WhatsApp.',
     },
-    {
-      initials: 'MC',
-      name: 'Ana Lucía Torres',
-      role: 'Gerente, Mamboreta Coffee',
-      text: 'Nuestros clientes ahora pueden ver el menú y reservar desde su celular. Axionix lo hizo simple y elegante.',
-    },
   ];
 
   return (
@@ -937,7 +931,7 @@ function Testimoniales() {
       </div>
 
       <style>{`
-        .testimonials-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; }
+        .testimonials-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 20px; }
         @media (max-width: 900px) { .testimonials-grid { grid-template-columns: 1fr; } }
       `}</style>
     </section>
