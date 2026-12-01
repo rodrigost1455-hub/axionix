@@ -26,6 +26,8 @@ axionix/
 
 ├── Proyectos.html      # Portafolio y casos de éxito
 
+├── Energy.html         # Axionix Energy — paneles solares (instalación, reparación, mantenimiento)
+
 ├── app.jsx             # Componente principal / app React
 
 ├── pos.jsx             # Componente de la división POS
@@ -99,6 +101,7 @@ Luego abre `http://localhost:3000/index.html` en tu navegador.
 | `/index.html` | Landing page — presentación del producto |
 | `/POS.html` | Página de Axionix POINT POS |
 | `/Proyectos.html` | Portafolio y casos de éxito |
+| `/Energy.html` (`/energy`) | Axionix Energy — energía solar, misión y visión |
 
 ---
 

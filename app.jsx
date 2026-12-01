@@ -59,6 +59,7 @@ function Navbar() {
     { id: 'plataforma', label: 'Plataforma', href: '#plataforma' },
     { id: 'pos', label: 'POS', href: 'POS.html' },
     { id: 'flowmind', label: 'FlowMind', href: 'FlowMind.html', badge: true },
+    { id: 'energy', label: 'Energy', href: 'Energy.html', badge: true },
     { id: 'proyectos', label: 'Proyectos', href: 'Proyectos.html' },
     { id: 'contacto', label: 'Contacto', href: '#contacto' },
   ];
@@ -932,6 +933,7 @@ function Footer() {
     { label: 'Plataforma', href: '#plataforma' },
     { label: 'POS', href: 'POS.html' },
     { label: 'FlowMind', href: 'FlowMind.html' },
+    { label: 'Energy', href: 'Energy.html' },
     { label: 'Proyectos', href: 'Proyectos.html' },
     { label: 'Contacto', href: '#contacto' },
   ];
