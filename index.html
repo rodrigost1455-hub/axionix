@@ -3,6 +3,7 @@
 <head>
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1" />
+<link rel="icon" type="image/png" href="assets/axionix-mark.png" />
 <title>Axionix — Automatiza y escala tu negocio</title>
 <link rel="preconnect" href="https://fonts.googleapis.com" />
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -122,18 +123,8 @@
   .nav-link.active { color: var(--accent); }
 
   /* Logo mark */
-  .logo-mark {
-    width: 28px; height: 28px; border-radius: 7px;
-    background: linear-gradient(135deg, var(--accent), var(--accent-2));
-    position: relative;
-    box-shadow: 0 0 16px -2px var(--accent-glow);
-  }
-  .logo-mark::after {
-    content: ""; position: absolute; inset: 6px;
-    background: var(--bg);
-    border-radius: 3px;
-    clip-path: polygon(0 100%, 50% 0, 100% 100%, 65% 100%, 50% 60%, 35% 100%);
-  }
+  .logo-mark { width: 40px; height: 32px; background: url(assets/axionix-mark.png) center / contain no-repeat; flex: none; filter: drop-shadow(0 0 10px rgba(34,211,238,0.35)); }
+  .logo-mark::after { content: none; }
 
   /* Bento */
   .bento { display: grid; grid-template-columns: 1.4fr 1fr 1fr; gap: 20px; }
