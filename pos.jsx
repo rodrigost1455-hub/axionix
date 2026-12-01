@@ -64,6 +64,7 @@ function Navbar() {
         <div style={{ display: 'flex', alignItems: 'center', gap: 4 }} className="hide-mobile">
           <a href="index.html" className="nav-link">Plataforma</a>
           <a href="#" className="nav-link active">POS</a>
+          <a href="Energy.html" className="nav-link">Energy</a>
           <a href="Proyectos.html" className="nav-link">Proyectos</a>
           <a href="#contacto" className="nav-link">Contacto</a>
         </div>

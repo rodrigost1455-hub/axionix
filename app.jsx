@@ -54,51 +54,76 @@ const Icon = {
 
 // ---------- Navbar ----------
 function Navbar() {
-  const [active, setActive] = useState('plataforma');
+  const [active, setActive] = useState('');
+  const [open, setOpen] = useState(false);
   const links = [
-    { id: 'plataforma', label: 'Plataforma', href: '#plataforma' },
+    { id: 'servicios', label: 'Servicios', href: '#servicios' },
     { id: 'pos', label: 'POS', href: 'POS.html' },
-    { id: 'flowmind', label: 'FlowMind', href: 'FlowMind.html', badge: true },
-    { id: 'energy', label: 'Energy', href: 'Energy.html', badge: true },
+    { id: 'flowmind', label: 'FlowMind', href: 'FlowMind.html', badge: 'NEW', color: '168,85,247' },
+    { id: 'energy', label: 'Energy', href: 'Energy.html', badge: 'NEW', color: '74,222,128' },
     { id: 'proyectos', label: 'Proyectos', href: 'Proyectos.html' },
     { id: 'contacto', label: 'Contacto', href: '#contacto' },
   ];
+  const badge = (l) => l.badge && (
+    <span className="mono" style={{
+      fontSize: 9, padding: '1px 5px', borderRadius: 4,
+      background: `rgba(${l.color},0.12)`,
+      border: `1px solid rgba(${l.color},0.35)`,
+      color: `rgb(${l.color})`, letterSpacing: '0.04em', lineHeight: '14px'
+    }}>{l.badge}</span>
+  );
   return (
     <nav className="nav">
       <div className="container" style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', height: 68 }}>
         <a href="#" style={{ display: 'flex', alignItems: 'center', gap: 10, textDecoration: 'none', color: 'var(--text)' }}>
           <div className="logo-mark" />
           <span style={{ fontWeight: 700, fontSize: 17, letterSpacing: '-0.01em' }}>AXIONIX</span>
-          <span className="mono" style={{ fontSize: 10, color: 'var(--text-faint)', border: '1px solid var(--line)', padding: '2px 6px', borderRadius: 4, marginLeft: 4 }}>v3.2</span>
+          <span className="mono hide-xs" style={{ fontSize: 10, color: 'var(--text-faint)', border: '1px solid var(--line)', padding: '2px 6px', borderRadius: 4, marginLeft: 4 }}>v3.2</span>
         </a>
         <div style={{ display: 'flex', alignItems: 'center', gap: 4 }} className="hide-mobile">
           {links.map(l => (
             <a key={l.id} href={l.href} className={`nav-link ${active === l.id ? 'active' : ''}`} onClick={() => setActive(l.id)}
               style={{ display: 'inline-flex', alignItems: 'center', gap: 6 }}>
-              {l.label}
-              {l.badge && (
-                <span className="mono" style={{
-                  fontSize: 9, padding: '1px 5px', borderRadius: 4,
-                  background: 'rgba(168,85,247,0.12)',
-                  border: '1px solid rgba(168,85,247,0.35)',
-                  color: '#a855f7', letterSpacing: '0.04em', lineHeight: '14px'
-                }}>NEW</span>
-              )}
+              {l.label}{badge(l)}
             </a>
           ))}
         </div>
         <div style={{ display: 'flex', alignItems: 'center', gap: 10 }}>
-          <a href="https://wa.me/526182562935" target="_blank" rel="noopener" className="btn btn-ghost" style={{ color: '#25D366', padding: '8px 12px', fontSize: 13 }}>
+          <a href="https://wa.me/526182562935" target="_blank" rel="noopener" aria-label="WhatsApp" className="btn btn-ghost" style={{ color: '#25D366', padding: '8px 12px', fontSize: 13 }}>
             <Icon.Whatsapp size={15} />
             <span className="mono hide-mobile">+52 618 256 2935</span>
           </a>
-          <a href="#login" className="btn btn-glow" style={{ padding: '9px 18px', fontSize: 13 }}>
+          <a href="#login" className="btn btn-glow hide-xs" style={{ padding: '9px 18px', fontSize: 13 }}>
+            <Icon.Lock size={13} /> Iniciar Sesión
+          </a>
+          <button className="menu-btn" aria-label={open ? 'Cerrar menú' : 'Abrir menú'} aria-expanded={open} onClick={() => setOpen(o => !o)}>
+            <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round">
+              {open ? <><line x1="5" y1="5" x2="19" y2="19"/><line x1="19" y1="5" x2="5" y2="19"/></> : <><line x1="3" y1="7" x2="21" y2="7"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="17" x2="21" y2="17"/></>}
+            </svg>
+          </button>
+        </div>
+      </div>
+      {open && (
+        <div className="mobile-menu">
+          {links.map(l => (
+            <a key={l.id} href={l.href} onClick={() => setOpen(false)}>
+              <span style={{ display: 'inline-flex', alignItems: 'center', gap: 8 }}>{l.label}{badge(l)}</span>
+              <Icon.Arrow size={14} />
+            </a>
+          ))}
+          <a href="#login" className="btn btn-glow" onClick={() => setOpen(false)} style={{ marginTop: 14, justifyContent: 'center' }}>
             <Icon.Lock size={13} /> Iniciar Sesión
           </a>
         </div>
-      </div>
+      )}
       <style>{`
-        @media (max-width: 780px) { .hide-mobile { display: none !important; } }
+        .menu-btn { display: none; background: transparent; border: 1px solid var(--line-strong); color: var(--text); width: 42px; height: 42px; border-radius: 10px; align-items: center; justify-content: center; cursor: pointer; }
+        .mobile-menu { position: absolute; top: 100%; left: 0; right: 0; padding: 12px 20px 24px; background: #05070d; border-bottom: 1px solid var(--line-strong); display: flex; flex-direction: column; box-shadow: 0 30px 60px -20px rgba(0,0,0,.8); }
+        .mobile-menu > a:not(.btn) { display: flex; justify-content: space-between; align-items: center; padding: 16px 4px; font-size: 18px; font-weight: 600; color: var(--text); text-decoration: none; border-bottom: 1px solid var(--line); }
+        .mobile-menu > a:not(.btn) svg { color: var(--accent); }
+        @media (min-width: 781px) { .mobile-menu { display: none; } }
+        @media (max-width: 780px) { .hide-mobile { display: none !important; } .menu-btn { display: inline-flex; } }
+        @media (max-width: 560px) { .hide-xs { display: none !important; } }
       `}</style>
     </nav>
   );
@@ -187,10 +212,10 @@ function Hero() {
                 Automatiza y <span className="gradient-text">escala</span> tu negocio con Axionix.
               </h1>
               <p style={{ fontSize: 18, color: 'var(--text-dim)', maxWidth: 520, marginBottom: 36 }}>
-                La plataforma empresarial y sistema de Punto de Venta (POS) en la nube. Diseñado para adaptarse a todo, desde comercios locales hasta operaciones corporativas.
+                El sistema operativo empresarial y plataforma de Punto de Venta (POS) en la nube, diseñado para negocios locales y empresas en crecimiento en México.
               </p>
               <div style={{ display: 'flex', gap: 12, flexWrap: 'wrap', marginBottom: 32 }}>
-                <a href="#plataforma" className="btn btn-primary" style={{ padding: '14px 22px', fontSize: 15 }}>
+                <a href="#servicios" className="btn btn-primary" style={{ padding: '14px 22px', fontSize: 15 }}>
                   Explorar Plataforma <Icon.Arrow size={15} />
                 </a>
                 <a href="POS.html" className="btn btn-outline" style={{ padding: '14px 22px', fontSize: 15 }}>
@@ -577,6 +602,115 @@ function EnterpriseVisual() {
         <text x="20" y="20" fill="#A78BFA" fontSize="9" fontFamily="JetBrains Mono" opacity="0.7">TRACTO_PARTES / ops.throughput</text>
       </svg>
     </div>
+  );
+}
+
+// ---------- Servicios ----------
+const SvcIcon = {
+  ai: (p) => <Icon.Whatsapp size={30} />,
+  inventory: () => <svg viewBox="0 0 24 24" width="30" height="30" fill="none" stroke="currentColor" strokeWidth="1.7" strokeLinecap="round" strokeLinejoin="round"><path d="M21 8 12 3 3 8v8l9 5 9-5z"/><path d="m3 8 9 5 9-5M12 13v8"/></svg>,
+  booking: () => <svg viewBox="0 0 24 24" width="30" height="30" fill="none" stroke="currentColor" strokeWidth="1.7" strokeLinecap="round" strokeLinejoin="round"><rect x="3.5" y="5" width="17" height="15.5" rx="3"/><path d="M3.5 10h17M8 3v4M16 3v4M8.5 14h2M13.5 14h2M8.5 17h2"/></svg>,
+  web: () => <svg viewBox="0 0 24 24" width="30" height="30" fill="none" stroke="currentColor" strokeWidth="1.7" strokeLinecap="round" strokeLinejoin="round"><rect x="3" y="4" width="18" height="12" rx="2"/><path d="M8 21h8M12 16v5"/></svg>,
+  pos: () => <svg viewBox="0 0 24 24" width="30" height="30" fill="none" stroke="currentColor" strokeWidth="1.7" strokeLinecap="round" strokeLinejoin="round"><rect x="5" y="3" width="14" height="18" rx="2"/><rect x="8" y="6" width="8" height="4" rx="1"/><path d="M8 14h2M12 14h2M8 17h2M12 17h2"/></svg>,
+  menu: () => <svg viewBox="0 0 24 24" width="30" height="30" fill="none" stroke="currentColor" strokeWidth="1.7" strokeLinecap="round" strokeLinejoin="round"><path d="M4 16a8 8 0 0 1 16 0"/><path d="M2 16h20v2.5H2zM12 8V6"/></svg>,
+  qr: () => <svg viewBox="0 0 24 24" width="30" height="30" fill="none" stroke="currentColor" strokeWidth="1.7" strokeLinecap="round" strokeLinejoin="round"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><path d="M14 14h3v3h-3zM20 14v.01M17 20h4M20 17v.01"/></svg>,
+  maps: () => <Icon.MapPin size={30} />,
+  energy: () => <svg viewBox="0 0 24 24" width="30" height="30" fill="none" stroke="currentColor" strokeWidth="1.7" strokeLinecap="round" strokeLinejoin="round"><circle cx="12" cy="12" r="4"/><path d="M12 2.5v2.5M12 19v2.5M2.5 12H5M19 12h2.5M5.3 5.3l1.8 1.8M16.9 16.9l1.8 1.8M5.3 18.7l1.8-1.8M16.9 7.1l1.8-1.8"/></svg>,
+};
+
+function wa(text) {
+  return 'https://wa.me/526182562935?text=' + encodeURIComponent('Hola, me interesa: ' + text);
+}
+
+function Servicios() {
+  const items = [
+    { icon: 'ai', color: '37,211,102', title: 'Agentes de IA para WhatsApp', desc: 'Atiende, cotiza, reserva y vende automáticamente con IA.', href: wa('Agentes de IA para WhatsApp') },
+    { icon: 'inventory', color: '99,140,255', title: 'Digitalización de inventario', desc: 'Controla tu inventario en la nube, con stock, alertas y reportes.', href: wa('Digitalización de inventario') },
+    { icon: 'booking', color: '34,211,238', title: 'Páginas web con reservaciones', desc: 'Permite a tus clientes reservar citas, mesas o servicios en línea.', href: wa('Páginas web con reservaciones') },
+    { icon: 'web', color: '34,211,238', title: 'Páginas web empresariales', desc: 'Sitios modernos, rápidos y optimizados para impulsar tu marca.', href: wa('Páginas web empresariales') },
+    { icon: 'pos', color: '99,140,255', title: 'Punto de venta (POS)', desc: 'Vende, cobra y gestiona tu negocio desde cualquier lugar.', href: 'POS.html' },
+    { icon: 'menu', color: '34,211,238', title: 'Menús digitales (sitio web)', desc: 'Muestra tu menú en línea, siempre actualizado y con tu propia marca.', href: wa('Menús digitales (sitio web)') },
+    { icon: 'qr', color: '34,211,238', title: 'Acceso al menú con NFC y QR', desc: 'Conecta a tus clientes con tu menú digital al instante.', href: wa('Acceso al menú con NFC y QR') },
+    { icon: 'maps', color: '248,113,113', title: 'Accesos directos a reseñas en Google Maps', desc: 'Facilita que tus clientes te recomienden y mejora tu reputación en línea.', href: wa('Accesos directos a reseñas en Google Maps') },
+    { icon: 'energy', color: '74,222,128', title: 'Axionix Energy', desc: 'Instalación, reparación y mantenimiento de paneles solares.', href: 'Energy.html', badge: 'Nuevo' },
+  ];
+  return (
+    <section id="servicios" style={{ padding: '24px 0 40px' }}>
+      <div className="container">
+        <div style={{ textAlign: 'center', maxWidth: 680, margin: '0 auto 40px' }}>
+          <h2>Servicios de Axionix</h2>
+          <p style={{ marginTop: 12, fontSize: 16 }}>Un ecosistema completo para operar, automatizar y hacer crecer tu negocio.</p>
+        </div>
+        <div className="svc-grid">
+          {items.map(it => {
+            const Ico = SvcIcon[it.icon];
+            const external = it.href.startsWith('http');
+            return (
+              <a key={it.title} href={it.href} className="svc-card" style={{ '--c': it.color }}
+                {...(external ? { target: '_blank', rel: 'noopener' } : {})}>
+                <div className="svc-ico"><Ico /></div>
+                <div style={{ flex: 1, minWidth: 0 }}>
+                  {it.badge && <span className="mono svc-badge">{it.badge}</span>}
+                  <h3 className="svc-title">{it.title}</h3>
+                  <p className="svc-desc">{it.desc}</p>
+                </div>
+                <Icon.Arrow size={16} />
+              </a>
+            );
+          })}
+        </div>
+      </div>
+      <style>{`
+        .svc-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
+        .svc-card { display: flex; align-items: center; gap: 16px; padding: 18px 20px; min-height: 108px; border-radius: 14px; text-decoration: none; color: var(--text); background: linear-gradient(180deg, rgba(13,20,38,0.85), rgba(10,15,28,0.7)); border: 1px solid var(--line-strong); transition: all .25s ease; }
+        .svc-card:hover { transform: translateY(-3px); border-color: rgba(var(--c), 0.7); box-shadow: 0 16px 40px -18px rgba(var(--c), 0.55); }
+        .svc-card > svg { color: var(--text-faint); transition: all .2s ease; flex: none; }
+        .svc-card:hover > svg { color: rgb(var(--c)); transform: translateX(3px); }
+        .svc-ico { width: 64px; height: 64px; border-radius: 16px; display: grid; place-items: center; flex: none; color: rgb(var(--c)); background: rgba(var(--c), 0.10); border: 1px solid rgba(var(--c), 0.28); }
+        .svc-title { font-size: 16px; font-weight: 700; line-height: 1.25; letter-spacing: -0.01em; }
+        .svc-desc { font-size: 13px; line-height: 1.45; margin-top: 4px; color: var(--text-dim); }
+        .svc-badge { display: inline-block; margin-bottom: 6px; font-size: 10px; padding: 2px 8px; border-radius: 999px; background: rgba(var(--c), 0.18); border: 1px solid rgba(var(--c), 0.4); color: rgb(var(--c)); }
+        @media (max-width: 980px) { .svc-grid { grid-template-columns: 1fr 1fr; } }
+        @media (max-width: 640px) { .svc-grid { grid-template-columns: 1fr; } }
+      `}</style>
+    </section>
+  );
+}
+
+// ---------- ¿Por qué Axionix? ----------
+function PorQue() {
+  const items = [
+    { t: 'Automatización', d: 'Digitaliza procesos y reduce tareas manuales.', i: <><circle cx="12" cy="12" r="3"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M4.9 4.9 7 7M17 17l2.1 2.1M4.9 19.1 7 17M17 7l2.1-2.1"/></> },
+    { t: 'Ahorro de tiempo', d: 'Haz más en menos tiempo con herramientas integradas.', i: <><circle cx="12" cy="12" r="9"/><polyline points="12 7 12 12 15.5 14"/></> },
+    { t: 'Escalabilidad', d: 'Crece sin límites, desde un comercio local hasta una empresa.', i: <><rect x="3" y="14" width="4.5" height="7" rx="1"/><rect x="9.8" y="9" width="4.5" height="12" rx="1"/><rect x="16.5" y="3" width="4.5" height="18" rx="1"/></> },
+    { t: 'Soporte y acompañamiento', d: 'Te apoyamos en la implementación y en el día a día de tu operación.', i: <><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20c.5-3.5 3-5.5 6.5-5.5s6 2 6.5 5.5"/><path d="M16 4.5a3.5 3.5 0 0 1 0 7M18 14.8c2 .6 3.200 2.400 3.500 5.200"/></> },
+  ];
+  return (
+    <section id="beneficios" style={{ padding: '40px 0 72px' }}>
+      <div className="container">
+        <div className="why-grid">
+          <div>
+            <h2 style={{ fontSize: 'clamp(24px, 2.6vw, 32px)' }}>¿Por qué elegir <span className="gradient-text">Axionix</span>?</h2>
+            <p style={{ marginTop: 10, fontSize: 15 }}>Tecnología, acompañamiento y crecimiento real para tu negocio.</p>
+          </div>
+          {items.map(x => (
+            <div key={x.t} className="why-item">
+              <svg viewBox="0 0 24 24" width="30" height="30" fill="none" stroke="currentColor" strokeWidth="1.7" strokeLinecap="round" strokeLinejoin="round" style={{ color: 'var(--accent)', flex: 'none' }}>{x.i}</svg>
+              <div>
+                <h4 style={{ fontSize: 15, fontWeight: 700 }}>{x.t}</h4>
+                <p style={{ fontSize: 13, marginTop: 4 }}>{x.d}</p>
+              </div>
+            </div>
+          ))}
+        </div>
+      </div>
+      <style>{`
+        .why-grid { display: grid; grid-template-columns: 1.1fr repeat(4, 1fr); gap: 24px; align-items: start; padding: 28px 0; border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); }
+        .why-item { display: flex; gap: 14px; padding-left: 20px; border-left: 1px solid var(--line-strong); }
+        @media (max-width: 1100px) { .why-grid { grid-template-columns: 1fr 1fr; } .why-grid > div:first-child { grid-column: 1 / -1; } }
+        @media (max-width: 600px) { .why-grid { grid-template-columns: 1fr; } .why-item { border-left: 0; padding-left: 0; } }
+      `}</style>
+    </section>
   );
 }
 
@@ -1079,6 +1213,8 @@ function App() {
     <>
       <Navbar />
       <Hero />
+      <Servicios />
+      <PorQue />
       <CaseStrip />
       <BigStats />
       <Divisions />
