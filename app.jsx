@@ -275,7 +275,7 @@ function VideoPanel({ videoRef }) {
             style={{ width: '100%', height: '100%', objectFit: 'cover', display: 'block' }}
             onError={(e) => { e.target.style.display = 'none'; }}
           >
-            <source src="assets/axionix-logo.mp4" type="video/mp4" />
+            <source src="assets/axionix-hero-v2.mp4" type="video/mp4" />
           </video>
           {/* scanline overlay */}
           <div style={{
