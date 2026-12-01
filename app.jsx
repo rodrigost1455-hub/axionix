@@ -89,9 +89,9 @@ function Navbar() {
           ))}
         </div>
         <div style={{ display: 'flex', alignItems: 'center', gap: 10 }}>
-          <a href="https://wa.me/526182562935" target="_blank" rel="noopener" aria-label="WhatsApp" className="btn btn-ghost" style={{ color: '#25D366', padding: '8px 12px', fontSize: 13 }}>
+          <a href="https://wa.me/526183259452" target="_blank" rel="noopener" aria-label="WhatsApp" className="btn btn-ghost" style={{ color: '#25D366', padding: '8px 12px', fontSize: 13 }}>
             <Icon.Whatsapp size={15} />
-            <span className="mono hide-mobile">+52 618 256 2935</span>
+            <span className="mono hide-mobile">+52 618 325 9452</span>
           </a>
           <a href="#login" className="btn btn-glow hide-xs" style={{ padding: '9px 18px', fontSize: 13 }}>
             <Icon.Lock size={13} /> Iniciar Sesión
@@ -619,7 +619,7 @@ const SvcIcon = {
 };
 
 function wa(text) {
-  return 'https://wa.me/526182562935?text=' + encodeURIComponent('Hola, me interesa: ' + text);
+  return 'https://wa.me/526183259452?text=' + encodeURIComponent('Hola, me interesa: ' + text);
 }
 
 function Servicios() {
@@ -982,9 +982,9 @@ function ContactCTA() {
                 Habla con nuestro equipo. Agenda una demo, solicita una cotización o cuéntanos tu caso — te contactamos por WhatsApp o correo.
               </p>
               <div style={{ display: 'flex', gap: 12, flexWrap: 'wrap' }}>
-                <a className="wa-btn" href="https://wa.me/526182562935?text=Hola%20Axionix%2C%20quiero%20saber%20m%C3%A1s" target="_blank" rel="noopener">
+                <a className="wa-btn" href="https://wa.me/526183259452?text=Hola%20Axionix%2C%20quiero%20saber%20m%C3%A1s" target="_blank" rel="noopener">
                   <Icon.Whatsapp size={20} />
-                  WhatsApp · +52 618 256 2935
+                  WhatsApp · +52 618 325 9452
                 </a>
                 <a className="btn btn-outline" href="mailto:contact@axionixmx.com" style={{ padding: '14px 20px', fontSize: 15 }}>
                   <Icon.Mail size={15} /> contact@axionixmx.com
@@ -1025,7 +1025,7 @@ function ContactCard() {
 
       <div style={{ display: 'flex', flexDirection: 'column', gap: 10 }}>
         {[
-          { label: 'WhatsApp directo', value: '+52 618 256 2935', icon: <Icon.Whatsapp size={14} />, color: '#25D366' },
+          { label: 'WhatsApp directo', value: '+52 618 325 9452', icon: <Icon.Whatsapp size={14} />, color: '#25D366' },
           { label: 'Correo de contacto', value: 'contact@axionixmx.com', icon: <Icon.Mail size={14} />, color: 'var(--accent)' },
           { label: 'Tiempo de respuesta', value: '< 2 horas hábiles', icon: <Icon.Bolt size={14} />, color: '#A78BFA' },
         ].map((r, i) => (
@@ -1116,7 +1116,7 @@ function Footer() {
           <div className="mono" style={{ fontSize: 11, color: 'var(--text-faint)', letterSpacing: '0.1em', textTransform: 'uppercase', marginBottom: 4 }}>
             Contacto
           </div>
-          <a href="https://wa.me/526182562935" target="_blank" rel="noopener" style={{
+          <a href="https://wa.me/526183259452" target="_blank" rel="noopener" style={{
             display: 'flex', alignItems: 'center', gap: 8,
             fontSize: 14, color: '#25D366', textDecoration: 'none',
             transition: 'opacity 0.15s ease',
@@ -1125,7 +1125,7 @@ function Footer() {
             onMouseLeave={e => e.currentTarget.style.opacity = '1'}
           >
             <Icon.Whatsapp size={15} />
-            +52 618 256 2935
+            +52 618 325 9452
           </a>
           <a href="mailto:contact@axionixmx.com" style={{
             display: 'flex', alignItems: 'center', gap: 8,

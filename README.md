@@ -121,7 +121,7 @@ Luego abre `http://localhost:3000/index.html` en tu navegador.
 
 | Canal | Detalle |
 |-------|---------|
-| WhatsApp | [+52 618 256 2935](https://wa.me/526182562935) |
+| WhatsApp | [+52 618 325 9452](https://wa.me/526183259452) |
 | Email | contact@axionixmx.com |
 | Estado | [status.axionixmx.com](https://status.axionixmx.com) |
 | Ubicación | Durango, MX · Operando 24/7 |

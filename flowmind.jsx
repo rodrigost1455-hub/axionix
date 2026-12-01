@@ -53,9 +53,9 @@ function Navbar() {
           <a href="#contacto" className="nav-link">Contacto</a>
         </div>
         <div style={{ display: 'flex', alignItems: 'center', gap: 10 }}>
-          <a href="https://wa.me/526182562935" target="_blank" rel="noopener" className="btn btn-ghost" style={{ color: '#25D366', padding: '8px 12px', fontSize: 13 }}>
+          <a href="https://wa.me/526183259452" target="_blank" rel="noopener" className="btn btn-ghost" style={{ color: '#25D366', padding: '8px 12px', fontSize: 13 }}>
             <I.Whatsapp size={15} />
-            <span className="mono hide-mobile">+52 618 256 2935</span>
+            <span className="mono hide-mobile">+52 618 325 9452</span>
           </a>
           <a href="#" className="btn btn-glow" style={{ padding: '9px 18px', fontSize: 13 }}>
             <I.Lock size={13} /> Iniciar Sesión
@@ -848,7 +848,7 @@ function ContactCTA() {
               FlowMind se lanza pronto en App Store y Google Play. Únete a la lista de espera y obtén 3 meses Premium gratis al lanzamiento.
             </p>
             <div style={{ display: 'flex', gap: 12, flexWrap: 'wrap', justifyContent: 'center', marginBottom: 22 }}>
-              <a className="wa-btn" href="https://wa.me/526182562935?text=Hola%2C%20quiero%20unirme%20a%20la%20lista%20de%20espera%20de%20FlowMind" target="_blank" rel="noopener">
+              <a className="wa-btn" href="https://wa.me/526183259452?text=Hola%2C%20quiero%20unirme%20a%20la%20lista%20de%20espera%20de%20FlowMind" target="_blank" rel="noopener">
                 <I.Whatsapp size={20} />
                 Unirme por WhatsApp
               </a>

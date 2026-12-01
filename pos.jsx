@@ -69,9 +69,9 @@ function Navbar() {
           <a href="#contacto" className="nav-link">Contacto</a>
         </div>
         <div style={{ display: 'flex', alignItems: 'center', gap: 10 }}>
-          <a href="https://wa.me/526182562935" target="_blank" rel="noopener" className="btn btn-ghost" style={{ color: '#25D366', padding: '8px 12px', fontSize: 13 }}>
+          <a href="https://wa.me/526183259452" target="_blank" rel="noopener" className="btn btn-ghost" style={{ color: '#25D366', padding: '8px 12px', fontSize: 13 }}>
             <I.Whatsapp size={15} />
-            <span className="mono hide-mobile">+52 618 256 2935</span>
+            <span className="mono hide-mobile">+52 618 325 9452</span>
           </a>
           <a href="#" className="btn btn-glow" style={{ padding: '9px 18px', fontSize: 13 }}>
             <I.Lock size={13} /> Iniciar Sesión
@@ -368,9 +368,9 @@ function ContactCTA() {
               Te ayudamos con migración de inventario, capacitación y hardware compatible. Cero tiempo muerto en tu operación.
             </p>
             <div style={{ display: 'flex', gap: 12, flexWrap: 'wrap', justifyContent: 'center' }}>
-              <a className="wa-btn" href="https://wa.me/526182562935?text=Hola%20Axionix%2C%20quiero%20implementar%20POS" target="_blank" rel="noopener">
+              <a className="wa-btn" href="https://wa.me/526183259452?text=Hola%20Axionix%2C%20quiero%20implementar%20POS" target="_blank" rel="noopener">
                 <I.Whatsapp size={20} />
-                WhatsApp · +52 618 256 2935
+                WhatsApp · +52 618 325 9452
               </a>
               <a className="btn btn-outline" href="mailto:contact@axionixmx.com" style={{ padding: '14px 20px', fontSize: 15 }}>
                 <I.Mail size={15} /> contact@axionixmx.com
