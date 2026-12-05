@@ -165,6 +165,41 @@ function TractoVisual() {
   );
 }
 
+function QuantumVisual() {
+  return (
+    <div style={{ position: 'absolute', inset: 0, background: 'linear-gradient(135deg, #140f26 0%, #1d1538 40%, #0d1426 100%)' }}>
+      <div style={{ position: 'absolute', top: '50%', left: '50%', transform: 'translate(-50%, -50%)', width: '120%', height: '120%', background: 'radial-gradient(ellipse at center, rgba(167, 139, 250, 0.22), transparent 60%)' }} />
+      <div style={{ position: 'absolute', inset: 0, backgroundImage: 'linear-gradient(rgba(167,139,250,0.06) 1px, transparent 1px), linear-gradient(90deg, rgba(167,139,250,0.06) 1px, transparent 1px)', backgroundSize: '32px 32px', maskImage: 'radial-gradient(ellipse at center, black 40%, transparent 80%)', WebkitMaskImage: 'radial-gradient(ellipse at center, black 40%, transparent 80%)' }} />
+
+      <div style={{ position: 'absolute', inset: '14% 10% 14% 10%', background: '#0a0e1a', border: '1px solid rgba(148,184,255,0.12)', borderRadius: 10, overflow: 'hidden', boxShadow: '0 30px 60px -20px rgba(0,0,0,0.6)' }}>
+        <div style={{ display: 'flex', alignItems: 'center', gap: 6, padding: '8px 12px', background: '#05070d', borderBottom: '1px solid rgba(148,184,255,0.1)' }}>
+          <div style={{ width: 8, height: 8, borderRadius: '50%', background: '#ef4444' }} />
+          <div style={{ width: 8, height: 8, borderRadius: '50%', background: '#f59e0b' }} />
+          <div style={{ width: 8, height: 8, borderRadius: '50%', background: '#22c55e' }} />
+          <span className="mono" style={{ fontSize: 9, color: 'var(--text-faint)', marginLeft: 8 }}>quantumperformance.vercel.app</span>
+        </div>
+        <div style={{ padding: 20, display: 'flex', flexDirection: 'column', gap: 10 }}>
+          <div className="mono" style={{ fontSize: 9, letterSpacing: '0.32em', color: '#c4b5fd' }}>QUANTUM PERFORMANCE</div>
+          <div style={{ fontSize: 17, fontWeight: 800, letterSpacing: '-0.02em', color: '#fff', lineHeight: 1.1 }}>NOTHING<br/>UNINTENTIONAL.</div>
+          <div style={{ display: 'flex', flexDirection: 'column', gap: 5, marginTop: 6 }}>
+            {['Entrenamientos 1:1', 'Nutrición deportiva'].map((x, i) => (
+              <div key={i} style={{ display: 'flex', alignItems: 'center', gap: 8, padding: '5px 8px', background: 'rgba(255,255,255,0.03)', border: '1px solid rgba(167,139,250,0.18)', borderRadius: 4 }}>
+                <span className="mono" style={{ fontSize: 8, color: '#a78bfa' }}>0{i + 1}</span>
+                <span style={{ fontSize: 9, color: 'var(--text-dim)' }}>{x}</span>
+                <span style={{ marginLeft: 'auto', fontSize: 8, color: '#c4b5fd' }}>Agendar</span>
+              </div>
+            ))}
+          </div>
+        </div>
+      </div>
+
+      <div style={{ position: 'absolute', top: 16, right: 16, padding: '6px 10px', background: 'rgba(5,7,13,0.85)', border: '1px solid rgba(167,139,250,0.35)', borderRadius: 6, fontSize: 10, color: '#c4b5fd', fontFamily: 'JetBrains Mono' }}>
+        ● LIVE · vercel
+      </div>
+    </div>
+  );
+}
+
 function ProjectCard({ tag, tagColor, title, subtitle, body, bullets, href, visual, delay }) {
   return (
     <div className="proj-card fade-up" style={{ animationDelay: `${delay}s` }}>
@@ -234,6 +269,21 @@ function Projects() {
             ]}
             href="https://tractoparteslacurva.netlify.app/"
             visual={<TractoVisual />}
+          />
+          <ProjectCard
+            delay={0.45}
+            tag="COACHING DEPORTIVO"
+            tagColor="#A78BFA"
+            title="Quantum Performance"
+            subtitle="Presencia digital con agenda de citas en línea."
+            body="Sitio para un negocio de coaching deportivo: servicios de entrenamiento y nutrición, comunidad, perfil del coach y agenda de citas en línea."
+            bullets={[
+              { k: 'Servicios', v: 'Entrenamiento 1:1 · Nutrición' },
+              { k: 'Agenda', v: 'Citas en línea' },
+              { k: 'Deploy', v: 'Vercel' },
+            ]}
+            href="https://quantumperformance.vercel.app/"
+            visual={<QuantumVisual />}
           />
         </div>
 

@@ -823,6 +823,12 @@ function CasosList() {
       desc: 'SPA con carrito, LocalStorage y datos reales de productos',
       url: 'https://clamatos-jj-eight.vercel.app',
     },
+    {
+      tag: 'Coaching Deportivo',
+      title: 'Quantum Performance',
+      desc: 'Sitio con servicios, comunidad y agenda de citas en línea',
+      url: 'https://quantumperformance.vercel.app/',
+    },
   ];
 
   return (
