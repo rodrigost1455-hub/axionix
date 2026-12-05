@@ -34,17 +34,25 @@
   header p { margin-top:8px; color:var(--dim); font-size:15px; }
 
   /* tiles */
-  .grid { display:grid; grid-template-columns:repeat(3,1fr); gap:10px; }
-  .tile { position:relative; display:flex; flex-direction:column; align-items:center; justify-content:flex-start; gap:12px; padding:18px 6px 14px; min-height:132px; border-radius:22px; cursor:pointer; text-align:center; background:linear-gradient(180deg,rgba(13,20,38,.92),rgba(10,15,28,.78)); border:1px solid var(--line2); transition:transform .16s var(--ease),border-color .2s ease,box-shadow .2s ease; opacity:0; animation:rise .5s var(--ease) forwards; animation-delay:calc(var(--i)*40ms); }
+  .grid { display:grid; grid-template-columns:repeat(2,1fr); gap:12px; }
+  .tile { position:relative; display:flex; flex-direction:column; align-items:center; justify-content:flex-start; gap:10px; padding:8px 8px 14px; min-height:132px; border-radius:22px; cursor:pointer; text-align:center; background:linear-gradient(180deg,rgba(13,20,38,.92),rgba(10,15,28,.78)); border:1px solid var(--line2); transition:transform .16s var(--ease),border-color .2s ease,box-shadow .2s ease; opacity:0; animation:rise .5s var(--ease) forwards; animation-delay:calc(var(--i)*40ms); }
   .tile:hover { border-color:rgba(var(--c),.65); box-shadow:0 16px 36px -18px rgba(var(--c),.7); transform:translateY(-3px); }
   .tile:active { transform:scale(.96); }
   .ico { flex:none; display:grid; place-items:center; width:60px; height:60px; border-radius:18px; color:rgb(var(--c)); background:rgba(var(--c),.12); border:1px solid rgba(var(--c),.3); box-shadow:0 0 28px -8px rgba(var(--c),.55); }
   .ico svg { width:28px; height:28px; fill:none; stroke:currentColor; stroke-width:1.7; stroke-linecap:round; stroke-linejoin:round; }
   .ico svg[fill="currentColor"] { fill:currentColor; stroke:none; }
-  .lbl { font-size:13px; line-height:1.25; font-weight:600; letter-spacing:-.005em; text-wrap:balance; padding:0 2px; }
+  .pic { display:block; width:100%; aspect-ratio:1; border-radius:16px; overflow:hidden; background:#050a1a; }
+  .pic img { display:block; width:100%; height:100%; object-fit:cover; transition:transform .5s var(--ease); }
+  .tile:hover .pic img { transform:scale(1.05); }
+  .tile.wide { grid-column:1 / -1; flex-direction:row; justify-content:flex-start; gap:16px; padding:14px 18px; min-height:88px; text-align:left; }
+  .tile.wide .lbl { font-size:17px; }
+  .tile.wide .pic { width:112px; flex:none; }
+  .tile .ico { margin-top:10px; width:72px; height:72px; }
+  .tile.wide .ico { margin-top:0; }
+  .lbl { font-size:14px; line-height:1.25; font-weight:600; letter-spacing:-.005em; text-wrap:balance; padding:0 2px; }
   .new { position:absolute; top:10px; right:10px; width:9px; height:9px; border-radius:50%; background:rgb(var(--c)); box-shadow:0 0 0 3px rgba(var(--c),.25); }
   @keyframes rise { from { opacity:0; transform:translateY(12px) scale(.97); } to { opacity:1; transform:none; } }
-  @media (min-width:700px) { .grid { gap:16px; } .tile { min-height:168px; gap:16px; padding:26px 10px 18px; } .ico { width:76px; height:76px; border-radius:22px; } .ico svg { width:36px; height:36px; } .lbl { font-size:15px; } header { padding-top:52px; } }
+  @media (min-width:700px) { .grid { grid-template-columns:repeat(3,1fr); gap:16px; } .tile { gap:14px; padding:10px 10px 18px; } .tile.wide { grid-column:auto; flex-direction:column; justify-content:flex-start; text-align:center; padding:10px 10px 18px; } .tile.wide .pic { width:100%; } .tile .ico, .tile.wide .ico { width:96px; height:96px; margin:26px 0 12px; } .tile .ico svg { width:42px; height:42px; } .lbl, .tile.wide .lbl { font-size:16px; } header { padding-top:52px; } }
 
   /* paquetes banner */
   .pk { display:flex; align-items:center; gap:14px; margin-top:18px; padding:16px 18px; min-height:76px; border-radius:20px; border:1px solid rgba(34,211,238,.45); background:linear-gradient(135deg,rgba(34,211,238,.14),rgba(59,130,246,.10)); transition:transform .16s var(--ease); }
@@ -81,6 +89,7 @@
   .grab { width:44px; height:5px; margin:2px auto 14px; border-radius:3px; background:var(--line2); }
   .close { position:absolute; top:14px; right:14px; display:grid; place-items:center; width:44px; height:44px; border-radius:50%; border:0; background:rgba(255,255,255,.05); cursor:pointer; }
   .close svg { width:18px; height:18px; fill:none; stroke:var(--dim); stroke-width:2; stroke-linecap:round; }
+  .sheet .pic { width:120px; border-radius:24px; margin-top:6px; box-shadow:0 18px 40px -18px rgba(var(--c),.7); }
   .sheet .ico { width:72px; height:72px; border-radius:22px; margin-top:6px; }
   .sheet .ico svg { width:34px; height:34px; }
   .sheet h2 { margin-top:16px; font-size:24px; line-height:1.15; font-weight:800; letter-spacing:-.025em; }
@@ -128,7 +137,7 @@
   <div class="sheet" id="sheet" role="dialog" aria-modal="true" aria-labelledby="sh-t">
     <div class="grab" id="grab"></div>
     <button class="close" type="button" id="close" aria-label="Cerrar"><svg viewBox="0 0 24 24"><line x1="6" y1="6" x2="18" y2="18"/><line x1="18" y1="6" x2="6" y2="18"/></svg></button>
-    <div class="ico" id="sh-i"></div>
+    <div id="sh-i"></div>
     <h2 id="sh-t"></h2>
     <p id="sh-d"></p>
     <div class="acts" id="sh-a"></div>
@@ -156,23 +165,24 @@
     res:  '<svg viewBox="0 0 24 24"><path d="M7 3v8a2 2 0 0 0 2 2v8M7 3v5M5 3v5M9 3v5"/><path d="M17 3c-2 2-3 4.5-3 7.5h3V21"/></svg>'
   };
   var S = [
-    { id:'ai',   t:'Agentes de IA',        c:'37,211,102',  i:'ai',   d:'Atiende, cotiza, reserva y vende automáticamente en WhatsApp con inteligencia artificial.', m:'Agentes de IA para WhatsApp' },
-    { id:'inv',  t:'Inventario',           c:'99,140,255',  i:'inv',  d:'Controla tu inventario en la nube, con stock, alertas y reportes.', m:'Digitalización de inventario' },
-    { id:'rsv',  t:'Reservaciones',        c:'34,211,238',  i:'rsv',  d:'Permite a tus clientes reservar citas, mesas o servicios en línea.', m:'Páginas web con reservaciones' },
-    { id:'web',  t:'Páginas web',          c:'34,211,238',  i:'web',  d:'Sitios modernos, rápidos y optimizados para impulsar tu marca.', m:'Páginas web empresariales' },
-    { id:'pos',  t:'Punto de venta',       c:'99,140,255',  i:'pos',  d:'Vende, cobra y gestiona tu negocio desde cualquier lugar.', m:'Punto de venta (POS)', link:{ h:'POS.html', t:'Ver el punto de venta' } },
-    { id:'menu', t:'Menú digital',         c:'34,211,238',  i:'menu', d:'Muestra tu menú en línea, siempre actualizado y con tu propia marca.', m:'Menús digitales (sitio web)' },
-    { id:'qr',   t:'Menú con QR y NFC',    c:'34,211,238',  i:'qr',   d:'Conecta a tus clientes con tu menú digital al instante, con un código QR o un toque NFC.', m:'Acceso al menú con NFC y QR' },
-    { id:'maps', t:'Reseñas en Google',    c:'248,113,113', i:'maps', d:'Facilita que tus clientes te recomienden y mejora tu reputación en línea.', m:'Accesos directos a reseñas en Google Maps' },
-    { id:'sun',  t:'Energía solar',        c:'74,222,128',  i:'sun',  d:'Axionix Energy: instalación, reparación y mantenimiento de paneles solares.', m:'Axionix Energy (paneles solares)', link:{ h:'Energy.html', t:'Ver Axionix Energy' }, isNew:true }
+    { id:'ai', img:'ai',   t:'Agentes de IA',        c:'37,211,102',  i:'ai',   d:'Atiende, cotiza, reserva y vende automáticamente en WhatsApp con inteligencia artificial.', m:'Agentes de IA para WhatsApp' },
+    { id:'inv', img:'inventario',  t:'Inventario',           c:'99,140,255',  i:'inv',  d:'Controla tu inventario en la nube, con stock, alertas y reportes.', m:'Digitalización de inventario' },
+    { id:'rsv', img:'reservaciones',  t:'Reservaciones',        c:'34,211,238',  i:'rsv',  d:'Permite a tus clientes reservar citas, mesas o servicios en línea.', m:'Páginas web con reservaciones' },
+    { id:'web', img:'web',  t:'Páginas web',          c:'34,211,238',  i:'web',  d:'Sitios modernos, rápidos y optimizados para impulsar tu marca.', m:'Páginas web empresariales' },
+    { id:'pos', img:'pos',  t:'Punto de venta',       c:'99,140,255',  i:'pos',  d:'Vende, cobra y gestiona tu negocio desde cualquier lugar.', m:'Punto de venta (POS)', link:{ h:'POS.html', t:'Ver el punto de venta' } },
+    { id:'menu', img:'menu', t:'Menú digital',         c:'34,211,238',  i:'menu', d:'Muestra tu menú en línea, siempre actualizado y con tu propia marca.', m:'Menús digitales (sitio web)' },
+    { id:'qr', img:'qr',   t:'Menú con QR y NFC',    c:'34,211,238',  i:'qr',   d:'Conecta a tus clientes con tu menú digital al instante, con un código QR o un toque NFC.', m:'Acceso al menú con NFC y QR' },
+    { id:'maps', img:'resenas', t:'Reseñas en Google',    c:'248,113,113', i:'maps', d:'Facilita que tus clientes te recomienden y mejora tu reputación en línea.', m:'Accesos directos a reseñas en Google Maps' },
+    { id:'sun', img:'energia', t:'Energía solar',        c:'74,222,128',  i:'sun',  d:'Axionix Energy: instalación, reparación y mantenimiento de paneles solares.', m:'Axionix Energy (paneles solares)', link:{ h:'Energy.html', t:'Ver Axionix Energy' }, isNew:true }
   ];
   var $ = function (id) { return document.getElementById(id); };
   var grid = $('grid'), scrim = $('scrim'), sheet = $('sheet'), main = $('main'), last = null;
 
   grid.innerHTML = S.map(function (s, n) {
-    return '<button type="button" class="tile" data-id="' + s.id + '" style="--c:' + s.c + ';--i:' + n + '" aria-haspopup="dialog">' +
+    return '<button type="button" class="tile' + (s.isNew ? ' wide' : '') + '" data-id="' + s.id + '" style="--c:' + s.c + ';--i:' + n + '" aria-haspopup="dialog">' +
       (s.isNew ? '<span class="new" title="Nuevo"></span>' : '') +
-      '<span class="ico">' + ICON[s.i] + '</span><span class="lbl">' + s.t + '</span></button>';
+      (s.img ? '<span class="pic"><img src="assets/servicios/' + s.img + '.webp" alt="" width="300" height="300" loading="' + (n < 4 ? 'eager' : 'lazy') + '" decoding="async"></span>' : '<span class="ico">' + ICON[s.i] + '</span>') +
+      '<span class="lbl">' + s.t + '</span></button>';
   }).join('');
   $('pk-ic').innerHTML = [['245,158,11','cafe'],['163,230,53','des'],['248,113,113','bar'],['34,211,238','con'],['167,139,250','res']].map(function (p) {
     return '<i style="--c:' + p[0] + '">' + ICON[p[1]] + '</i>';
@@ -182,8 +192,10 @@
   function open(s, from) {
     last = from;
     sheet.style.setProperty('--c', s.c);
-    $('sh-i').style.setProperty('--c', s.c);
-    $('sh-i').innerHTML = ICON[s.i];
+    var hi = $('sh-i');
+    hi.className = s.img ? 'pic' : 'ico';
+    hi.style.setProperty('--c', s.c);
+    hi.innerHTML = s.img ? '<img src="assets/servicios/' + s.img + '.webp" alt="" width="240" height="240">' : ICON[s.i];
     $('sh-t').textContent = s.t;
     $('sh-d').textContent = s.d;
     var wa = '<a class="btn btn-wa" href="' + waHref(s) + '" target="_blank" rel="noopener">' + ICON.ai.replace('<svg ', '<svg aria-hidden="true" ') + 'Cotizar por WhatsApp</a>';
