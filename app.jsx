@@ -117,12 +117,12 @@ function Navbar() {
         </div>
       )}
       <style>{`
-        .menu-btn { display: none; background: transparent; border: 1px solid var(--line-strong); color: var(--text); width: 42px; height: 42px; border-radius: 10px; align-items: center; justify-content: center; cursor: pointer; }
+        .menu-btn { display: none; background: transparent; border: 1px solid var(--line-strong); color: var(--text); width: 44px; height: 44px; border-radius: 10px; align-items: center; justify-content: center; cursor: pointer; }
         .mobile-menu { position: absolute; top: 100%; left: 0; right: 0; padding: 12px 20px 24px; background: #05070d; border-bottom: 1px solid var(--line-strong); display: flex; flex-direction: column; box-shadow: 0 30px 60px -20px rgba(0,0,0,.8); }
         .mobile-menu > a:not(.btn) { display: flex; justify-content: space-between; align-items: center; padding: 16px 4px; font-size: 18px; font-weight: 600; color: var(--text); text-decoration: none; border-bottom: 1px solid var(--line); }
         .mobile-menu > a:not(.btn) svg { color: var(--accent); }
-        @media (min-width: 781px) { .mobile-menu { display: none; } }
-        @media (max-width: 780px) { .hide-mobile { display: none !important; } .menu-btn { display: inline-flex; } }
+        @media (min-width: 1181px) { .mobile-menu { display: none; } }
+        @media (max-width: 1180px) { .hide-mobile { display: none !important; } .menu-btn { display: inline-flex; } }
         @media (max-width: 560px) { .hide-xs { display: none !important; } }
       `}</style>
     </nav>
@@ -271,7 +271,7 @@ function VideoPanel({ videoRef }) {
         <div className="hero-video-inner" style={{ aspectRatio: '16 / 10' }}>
           <video
             ref={videoRef}
-            autoPlay loop muted playsInline
+            autoPlay loop muted playsInline poster="assets/axionix-hero-poster.webp" aria-hidden="true"
             style={{ width: '100%', height: '100%', objectFit: 'cover', display: 'block' }}
             onError={(e) => { e.target.style.display = 'none'; }}
           >

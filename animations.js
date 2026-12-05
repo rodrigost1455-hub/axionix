@@ -550,6 +550,7 @@
    * BOOT
    * ────────────────────────────────────────────── */
   onReady(() => {
+    if (window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
     // These create their own DOM elements or inject CSS — no React DOM needed.
     initCursor();
     initOrbs();

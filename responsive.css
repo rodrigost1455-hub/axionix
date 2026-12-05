@@ -1,0 +1,38 @@
+/* Axionix — capa compartida de responsive, accesibilidad y movimiento.
+   Se enlaza en todas las páginas. No cambia la marca: solo ejecución. */
+html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
+img, video { max-width: 100%; }
+h1, h2 { text-wrap: balance; }
+p { text-wrap: pretty; }
+a, button { -webkit-tap-highlight-color: transparent; }
+:focus-visible { outline: 2px solid var(--accent, var(--lime, #22d3ee)); outline-offset: 3px; }
+
+/* Objetivos táctiles de 44px en pantallas táctiles */
+@media (pointer: coarse) {
+  .nav-link, .btn { min-height: 44px; }
+  .nav .btn-ghost { min-width: 44px; justify-content: center; }
+  .nav > .container > a:first-child { min-height: 44px; }
+  footer a, .card a, .foot-links a, .copy a { display: inline-flex; align-items: center; min-height: 44px; }
+  .pos-add { min-height: 44px; }
+  input, select, textarea { font-size: 16px; } /* evita el zoom automático en iOS */
+}
+
+/* Menú móvil compartido (POS, Proyectos, FlowMind) — lo construye mobile-nav.js */
+.ax-menu-btn { display: none; align-items: center; justify-content: center; width: 44px; height: 44px; padding: 0; border-radius: 10px; background: transparent; border: 1px solid var(--line-strong, rgba(148,184,255,.16)); color: var(--text, #e6ecff); cursor: pointer; }
+.ax-mobile-menu { display: none; position: absolute; top: 100%; left: 0; right: 0; flex-direction: column; padding: 12px 20px 24px; background: #05070d; border-bottom: 1px solid var(--line-strong, rgba(148,184,255,.16)); box-shadow: 0 30px 60px -20px rgba(0,0,0,.8); }
+.ax-mobile-menu > a:not(.btn) { display: flex; justify-content: space-between; align-items: center; min-height: 52px; padding: 14px 4px; font-size: 18px; font-weight: 600; color: var(--text, #e6ecff); text-decoration: none; border-bottom: 1px solid var(--line, rgba(148,184,255,.08)); }
+.ax-mobile-menu > a:not(.btn).active { color: var(--accent, #22d3ee); }
+.ax-mobile-menu > .btn { margin-top: 14px; justify-content: center; }
+@media (max-width: 1180px) {
+  .nav .hide-mobile { display: none !important; }
+  .ax-menu-btn { display: inline-flex; }
+  .ax-mobile-menu.open { display: flex; }
+}
+@media (max-width: 560px) { .ax-hide-xs { display: none !important; } }
+
+/* Movimiento reducido */
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto !important; }
+  *, *::before, *::after { animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; scroll-behavior: auto !important; }
+  .marquee-track { animation: none !important; }
+}
