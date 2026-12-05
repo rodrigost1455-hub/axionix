@@ -23,11 +23,11 @@
     }
   ],
   "rewrites": [
-    { "source": "/pos",       "destination": "/POS.html" },
-    { "source": "/proyectos", "destination": "/Proyectos.html" },
-    { "source": "/flowmind",  "destination": "/FlowMind.html" },
-    { "source": "/energy",    "destination": "/Energy.html" },
-    { "source": "/servicios", "destination": "/Servicios.html" },
-    { "source": "/paquetes",  "destination": "/Paquetes.html" }
+    { "source": "/pos",       "destination": "/POS" },
+    { "source": "/proyectos", "destination": "/Proyectos" },
+    { "source": "/flowmind",  "destination": "/FlowMind" },
+    { "source": "/energy",    "destination": "/Energy" },
+    { "source": "/servicios", "destination": "/Servicios" },
+    { "source": "/paquetes",  "destination": "/Paquetes" }
   ]
 }
