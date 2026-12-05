@@ -26,6 +26,7 @@
     { "source": "/pos",       "destination": "/POS.html" },
     { "source": "/proyectos", "destination": "/Proyectos.html" },
     { "source": "/flowmind",  "destination": "/FlowMind.html" },
-    { "source": "/energy",    "destination": "/Energy.html" }
+    { "source": "/energy",    "destination": "/Energy.html" },
+    { "source": "/servicios", "destination": "/Servicios.html" }
   ]
 }
