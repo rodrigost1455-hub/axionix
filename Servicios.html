@@ -98,6 +98,7 @@
 
   /* paquetes banner */
   .pk { display:flex; align-items:center; gap:14px; margin-top:18px; padding:16px 18px; min-height:76px; border-radius:20px; border:1px solid rgba(34,211,238,.45); background:linear-gradient(135deg,rgba(34,211,238,.14),rgba(59,130,246,.10)); transition:transform .16s var(--ease); }
+  .pk2 { margin-top:10px; border-color:rgba(167,139,250,.45); background:linear-gradient(135deg,rgba(167,139,250,.14),rgba(59,130,246,.08)); }
   .pk:active { transform:scale(.985); }
   .pk-ic { display:flex; }
   .pk-ic i { display:grid; place-items:center; width:30px; height:30px; margin-left:-10px; border-radius:50%; color:rgb(var(--c)); background:#0a1020; border:1.5px solid rgba(var(--c),.6); }
@@ -205,6 +206,12 @@
   <a class="pk" href="Paquetes.html">
     <span class="pk-ic" id="pk-ic" aria-hidden="true"></span>
     <span><b>Paquetes por giro</b><small>Cafés, barberías, consultorios y más</small></span>
+    <svg class="arrow" viewBox="0 0 24 24" aria-hidden="true"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
+  </a>
+
+  <a class="pk pk2" href="Paquetes.html#arma">
+    <span class="pk-ic" aria-hidden="true"><i style="--c:167,139,250"><svg viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg></i></span>
+    <span><b>Arma tu paquete</b><small>Elige solo lo que necesitas</small></span>
     <svg class="arrow" viewBox="0 0 24 24" aria-hidden="true"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
   </a>
 
