@@ -224,9 +224,9 @@ function Hero() {
               </div>
               <div style={{ display: 'flex', gap: 24, flexWrap: 'wrap' }}>
                 {[
-                  { n: '99.98%', l: 'Uptime SLA' },
-                  { n: '< 50ms', l: 'Latencia p95' },
-                  { n: 'SOC 2', l: 'Certificado' },
+                  { n: '9', l: 'Servicios' },
+                  { n: '3', l: 'Divisiones' },
+                  { n: 'Durango', l: 'México' },
                 ].map(s => (
                   <div key={s.l}>
                     <div className="mono" style={{ fontSize: 20, fontWeight: 500, color: 'var(--text)' }}>{s.n}</div>
@@ -371,7 +371,7 @@ function BigStats() {
   const stats = [
     { value: 7, suffix: '+', prefix: '', label: 'Clientes activos', decimals: 0 },
     { value: 3, suffix: '', prefix: '', label: 'Divisiones del producto', decimals: 0 },
-    { value: 99.98, suffix: '%', prefix: '', label: 'Uptime SLA garantizado', decimals: 2 },
+    { value: 9, suffix: '', prefix: '', label: 'Servicios en un solo lugar', decimals: 0 },
     { value: 2, suffix: 'hrs', prefix: '< ', label: 'Tiempo de respuesta', decimals: 0 },
   ];
 
@@ -802,7 +802,7 @@ function CasosList() {
     {
       tag: 'Refaccionaria & Logística',
       title: 'Tracto Partes La Curva',
-      desc: 'Agente de ventas IA + inventario con 1,867 productos',
+      desc: 'Agente de ventas IA + inventario en la nube',
       url: 'https://tractopartes-production.up.railway.app',
     },
     {
@@ -856,93 +856,6 @@ function CasosList() {
   );
 }
 
-// ---------- Testimoniales ----------
-function TestimonialCard({ initials, name, role, text }) {
-  const ref = useRef(null);
-  const onMove = (e) => {
-    if (!ref.current) return;
-    const r = ref.current.getBoundingClientRect();
-    ref.current.style.setProperty('--mx', `${((e.clientX - r.left) / r.width) * 100}%`);
-    ref.current.style.setProperty('--my', `${((e.clientY - r.top) / r.height) * 100}%`);
-  };
-
-  return (
-    <div ref={ref} className="card" onMouseMove={onMove} style={{ display: 'flex', flexDirection: 'column' }}>
-      <div style={{ display: 'flex', gap: 3, marginBottom: 20 }}>
-        {[...Array(5)].map((_, i) => (
-          <span key={i} style={{ color: '#FBBF24', fontSize: 17, lineHeight: 1 }}>★</span>
-        ))}
-      </div>
-
-      <p style={{
-        fontSize: 15, lineHeight: 1.65, marginBottom: 28,
-        color: 'var(--text-dim)', fontStyle: 'italic', flex: 1,
-        borderLeft: '2px solid rgba(34,211,238,0.2)', paddingLeft: 16,
-      }}>
-        "{text}"
-      </p>
-
-      <div style={{ display: 'flex', alignItems: 'center', gap: 12, marginTop: 'auto' }}>
-        <div style={{
-          width: 44, height: 44, borderRadius: '50%',
-          background: 'linear-gradient(135deg, var(--accent), var(--accent-2))',
-          display: 'flex', alignItems: 'center', justifyContent: 'center',
-          fontSize: 13, fontWeight: 700, color: '#02111f', flexShrink: 0,
-          boxShadow: '0 0 16px -4px var(--accent-glow)',
-        }}>
-          {initials}
-        </div>
-        <div>
-          <div style={{ fontSize: 14, fontWeight: 600, color: 'var(--text)', marginBottom: 2 }}>{name}</div>
-          <div className="mono" style={{ fontSize: 11, color: 'var(--text-faint)' }}>{role}</div>
-        </div>
-      </div>
-    </div>
-  );
-}
-
-function Testimoniales() {
-  const testimonials = [
-    {
-      initials: 'TC',
-      name: 'Carlos Mendoza',
-      role: 'Director, Tracto Partes La Curva',
-      text: 'El agente de WhatsApp cambió completamente cómo atendemos a nuestros clientes. Ventas 24/7 sin contratar personal extra.',
-    },
-    {
-      initials: 'BS',
-      name: 'Miguel Ríos',
-      role: 'Dueño, BR Studio Barbershop',
-      text: 'La página quedó exactamente como la imaginé. Profesional, rápida y con reservas automáticas por WhatsApp.',
-    },
-  ];
-
-  return (
-    <section style={{ padding: '0 0 100px' }}>
-      <div className="container">
-        <div style={{ maxWidth: 720, marginBottom: 56 }}>
-          <div className="tag" style={{ marginBottom: 16 }}>
-            <span style={{ width: 6, height: 6, borderRadius: 2, background: 'var(--accent)' }} />
-            TESTIMONIALES
-          </div>
-          <h2>Lo que dicen <span className="gradient-text">nuestros clientes.</span></h2>
-        </div>
-
-        <div className="testimonials-grid">
-          {testimonials.map((t, i) => (
-            <TestimonialCard key={i} {...t} />
-          ))}
-        </div>
-      </div>
-
-      <style>{`
-        .testimonials-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 20px; }
-        @media (max-width: 900px) { .testimonials-grid { grid-template-columns: 1fr; } }
-      `}</style>
-    </section>
-  );
-}
-
 // ---------- Contact CTA ----------
 function ContactCTA() {
   return (
@@ -985,8 +898,8 @@ function ContactCTA() {
                   <Icon.Whatsapp size={20} />
                   WhatsApp · +52 618 325 9452
                 </a>
-                <a className="btn btn-outline" href="mailto:contact@axionixmx.com" style={{ padding: '14px 20px', fontSize: 15 }}>
-                  <Icon.Mail size={15} /> contact@axionixmx.com
+                <a className="btn btn-outline" href="mailto:axionix.mx@gmail.com" style={{ padding: '14px 20px', fontSize: 15 }}>
+                  <Icon.Mail size={15} /> axionix.mx@gmail.com
                 </a>
               </div>
             </div>
@@ -1025,7 +938,7 @@ function ContactCard() {
       <div style={{ display: 'flex', flexDirection: 'column', gap: 10 }}>
         {[
           { label: 'WhatsApp directo', value: '+52 618 325 9452', icon: <Icon.Whatsapp size={14} />, color: '#25D366' },
-          { label: 'Correo de contacto', value: 'contact@axionixmx.com', icon: <Icon.Mail size={14} />, color: 'var(--accent)' },
+          { label: 'Correo de contacto', value: 'axionix.mx@gmail.com', icon: <Icon.Mail size={14} />, color: 'var(--accent)' },
           { label: 'Tiempo de respuesta', value: '< 2 horas hábiles', icon: <Icon.Bolt size={14} />, color: '#A78BFA' },
         ].map((r, i) => (
           <div key={i} style={{
@@ -1043,18 +956,6 @@ function ContactCard() {
             <Icon.Check size={14} style={{ color: r.color, opacity: 0.6 }} />
           </div>
         ))}
-      </div>
-
-      <div style={{
-        marginTop: 20, padding: '10px 12px',
-        borderTop: '1px dashed var(--line)',
-        display: 'flex', alignItems: 'center', justifyContent: 'space-between',
-        fontSize: 11
-      }}>
-        <span className="mono" style={{ color: 'var(--text-faint)' }}>status.axionixmx.com</span>
-        <span style={{ display: 'flex', alignItems: 'center', gap: 6, color: '#22d3ee' }}>
-          <span className="pulse-dot" /> Todos los sistemas operativos
-        </span>
       </div>
     </div>
   );
@@ -1126,7 +1027,7 @@ function Footer() {
             <Icon.Whatsapp size={15} />
             +52 618 325 9452
           </a>
-          <a href="mailto:contact@axionixmx.com" style={{
+          <a href="mailto:axionix.mx@gmail.com" style={{
             display: 'flex', alignItems: 'center', gap: 8,
             fontSize: 14, color: 'var(--text-dim)', textDecoration: 'none',
             transition: 'color 0.15s ease',
@@ -1135,7 +1036,7 @@ function Footer() {
             onMouseLeave={e => e.currentTarget.style.color = 'var(--text-dim)'}
           >
             <Icon.Mail size={15} />
-            contact@axionixmx.com
+            axionix.mx@gmail.com
           </a>
           <div style={{ display: 'flex', alignItems: 'center', gap: 8, fontSize: 13, color: 'var(--text-faint)' }}>
             <Icon.MapPin size={14} />
@@ -1218,7 +1119,6 @@ function App() {
       <BigStats />
       <Divisions />
       <CasosList />
-      <Testimoniales />
       <ContactCTA />
 
       <TweaksPanel title="Tweaks">

@@ -59,9 +59,6 @@ Desarrollo enterprise con equipo dedicado, SLA definido y roadmap compartido. Or
 
 | Indicador | Valor |
 |-----------|-------|
-| Uptime SLA | 99.98% |
-| Latencia p95 | < 50ms |
-| Certificación | SOC 2 |
 | Región | MX-CENTRAL |
 | Tiempo de respuesta | < 2 horas hábiles |
 
@@ -122,8 +119,7 @@ Luego abre `http://localhost:3000/index.html` en tu navegador.
 | Canal | Detalle |
 |-------|---------|
 | WhatsApp | [+52 618 325 9452](https://wa.me/526183259452) |
-| Email | contact@axionixmx.com |
-| Estado | [status.axionixmx.com](https://status.axionixmx.com) |
+| Email | axionix.mx@gmail.com |
 | Ubicación | Durango, MX · Operando 24/7 |
 
 ---

@@ -372,8 +372,8 @@ function ContactCTA() {
                 <I.Whatsapp size={20} />
                 WhatsApp · +52 618 325 9452
               </a>
-              <a className="btn btn-outline" href="mailto:contact@axionixmx.com" style={{ padding: '14px 20px', fontSize: 15 }}>
-                <I.Mail size={15} /> contact@axionixmx.com
+              <a className="btn btn-outline" href="mailto:axionix.mx@gmail.com" style={{ padding: '14px 20px', fontSize: 15 }}>
+                <I.Mail size={15} /> axionix.mx@gmail.com
               </a>
             </div>
           </div>
