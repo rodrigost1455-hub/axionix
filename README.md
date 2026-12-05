@@ -4,7 +4,7 @@
 
 Axionix es una plataforma empresarial y sistema de Punto de Venta (POS) en la nube, diseñada para adaptarse desde comercios locales hasta operaciones corporativas. Tres divisiones unificadas bajo un mismo núcleo: autenticación, base de datos, permisos granulares y sincronización en tiempo real.
 
-🌐 **[Ver demo en producción →](https://axionix-seven.vercel.app/index.html)**
+🌐 **[Ver demo en producción →](https://www.axionixco.com/index.html)**
 
 ---
 
@@ -12,7 +12,7 @@ Axionix es una plataforma empresarial y sistema de Punto de Venta (POS) en la nu
 
 | Landing | POS | Proyectos |
 |---|---|---|
-| ![Landing](https://axionix-seven.vercel.app/index.html) | Sistema de punto de venta | Casos de éxito |
+| ![Landing](https://www.axionixco.com/index.html) | Sistema de punto de venta | Casos de éxito |
 
 ---
 
@@ -131,4 +131,4 @@ Luego abre `http://localhost:3000/index.html` en tu navegador.
 ## 📄 Licencia
 
 © 2026 Axionix · Durango, MX. Todos los derechos reservados.  
-[Privacidad](https://axionix-seven.vercel.app) · [Términos](https://axionix-seven.vercel.app) · [Estado del sistema](https://axionix-seven.vercel.app)
+[Privacidad](https://www.axionixco.com) · [Términos](https://www.axionixco.com) · [Estado del sistema](https://www.axionixco.com)
