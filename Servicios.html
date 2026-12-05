@@ -38,6 +38,9 @@
   .txt strong { display:block; font-size:16px; font-weight:700; line-height:1.25; letter-spacing:-.01em; }
   .txt small { display:block; margin-top:4px; font-size:13px; line-height:1.45; color:var(--dim); }
   .badge { display:inline-block; margin-bottom:6px; padding:2px 9px; border-radius:999px; font-size:10px; font-weight:700; letter-spacing:.04em; text-transform:uppercase; color:rgb(var(--c)); background:rgba(var(--c),.16); border:1px solid rgba(var(--c),.4); }
+  .pk-link { display:flex; align-items:center; justify-content:space-between; gap:14px; margin:0 0 14px; padding:16px 20px; min-height:64px; border-radius:16px; border:1px solid rgba(34,211,238,.45); background:linear-gradient(135deg,rgba(34,211,238,.14),rgba(59,130,246,.10)); }
+  .pk-link strong { display:block; font-size:16px; } .pk-link small { display:block; margin-top:3px; font-size:13px; color:var(--dim); }
+  .pk-link svg { flex:none; width:20px; height:20px; fill:none; stroke:var(--accent); stroke-width:2; stroke-linecap:round; stroke-linejoin:round; }
   .go { flex:none; width:18px; height:18px; fill:none; stroke:var(--faint); stroke-width:2; stroke-linecap:round; stroke-linejoin:round; transition:transform .2s ease,stroke .2s ease; }
   .card:hover .go { stroke:rgb(var(--c)); transform:translateX(3px); }
   .cta { margin:28px 0 0; display:flex; flex-direction:column; gap:12px; align-items:stretch; }
@@ -63,6 +66,8 @@
     <h1>Servicios de <span>Axionix</span></h1>
     <p>Un ecosistema completo para operar, automatizar y hacer crecer tu negocio. Toca el servicio que te interesa y te atendemos por WhatsApp.</p>
   </header>
+
+  <a class="pk-link" href="Paquetes.html"><span><strong>Paquetes por giro de negocio</strong><small>Cafés, desayunadores, barberías, consultorios y restaurantes</small></span><svg viewBox="0 0 24 24" aria-hidden="true"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg></a>
 
   <nav class="grid" aria-label="Servicios">
     <a class="card" href="https://wa.me/526183259452?text=Hola%2C%20me%20interesa%3A%20Agentes%20de%20IA%20para%20WhatsApp" target="_blank" rel="noopener" style="--c:37,211,102">

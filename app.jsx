@@ -659,6 +659,11 @@ function Servicios() {
             );
           })}
         </div>
+        <div style={{ textAlign: 'center', marginTop: 28 }}>
+          <a href="Paquetes.html" className="btn btn-outline" style={{ padding: '14px 24px', fontSize: 15 }}>
+            Ver paquetes por giro de negocio <Icon.Arrow size={15} />
+          </a>
+        </div>
       </div>
       <style>{`
         .svc-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
