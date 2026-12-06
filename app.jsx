@@ -129,180 +129,92 @@ function Navbar() {
   );
 }
 
-// ---------- Hero Parallax Shapes ----------
-function HeroParallax() {
-  const shapesRef = useRef([]);
+// ---------- Hero · AXIONIX — THE INTELLIGENCE CORE ----------
+// La escena 3D (partículas, red neuronal, anillos, pulsos) vive en hero-core.js
+// (Three.js + GSAP + ScrollTrigger, carga diferida). Aquí solo está el marcado:
+// textos, CTAs y las tarjetas de servicio que orbitan el núcleo.
+const HERO_NODES = [
+  { k: 'ai',  label: ['Agentes de', 'IA'],               fx: '33%', fy: '13%',
+    icon: <><rect x="4" y="8.5" width="16" height="10.5" rx="3"/><path d="M12 8.5V5.2"/><circle cx="12" cy="4" r="1.2"/><circle cx="9" cy="13.5" r="1.2"/><circle cx="15" cy="13.5" r="1.2"/><path d="M9.5 16.6h5M2 12.5v3M22 12.5v3"/></> },
+  { k: 'inv', label: ['Digitalización', 'de inventario'], fx: '80%', fy: '13%',
+    icon: <><path d="M2.97 12.92A2 2 0 0 0 2 14.63v3.24a2 2 0 0 0 .97 1.71l3 1.8a2 2 0 0 0 2.06 0L12 19v-5.5l-5-3-4.03 2.42Z"/><path d="m7 16.5-4.74-2.85M7 16.5l5-3M7 16.5v5.17"/><path d="M12 13.5V19l3.97 2.38a2 2 0 0 0 2.06 0l3-1.8a2 2 0 0 0 .97-1.71v-3.24a2 2 0 0 0-.97-1.71L17 10.5l-5 3Z"/><path d="m17 16.5-5-3M17 16.5l4.74-2.85M17 16.5v5.17"/><path d="M7.97 4.42A2 2 0 0 0 7 6.13v4.37l5 3 5-3V6.13a2 2 0 0 0-.97-1.71l-3-1.8a2 2 0 0 0-2.06 0l-3 1.8Z"/><path d="M12 8 7.26 5.15M12 8l4.74-2.85M12 13.5V8"/></> },
+  { k: 'web', label: ['Sitios web', 'y software'],       fx: '14%', fy: '46%',
+    icon: <><rect x="4" y="5" width="16" height="11" rx="1.6"/><path d="M2 19.5h20"/><path d="m9.6 8.6-1.8 2.4 1.8 2.4M14.4 8.6l1.8 2.4-1.8 2.4"/></> },
+  { k: 'rsv', label: ['Reservaciones'],                   fx: '90%', fy: '48%',
+    icon: <><rect x="3.5" y="5" width="17" height="15.5" rx="2.6"/><path d="M8 3v4M16 3v4M3.5 10h17"/><path d="m9 15.2 2 2 4-4"/></> },
+  { k: 'pos', label: ['Punto', 'de venta'],               fx: '24%', fy: '84%',
+    icon: <><rect x="6" y="3" width="12" height="6" rx="1.2"/><path d="M4 21v-9a1 1 0 0 1 1-1h14a1 1 0 0 1 1 1v9z"/><path d="M8 15h.01M12 15h.01M16 15h.01M8 18h.01M12 18h.01M16 18h.01"/></> },
+  { k: 'nfc', label: ['Menús', 'NFC / QR'],               fx: '78%', fy: '84%',
+    icon: <><rect x="3" y="3" width="7" height="7" rx="1.2"/><rect x="14" y="3" width="7" height="7" rx="1.2"/><rect x="3" y="14" width="7" height="7" rx="1.2"/><path d="M14 14h3v3h-3zM20 14v.01M14 20.5h3M20.5 17v4"/></> },
+];
 
-  useEffect(() => {
-    const handleMouseMove = (e) => {
-      const { innerWidth, innerHeight } = window;
-      const x = (e.clientX / innerWidth - 0.5) * 2;
-      const y = (e.clientY / innerHeight - 0.5) * 2;
-      const speeds = [10, 16, 8, 22, 13];
-      shapesRef.current.forEach((el, i) => {
-        if (!el) return;
-        el.style.transform = `translate(${x * speeds[i]}px, ${y * speeds[i]}px)`;
-      });
-    };
-    window.addEventListener('mousemove', handleMouseMove);
-    return () => window.removeEventListener('mousemove', handleMouseMove);
-  }, []);
-
-  const base = { position: 'absolute', pointerEvents: 'none', transition: 'transform 0.12s ease-out' };
-
-  return (
-    <div style={{ position: 'absolute', inset: 0, overflow: 'hidden', pointerEvents: 'none', zIndex: 0 }}>
-      {/* Large circle top-left */}
-      <svg ref={el => shapesRef.current[0] = el} style={{ ...base, top: '8%', left: '3%', opacity: 0.18 }} width="140" height="140" viewBox="0 0 140 140" fill="none">
-        <circle cx="70" cy="70" r="68" stroke="var(--accent)" strokeWidth="1.5"/>
-        <circle cx="70" cy="70" r="48" stroke="var(--accent)" strokeWidth="0.75" strokeDasharray="5 10"/>
-      </svg>
-
-      {/* Triangle bottom-left */}
-      <svg ref={el => shapesRef.current[1] = el} style={{ ...base, bottom: '15%', left: '1%', opacity: 0.15 }} width="90" height="90" viewBox="0 0 90 90" fill="none">
-        <polygon points="45,6 84,78 6,78" stroke="var(--accent-2)" strokeWidth="1.5"/>
-        <polygon points="45,22 70,66 20,66" stroke="var(--accent-2)" strokeWidth="0.5" opacity="0.6"/>
-      </svg>
-
-      {/* Hexagon top-right */}
-      <svg ref={el => shapesRef.current[2] = el} style={{ ...base, top: '12%', right: '6%', opacity: 0.2 }} width="100" height="100" viewBox="0 0 100 100" fill="none">
-        <polygon points="50,5 88,27.5 88,72.5 50,95 12,72.5 12,27.5" stroke="var(--accent)" strokeWidth="1.5"/>
-        <polygon points="50,22 72,34.5 72,59.5 50,72 28,59.5 28,34.5" stroke="var(--accent)" strokeWidth="0.6" opacity="0.5"/>
-      </svg>
-
-      {/* Cross bottom-right */}
-      <svg ref={el => shapesRef.current[3] = el} style={{ ...base, bottom: '20%', right: '4%', opacity: 0.22 }} width="56" height="56" viewBox="0 0 56 56" fill="none">
-        <line x1="28" y1="4" x2="28" y2="52" stroke="var(--accent-2)" strokeWidth="1.5"/>
-        <line x1="4" y1="28" x2="52" y2="28" stroke="var(--accent-2)" strokeWidth="1.5"/>
-        <circle cx="28" cy="28" r="6" stroke="var(--accent-2)" strokeWidth="1"/>
-      </svg>
-
-      {/* Rotated diamond mid-right */}
-      <svg ref={el => shapesRef.current[4] = el} style={{ ...base, top: '42%', right: '14%', opacity: 0.16 }} width="60" height="60" viewBox="0 0 60 60" fill="none">
-        <rect x="12" y="12" width="36" height="36" stroke="var(--accent)" strokeWidth="1.5" transform="rotate(45 30 30)"/>
-        <rect x="20" y="20" width="20" height="20" stroke="var(--accent)" strokeWidth="0.6" transform="rotate(45 30 30)"/>
-      </svg>
-
-      {/* Scan-line dots grid */}
-      <svg style={{ ...base, top: '30%', left: '8%', opacity: 0.12 }} width="80" height="80" viewBox="0 0 80 80" fill="none">
-        {[0,20,40,60].map(row => [0,20,40,60].map(col => (
-          <circle key={`${row}-${col}`} cx={col + 10} cy={row + 10} r="1.5" fill="var(--accent)"/>
-        )))}
-      </svg>
-    </div>
-  );
-}
-
-// ---------- Hero ----------
 function Hero() {
-  const videoRef = useRef(null);
   return (
-    <section style={{ paddingTop: 72, paddingBottom: 88, position: 'relative', overflow: 'hidden' }}>
-      <HeroParallax />
-      <div className="container" style={{ position: 'relative', zIndex: 1 }}>
-        <div className="fade-up" style={{ display: 'grid', gridTemplateColumns: '1fr', gap: 48, alignItems: 'center' }}>
-          {/* copy */}
-          <div style={{ display: 'grid', gridTemplateColumns: 'minmax(0, 1fr) minmax(0, 1.1fr)', gap: 56, alignItems: 'center' }} className="hero-grid">
-            <div style={{ maxWidth: 580 }}>
-              <div className="tag" style={{ marginBottom: 24 }}>
-                <span className="pulse-dot" />
-                <span>SISTEMA OPERATIVO EMPRESARIAL · MX</span>
-              </div>
-              <h1 style={{ marginBottom: 24 }}>
-                Automatiza y <span className="gradient-text">escala</span> tu negocio con Axionix.
-              </h1>
-              <p style={{ fontSize: 18, color: 'var(--text-dim)', maxWidth: 520, marginBottom: 36 }}>
-                El sistema operativo empresarial y plataforma de Punto de Venta (POS) en la nube, diseñado para negocios locales y empresas en crecimiento en México.
-              </p>
-              <div style={{ display: 'flex', gap: 12, flexWrap: 'wrap', marginBottom: 32 }}>
-                <a href="#servicios" className="btn btn-primary" style={{ padding: '14px 22px', fontSize: 15 }}>
-                  Explorar Plataforma <Icon.Arrow size={15} />
-                </a>
-                <a href="POS.html" className="btn btn-outline" style={{ padding: '14px 22px', fontSize: 15 }}>
-                  Conocer Axionix POS
-                </a>
-              </div>
-              <div style={{ display: 'flex', gap: 24, flexWrap: 'wrap' }}>
-                {[
-                  { n: '9', l: 'Servicios' },
-                  { n: '3', l: 'Divisiones' },
-                  { n: 'Durango', l: 'México' },
-                ].map(s => (
-                  <div key={s.l}>
-                    <div className="mono" style={{ fontSize: 20, fontWeight: 500, color: 'var(--text)' }}>{s.n}</div>
-                    <div style={{ fontSize: 11, color: 'var(--text-faint)', textTransform: 'uppercase', letterSpacing: '0.08em', marginTop: 2 }}>{s.l}</div>
-                  </div>
-                ))}
-              </div>
-            </div>
+    <section className="hx" id="hero" aria-label="Axionix · Inteligencia para negocios">
+      <div className="hx-light" aria-hidden="true" />
+      <div className="hx-shaft" aria-hidden="true" />
+      <div className="hx-fx" aria-hidden="true" />
 
-            {/* video */}
-            <div style={{ position: 'relative' }}>
-              <VideoPanel videoRef={videoRef} />
-            </div>
+      <div className="container hx-grid">
+        <div className="hx-copy">
+          <div className="tag" style={{ marginBottom: 26 }}>
+            <span className="pulse-dot" />
+            <span>INTELIGENCIA PARA NEGOCIOS</span>
+          </div>
+          <h1>
+            El futuro de tu negocio.{' '}
+            <span className="gradient-text">Empieza aquí.</span>
+          </h1>
+          <p className="hx-sub">
+            Automatización, software y experiencias digitales para negocios modernos.
+          </p>
+          <div className="hx-cta">
+            <a href="#servicios" className="btn btn-primary" style={{ padding: '14px 24px', fontSize: 15 }}>
+              Explorar servicios <Icon.Arrow size={15} />
+            </a>
+            <a href="Proyectos.html" className="btn btn-outline" style={{ padding: '14px 24px', fontSize: 15 }}>
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinejoin="round" aria-hidden="true"><path d="M7 5v14l12-7z"/></svg>
+              Ver proyectos
+            </a>
+          </div>
+        </div>
+
+        <div className="hx-anchor">
+          {/* Fallback sin WebGL: núcleo en SVG */}
+          <svg className="hx-fallback" viewBox="-200 -200 400 400" aria-hidden="true">
+            <defs>
+              <radialGradient id="hxg" cx="50%" cy="50%" r="50%">
+                <stop offset="0" stopColor="#22d3ee" stopOpacity=".28"/>
+                <stop offset=".6" stopColor="#3b82f6" stopOpacity=".16"/>
+                <stop offset="1" stopColor="#3b82f6" stopOpacity="0"/>
+              </radialGradient>
+            </defs>
+            <circle r="190" fill="url(#hxg)"/>
+            <g fill="none" stroke="#5aa2ff" strokeWidth="1" opacity=".55">
+              <circle r="120"/>
+              <ellipse rx="120" ry="40"/><ellipse rx="120" ry="80"/>
+              <ellipse rx="40" ry="120"/><ellipse rx="80" ry="120"/>
+              <ellipse rx="170" ry="52" transform="rotate(-18)" strokeDasharray="3 7" opacity=".6"/>
+            </g>
+            <g fill="#9fe8ff">
+              {[[-80,-50],[-30,-100],[60,-82],[100,-10],[70,70],[-20,105],[-95,40],[10,-20],[-50,10],[40,30]].map((p, i) => <circle key={i} cx={p[0]} cy={p[1]} r={i % 3 === 0 ? 2.6 : 1.6}/>)}
+            </g>
+            <image href="assets/axionix-logo-full.png" x="-58" y="-38" width="116" height="75.4"/>
+          </svg>
+
+          <div className="hx-orbit">
+            {HERO_NODES.map(n => (
+              <a key={n.k} href="#servicios" className="hx-card" data-k={n.k} style={{ '--fx': n.fx, '--fy': n.fy }}>
+                <svg className="hx-ic" width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">{n.icon}</svg>
+                <span className="hx-lb">{n.label.map((l, i) => <span key={i}>{l}</span>)}</span>
+              </a>
+            ))}
           </div>
         </div>
       </div>
-      <style>{`
-        @media (max-width: 900px) { .hero-grid { grid-template-columns: 1fr !important; gap: 40px !important; } }
-      `}</style>
+
+      <div className="hx-scroll" aria-hidden="true"><i /></div>
     </section>
-  );
-}
-
-function VideoPanel({ videoRef }) {
-  return (
-    <div style={{ position: 'relative' }}>
-      {/* Floating UI labels around video */}
-      <div style={{ position: 'absolute', top: -14, left: 20, zIndex: 3 }}>
-        <div className="tag" style={{ background: 'rgba(5,7,13,0.9)' }}>
-          <span className="pulse-dot" />
-          AXIONIX_CORE · ACTIVE
-        </div>
-      </div>
-      <div style={{ position: 'absolute', bottom: -14, right: 20, zIndex: 3 }}>
-        <div className="tag" style={{ background: 'rgba(5,7,13,0.9)' }}>
-          <Icon.Bolt size={12} />
-          <span>NODE.REGION: MX-CENTRAL</span>
-        </div>
-      </div>
-
-      <div className="hero-video-wrap corner-marks">
-        <div className="hero-video-inner" style={{ aspectRatio: '16 / 10' }}>
-          <video
-            ref={videoRef}
-            autoPlay loop muted playsInline poster="assets/axionix-hero-poster.webp" aria-hidden="true"
-            style={{ width: '100%', height: '100%', objectFit: 'cover', display: 'block' }}
-            onError={(e) => { e.target.style.display = 'none'; }}
-          >
-            <source src="assets/axionix-hero-v2.mp4" type="video/mp4" />
-          </video>
-          {/* scanline overlay */}
-          <div style={{
-            position: 'absolute', inset: 0,
-            background: 'linear-gradient(180deg, transparent 0%, transparent 95%, rgba(34,211,238,0.12) 100%)',
-            mixBlendMode: 'screen',
-            pointerEvents: 'none'
-          }} />
-          {/* subtle inner border */}
-          <div style={{
-            position: 'absolute', inset: 8, borderRadius: 12,
-            border: '1px solid rgba(34,211,238,0.15)',
-            pointerEvents: 'none'
-          }} />
-        </div>
-      </div>
-
-      {/* Code strip underneath */}
-      <div style={{ marginTop: 14, display: 'flex', justifyContent: 'space-between', alignItems: 'center', padding: '0 4px' }}>
-        <span className="code-line">
-          <span className="k">axionix</span>.runtime(<span className="s">"production"</span>)
-        </span>
-        <span className="code-line" style={{ color: 'var(--accent)' }}>
-          ● streaming
-        </span>
-      </div>
-    </div>
   );
 }
 
