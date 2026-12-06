@@ -107,7 +107,7 @@
 
       var state = {
         part: 0, form: 0, net: 0, logo: 0, rings: 0, link: 0, floor: 0,
-        scroll: 0, scrollT: 0, speed: 1, speedT: 1, orbit: 0, time: 0,
+        scroll: 0, exit: 0, spin: 0, speed: 1, speedT: 1, orbit: 0, time: 0,
         mx: 0, my: 0, hover: -1, visible: true
       };
       if (reduced) { state.part = state.form = state.net = state.logo = state.rings = state.link = state.floor = 1; }
@@ -456,6 +456,7 @@
         fMat.uniforms.uWidth.value = W * 1.5; fMat.uniforms.uDepth.value = Math.min(1500, D * 1.1);
         fMat.uniforms.uAmp.value = H * .05;
         floor.position.set(0, -H * .5 - H * .02 + H * .07, D * .16);
+        if (typeof measureTrack === 'function' && scrolly) { measureTrack(); ScrollTrigger.refresh(); }
       }
 
       /* ---------- hover / interactions ---------- */
@@ -479,49 +480,84 @@
         }, { passive: true });
       }
 
-      /* ---------- timeline de entrada ---------- */
+      /* ---------- animación guiada por scroll ----------
+         El hero queda fijo (position:sticky dentro de .hx-track) y el progreso
+         del scroll arma el núcleo:
+           0–26 %  las partículas forman la esfera
+           18–44 % logo, red neuronal y anillos
+           38–75 % aparecen los servicios (escalonados)
+           70–80 % conexiones y pulsos de energía
+           86–100% salida: la esfera se expande y da paso a la siguiente sección
+         Antes de hacer scroll, una entrada breve muestra la nube de partículas. */
       root.classList.add('is-live');
+      var track = root.parentElement && root.parentElement.classList.contains('hx-track') ? root.parentElement : null;
+      var hint = root.querySelector('.hx-scroll');
+      var scrolly = !reduced && !!track;
+      var stickyTop = 0, dist = 0;
+      function measureTrack() {
+        if (!scrolly) return;
+        var vh = window.innerHeight;
+        track.classList.add('is-scrolly');
+        var hh = root.offsetHeight;
+        stickyTop = Math.min(0, vh - hh);                 // si el hero es más alto que la pantalla, se fija por abajo
+        dist = Math.round(vh * (small ? 1.35 : 1.75));
+        root.style.setProperty('--hx-top', stickyTop + 'px');
+        track.style.height = (hh + dist) + 'px';
+      }
       if (!reduced) {
-        var tl = gsap.timeline({ delay: .1 });
-        tl.to(state, { part: 1, duration: 1.0, ease: 'power1.out' }, 0)               // 0–1 s   partículas
+        gsap.timeline({ delay: .1 })
+          .to(state, { part: 1, duration: 1.2, ease: 'power1.out' }, 0)
           .to(state, { floor: 1, duration: 2.4, ease: 'power1.out' }, .3)
-          .to(state, { form: 1, duration: 1.5, ease: 'power2.inOut' }, 1.0)           // 1–2.5 s núcleo
-          .to(state, { logo: 1, duration: 1.1, ease: 'power2.out' }, 1.9)
-          .to(state, { net: 1, duration: 1.3, ease: 'power1.inOut' }, 2.0)
-          .to(state, { rings: 1, duration: 1.3, ease: 'power2.out' }, 2.3);
-        cards.forEach(function (c, i) {                                               // 2.5–4 s servicios
-          tl.to(c, { intro: 1, duration: .95, ease: 'back.out(1.35)' }, 2.5 + i * .25);
-        });
-        tl.to(state, { link: 1, duration: 1.0, ease: 'power2.out' }, 4.0);            // 4–5 s   conexiones y pulsos
-        tl.add(function () { ambientNext = state.time; }, 4.4);
+          .to(state, { form: .1, duration: 1.4, ease: 'power2.out' }, .2);   // la nube "respira" hacia el centro
+
+        if (scrolly) {
+          measureTrack();
+          var st = gsap.timeline({
+            defaults: { ease: 'none' },
+            scrollTrigger: {
+              trigger: track, scrub: .9, invalidateOnRefresh: true,
+              start: function () { return 'top ' + stickyTop + 'px'; },
+              end: function () { return '+=' + dist; }
+            }
+          });
+          st.fromTo(state, { form: .1 }, { form: 1, duration: .26, ease: 'power2.inOut' }, 0)
+            .to(state, { spin: 1, duration: 1 }, 0)
+            .to(state, { logo: 1, duration: .14, ease: 'power2.out' }, .18)
+            .to(state, { net: 1, duration: .18, ease: 'power1.inOut' }, .22)
+            .to(state, { rings: 1, duration: .14, ease: 'power2.out' }, .30);
+          cards.forEach(function (c, i) {
+            st.to(c, { intro: 1, duration: .14, ease: 'back.out(1.35)' }, .38 + i * .045);
+          });
+          st.to(state, { link: 1, duration: .10, ease: 'power2.out' }, .70)
+            .to(state, { exit: 1, duration: .14, ease: 'power1.in' }, .86);
+          if (hint) st.to(hint, { opacity: 0, y: 10, duration: .05 }, 0);
+          if (copy) st.to(copy, { opacity: 0, yPercent: -10, duration: .14, ease: 'power1.in' }, .86);
+        } else {
+          // sin contenedor de scroll: animación por tiempo (respaldo)
+          var tl = gsap.timeline({ delay: 1.2 });
+          tl.to(state, { form: 1, duration: 1.5, ease: 'power2.inOut' }, 0)
+            .to(state, { logo: 1, duration: 1.1 }, .9).to(state, { net: 1, duration: 1.3 }, 1)
+            .to(state, { rings: 1, duration: 1.3 }, 1.3);
+          cards.forEach(function (c, i) { tl.to(c, { intro: 1, duration: .95, ease: 'back.out(1.35)' }, 1.5 + i * .25); });
+          tl.to(state, { link: 1, duration: 1 }, 3);
+        }
       } else {
         cards.forEach(function (c) { c.intro = 1; });
-      }
-
-      /* ---------- scroll cinematográfico ---------- */
-      ScrollTrigger.create({
-        trigger: root, start: 'top top', end: 'bottom top', scrub: true,
-        onUpdate: function (self) { state.scrollT = self.progress; if (reduced) renderOnce(); },
-        onToggle: function (self) { state.visible = self.isActive; }
-      });
-      if (copy && !reduced) {
-        gsap.to(copy, {
-          yPercent: -14, opacity: 0.0, ease: 'none',
-          scrollTrigger: { trigger: root, start: 'top top', end: 'bottom 35%', scrub: true }
-        });
+        if (hint) hint.style.display = 'none';
       }
 
       /* ---------- loop ---------- */
-      var ambientNext = 1e9, ambientI = 0;
+      var ambientNext = 0, ambientI = 0;
       var frameAcc = 0, frameN = 0, perfEpoch = 0;
       var eul = new THREE.Euler(), tv = new THREE.Vector3(), tv2 = new THREE.Vector3();
+      var coreSpin = 0;
       var smooth = function (a, b, t) { return a + (b - a) * t; };
       var clamp01 = function (x) { return x < 0 ? 0 : x > 1 ? 1 : x; };
 
       function update(dt) {
         state.time += dt; U.uTime.value = state.time;
         // scroll suavizado
-        state.scroll = smooth(state.scroll, state.scrollT, reduced ? 1 : 1 - Math.pow(.0008, dt));
+        state.scroll = state.exit;
         var s = state.scroll, sx = clamp01((s - .05) / .95);
         state.speed = smooth(state.speed, state.speedT, 1 - Math.pow(.02, dt));
         if (!reduced) state.orbit += dt * state.speed * (1 + s * 1.5);
@@ -536,7 +572,7 @@
         world.updateMatrixWorld(true);
 
         // giro del núcleo
-        if (!reduced) { core.rotation.y += dt * (.11 + s * .5) * (.4 + .6 * state.speed); core.rotation.x = .22 + Math.sin(state.time * .21) * .05; }
+        if (!reduced) { coreSpin += dt * (.11 + s * .5) * (.4 + .6 * state.speed); core.rotation.y = coreSpin + state.spin * Math.PI * 1.1; core.rotation.x = .22 + Math.sin(state.time * .21) * .05; }
         else { core.rotation.set(.22, .6, 0); }
         floor.position.y = -H * .5 + H * .09 - s * H * .1;
 
@@ -557,7 +593,7 @@
 
         // pulsos de superficie (ambient + eventos)
         for (var p = 0; p < 3; p++) { var pu = pulses[p]; if (pu.w >= 0) { pu.w += dt / 1.7; if (pu.w > 1) pu.w = -1; } }
-        if (!reduced && state.time > ambientNext) {
+        if (!reduced && state.link > .5 && state.time > ambientNext) {
           var nd = nodePos[(rnd() * M) | 0];
           var k2 = ambientI++ % 3; pulses[k2].set(nd.x, nd.y, nd.z, 0);
           ambientNext = state.time + 1.4 + rnd() * 1.4;
@@ -566,9 +602,9 @@
         // tarjetas
         for (var i = 0; i < CN; i++) {
           var c = cards[i], rg = RING[c.ring];
-          var th = c.th0 + state.orbit * rg.w * (c.ring === 1 ? 1 : 1);
+          var th = c.th0 + state.orbit * rg.w + state.spin * .9;
           var e = c.intro; var ee = 1 - Math.pow(1 - clamp01(e), 3);
-          var rad = R * rg.r * rx * (.32 + .68 * ee) * (1 + sx * .9);
+          var rad = R * rg.r * rx * (.32 + .68 * ee) * (1 + sx * .45);
           tv.set(Math.cos(th) * rad, 0, Math.sin(th) * rad).applyEuler(rg.eul);
           tv.x *= xsq;
           c.pos.copy(tv);                                   // coords locales de "world"
@@ -578,7 +614,7 @@
           var front = clamp01((tv.z / (R * rg.r * rx)) * .5 + .5);
           c.front = front;
           var k = sc * (.8 + .2 * front) * (.55 + .45 * ee) * (1 + c.hl * .1);
-          var op = clamp01(e * 1.4) * (.62 + .38 * front) * clamp01(1 - sx * 1.5);
+          var op = clamp01(e * 1.4) * (.62 + .38 * front) * clamp01(1 - sx * 2.4);
           op = Math.max(op, c.hl * clamp01(e) * (1 - sx));
           var tilt = (tv2.x / (R * 2.2)) * 4 - world.rotation.y * 6;
           c.el.style.transform = 'translate3d(' + (scrX - layoutInfo.aL).toFixed(1) + 'px,' + (scrY - layoutInfo.aT).toFixed(1) + 'px,0) translate(-50%,-50%) rotate(' + tilt.toFixed(2) + 'deg) scale(' + k.toFixed(3) + ')';
@@ -623,6 +659,7 @@
       if (document.fonts && document.fonts.ready) document.fonts.ready.then(function () { layout(); if (reduced) renderOnce(); });
       var rto; var ro = new ResizeObserver(function () { clearTimeout(rto); rto = setTimeout(function () { layout(); if (reduced) renderOnce(); }, 80); });
       ro.observe(root); ro.observe(anchor);
+      window.addEventListener('resize', function () { clearTimeout(rto); rto = setTimeout(function () { layout(); }, 120); });
 
       if (reduced) { renderOnce(); }
       else { gsap.ticker.add(tick); gsap.ticker.lagSmoothing(500, 33); }

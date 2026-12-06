@@ -29,6 +29,8 @@
   }
   * { box-sizing: border-box; }
   html, body { margin: 0; padding: 0; background: var(--bg); color: var(--text); font-family: 'Inter', system-ui, sans-serif; -webkit-font-smoothing: antialiased; overflow-x: hidden; }
+  /* clip (no hidden) para no crear un contenedor de scroll: permite position:sticky (nav y hero) */
+  @supports (overflow: clip) { html, body { overflow-x: clip; } }
   body::before {
     content: "";
     position: fixed; inset: 0;

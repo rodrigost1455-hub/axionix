@@ -150,6 +150,7 @@ const HERO_NODES = [
 
 function Hero() {
   return (
+    <div className="hx-track">
     <section className="hx" id="hero" aria-label="Axionix · Inteligencia para negocios">
       <div className="hx-light" aria-hidden="true" />
       <div className="hx-shaft" aria-hidden="true" />
@@ -213,8 +214,9 @@ function Hero() {
         </div>
       </div>
 
-      <div className="hx-scroll" aria-hidden="true"><i /></div>
+      <div className="hx-scroll" aria-hidden="true"><span className="hx-mouse"><i /></span><b>Desliza</b></div>
     </section>
+    </div>
   );
 }
 
