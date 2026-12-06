@@ -107,14 +107,15 @@
 
       var state = {
         part: 0, form: 0, net: 0, logo: 0, rings: 0, link: 0, floor: 0,
-        scroll: 0, exit: 0, spin: 0, speed: 1, speedT: 1, orbit: 0, time: 0,
+        scroll: 0, exit: 0, p: 0, pT: 0, formS: 0, logoS: 0, netS: 0, ringsS: 0, linkS: 0, speed: 1, speedT: 1, orbit: 0, time: 0,
         mx: 0, my: 0, hover: -1, visible: true
       };
       if (reduced) { state.part = state.form = state.net = state.logo = state.rings = state.link = state.floor = 1; }
 
       var U = {   // uniformes compartidos
         uTime: { value: 0 }, uD: { value: 1000 }, uR: { value: R }, uPR: { value: pr },
-        uPulse: { value: [new THREE.Vector4(0, 0, 1, -1), new THREE.Vector4(0, 0, 1, -1), new THREE.Vector4(0, 0, 1, -1)] }
+        uPulse: { value: [new THREE.Vector4(0, 0, 1, -1), new THREE.Vector4(0, 0, 1, -1), new THREE.Vector4(0, 0, 1, -1)] },
+        uTint: { value: new THREE.Vector3(.231, .51, .965) }, uTintA: { value: 0 }
       };
 
       var rnd = Math.random;
@@ -145,7 +146,7 @@
       pGeo.setAttribute('aRand', new THREE.BufferAttribute(gRand, 4));
 
       var COMMON_UNI = function (extra) {
-        var o = { uTime: U.uTime, uD: U.uD, uR: U.uR, uPR: U.uPR, uPulse: U.uPulse };
+        var o = { uTime: U.uTime, uD: U.uD, uR: U.uR, uPR: U.uPR, uPulse: U.uPulse, uTint: U.uTint, uTintA: U.uTintA };
         for (var k in extra) o[k] = extra[k];
         return o;
       };
@@ -155,7 +156,7 @@
         uniforms: COMMON_UNI({ uForm: { value: 0 }, uAlpha: { value: 0 }, uSize: { value: 2.05 }, uExpand: { value: 0 } }),
         vertexShader: [
           'attribute vec3 aTarget; attribute vec3 aScatter; attribute vec4 aRand;',
-          'uniform float uTime,uForm,uAlpha,uSize,uPR,uD,uR,uExpand; uniform vec4 uPulse[3];',
+          'uniform float uTime,uForm,uAlpha,uSize,uPR,uD,uR,uExpand,uTintA; uniform vec4 uPulse[3]; uniform vec3 uTint;',
           'varying float vA; varying vec3 vC;',
           'const float PI=3.14159265;',
           'mat2 rot(float a){float s=sin(a),c=cos(a);return mat2(c,-s,s,c);}',
@@ -177,7 +178,7 @@
           '  vec4 mv=modelViewMatrix*vec4(p,1.);',
           '  float front=smoothstep(-uR,uR,mv.z+uD);',
           '  vA=e*uAlpha*1.25*(.26+.74*front)*(.62+.38*(tw*.5+.5))*(1.-uExpand*.75);',
-          '  vec3 c=mix(vec3(.231,.510,.965),vec3(.133,.827,.933),aRand.w);',
+          '  vec3 c=mix(vec3(.231,.510,.965),vec3(.133,.827,.933),aRand.w); c=mix(c,uTint*(.85+aRand.w*.4),uTintA*(.35+.4*aRand.y));',
           '  vC=mix(c,vec3(1.),clamp(glow*.85+step(.97,aRand.w)*.65,0.,1.));',
           '  gl_PointSize=(.85+aRand.y*1.5+glow*1.6)*uSize*uPR*(uD/-mv.z);',
           '  gl_Position=projectionMatrix*mv;',
@@ -210,20 +211,20 @@
         uniforms: COMMON_UNI({ uNet: { value: 0 }, uAlpha: { value: 1 } }),
         vertexShader: [
           'attribute vec3 aTarget; attribute vec4 aRand;',
-          'uniform float uTime,uNet,uPR,uD,uR,uAlpha; varying float vA;',
+          'uniform float uTime,uNet,uPR,uD,uR,uAlpha,uTintA; uniform vec3 uTint; varying float vA; varying vec3 vT;',
           'void main(){',
           '  float k=clamp((uNet-aRand.x*.6)/.4,0.,1.);',
           '  vec3 p=aTarget*uR*1.0; vec4 mv=modelViewMatrix*vec4(p,1.);',
           '  float front=smoothstep(-uR,uR,mv.z+uD);',
           '  float bl=.55+.45*sin(uTime*1.6+aRand.z*6.28);',
-          '  vA=k*uAlpha*(.35+.65*front)*bl;',
+          '  vA=k*uAlpha*(.35+.65*front)*bl; vT=mix(vec3(.2,.62,1.),uTint,uTintA*.8);',
           '  gl_PointSize=(3.4+aRand.y*4.)*uPR*(uD/-mv.z)*(.4+.6*k);',
           '  gl_Position=projectionMatrix*mv; }'
         ].join('\n'),
         fragmentShader: [
-          'varying float vA; void main(){ float d=length(gl_PointCoord-.5); if(d>.5) discard;',
+          'varying float vA; varying vec3 vT; void main(){ float d=length(gl_PointCoord-.5); if(d>.5) discard;',
           '  float a=smoothstep(.5,0.,d); float c=smoothstep(.16,0.,d);',
-          '  gl_FragColor=vec4(mix(vec3(.2,.62,1.),vec3(1.),c),(a*a*.9+c)*vA); }'
+          '  gl_FragColor=vec4(mix(vT,vec3(1.),c),(a*a*.9+c)*vA); }'
         ].join('\n')
       });
       var nodes = new THREE.Points(nGeo, nMat);
@@ -262,8 +263,8 @@
         transparent: true, depthWrite: false, depthTest: false, blending: THREE.AdditiveBlending,
         uniforms: COMMON_UNI({ uNet: { value: 0 }, uLink: { value: 0 }, uAlpha: { value: 1 } }),
         vertexShader: [
-          'attribute float aT,aSeed,aDelay,aLong; uniform float uTime,uNet,uLink,uD,uR,uAlpha;',
-          'varying float vA; varying float vH;',
+          'attribute float aT,aSeed,aDelay,aLong; uniform float uTime,uNet,uLink,uD,uR,uAlpha,uTintA; uniform vec3 uTint;',
+          'varying float vA; varying float vH; varying vec3 vT;',
           'void main(){',
           '  float prog=clamp((uNet-aDelay*.6)/.4,0.,1.);',
           '  vec3 p=position*uR; vec4 mv=modelViewMatrix*vec4(p,1.);',
@@ -272,12 +273,13 @@
           '  float pos=fract(uTime*.32+aSeed*3.7);',
           '  float gate=step(.52,fract(aSeed*7.3+uTime*.07));',
           '  float x=(aT-pos)*7.; vH=exp(-x*x)*gate*uLink;',
+          '  vT=mix(vec3(.23,.51,.97),uTint,uTintA*.75);',
           '  vA=prog*step(aT,prog)*uAlpha*(.15+.3*front)*(1.-aLong*.45);',
           '  gl_Position=projectionMatrix*mv; }'
         ].join('\n'),
         fragmentShader: [
-          'varying float vA; varying float vH;',
-          'void main(){ vec3 c=mix(vec3(.23,.51,.97),vec3(.7,.95,1.),clamp(vH,0.,1.));',
+          'varying float vA; varying float vH; varying vec3 vT;',
+          'void main(){ vec3 c=mix(vT,vec3(.8,.97,1.),clamp(vH,0.,1.));',
           '  gl_FragColor=vec4(c,vA+vH*.85); }'
         ].join('\n')
       });
@@ -315,42 +317,38 @@
         loop.rotation.copy(rg.eul); rGroup.add(loop); ringMats.push(m); rg.mesh = loop;
       });
 
-      // cards → rings (2 por anillo, fase opuesta)
-      var ASSIGN = [
-        { ring: 0, th: -135 }, // ai
-        { ring: 1, th: -45 },  // inv
-        { ring: 2, th: 180 },  // web
-        { ring: 2, th: 0 },    // rsv
-        { ring: 1, th: 135 },  // pos
-        { ring: 0, th: 45 }    // nfc
-      ];
+      // tarjetas → anillos (3 por anillo, separadas 120°)
+      var BASE = [-120, -40, 200];
       var CN = cardEls.length;
       var cards = cardEls.map(function (el, idx) {
-        var as = ASSIGN[idx % ASSIGN.length];
-        return { el: el, ring: as.ring, th0: as.th * Math.PI / 180, intro: 0, hl: 0, pos: new THREE.Vector3(), w: 120, h: 50, x: 0, y: 0, front: 1, s: 1 };
+        var ring = idx % 3, k = Math.floor(idx / 3);
+        var col = (el.getAttribute('data-c') || '59,130,246').split(',').map(function (n) { return (+n) / 255; });
+        return { el: el, ring: ring, th0: (BASE[ring] + k * 120) * Math.PI / 180, col: col, intro: 0, hl: 0, on: 0,
+                 pos: new THREE.Vector3(), w: 120, h: 44, front: 1 };
       });
+      var ringOff = [0, 0, 0];
 
       // beams (núcleo → tarjeta)
-      var bP = new Float32Array(CN * 6), bT = new Float32Array(CN * 2), bI = new Float32Array(CN * 2), bS = new Float32Array(CN * 2);
-      for (i = 0; i < CN; i++) { bT[i * 2] = 0; bT[i * 2 + 1] = 1; bI[i * 2] = bI[i * 2 + 1] = i; }
+      var bP = new Float32Array(CN * 6), bT = new Float32Array(CN * 2), bI = new Float32Array(CN * 2), bS = new Float32Array(CN * 2), bC = new Float32Array(CN * 6);
+      for (i = 0; i < CN; i++) { bT[i * 2] = 0; bT[i * 2 + 1] = 1; bI[i * 2] = bI[i * 2 + 1] = i; for (var q = 0; q < 2; q++) { bC[i * 6 + q * 3] = cards[i].col[0]; bC[i * 6 + q * 3 + 1] = cards[i].col[1]; bC[i * 6 + q * 3 + 2] = cards[i].col[2]; } }
       var bGeo = new THREE.BufferGeometry();
       var bPos = new THREE.BufferAttribute(bP, 3); bPos.setUsage(THREE.DynamicDrawUsage);
       var bStr = new THREE.BufferAttribute(bS, 1); bStr.setUsage(THREE.DynamicDrawUsage);
       bGeo.setAttribute('position', bPos); bGeo.setAttribute('aT', new THREE.BufferAttribute(bT, 1));
-      bGeo.setAttribute('aId', new THREE.BufferAttribute(bI, 1)); bGeo.setAttribute('aS', bStr);
+      bGeo.setAttribute('aId', new THREE.BufferAttribute(bI, 1)); bGeo.setAttribute('aS', bStr); bGeo.setAttribute('aC', new THREE.BufferAttribute(bC, 3));
       var bMat = new THREE.ShaderMaterial({
         transparent: true, depthWrite: false, depthTest: false, blending: THREE.AdditiveBlending,
         uniforms: { uTime: U.uTime, uLink: { value: 0 }, uAlpha: { value: 1 } },
         vertexShader: [
-          'attribute float aT,aId,aS; uniform float uTime,uLink,uAlpha; varying float vA; varying float vH;',
+          'attribute float aT,aId,aS; attribute vec3 aC; uniform float uTime,uLink,uAlpha; varying float vA; varying float vH; varying vec3 vC;',
           'void main(){ float p=fract(uTime*(.38+aS*.5)+aId*.29); float x=(aT-p)*8.;',
           '  vH=exp(-x*x)*uLink*(.65+aS);',
-          '  vA=uLink*uAlpha*(.1+aS*.55)*(.4+.6*aT);',
+          '  vA=uLink*uAlpha*(.1+aS*.55)*(.4+.6*aT); vC=aC;',
           '  gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.); }'
         ].join('\n'),
         fragmentShader: [
-          'varying float vA; varying float vH;',
-          'void main(){ vec3 c=mix(vec3(.23,.51,.97),vec3(.75,.97,1.),clamp(vH,0.,1.)); gl_FragColor=vec4(c,vA+vH*.8); }'
+          'varying float vA; varying float vH; varying vec3 vC;',
+          'void main(){ vec3 c=mix(vC,vec3(.85,.98,1.),clamp(vH,0.,1.)*.7); gl_FragColor=vec4(c,vA+vH*.8); }'
         ].join('\n')
       });
       var beams = new THREE.LineSegments(bGeo, bMat);
@@ -480,70 +478,128 @@
         }, { passive: true });
       }
 
-      /* ---------- animación guiada por scroll ----------
-         El hero queda fijo (position:sticky dentro de .hx-track) y el progreso
-         del scroll arma el núcleo:
-           0–26 %  las partículas forman la esfera
-           18–44 % logo, red neuronal y anillos
-           38–75 % aparecen los servicios (escalonados)
-           70–80 % conexiones y pulsos de energía
-           86–100% salida: la esfera se expande y da paso a la siguiente sección
-         Antes de hacer scroll, una entrada breve muestra la nube de partículas. */
-      root.classList.add('is-live');
+      /* ---------- historia guiada por scroll ----------
+         El hero queda fijo (position:sticky dentro de .hx-track). El progreso p (0–1):
+           0–9 %     las partículas forman el núcleo, logo, red y anillos
+           6–11 %    se va el texto de bienvenida
+           11–90 %   un capítulo por servicio: sale del núcleo, entra en órbita,
+                     gira al frente y se presenta a la izquierda; el núcleo toma su color
+           90–96 %   "Todo conectado": los servicios orbitan juntos
+           96–100 %  salida hacia la sección de servicios */
+      root.classList.add('is-live', 'is-tour');
       var track = root.parentElement && root.parentElement.classList.contains('hx-track') ? root.parentElement : null;
       var hint = root.querySelector('.hx-scroll');
+      var panels = [].slice.call(root.querySelectorAll('.hx-svc'));
+      var dots = [].slice.call(root.querySelectorAll('.hx-rail i'));
       var scrolly = !reduced && !!track;
       var stickyTop = 0, dist = 0;
+      var C0 = .11, CEND = .90, SPAN = (CEND - C0) / Math.max(1, CN), FINAL0 = CEND, FINAL1 = .965;
       function measureTrack() {
         if (!scrolly) return;
         var vh = window.innerHeight;
         track.classList.add('is-scrolly');
         var hh = root.offsetHeight;
         stickyTop = Math.min(0, vh - hh);                 // si el hero es más alto que la pantalla, se fija por abajo
-        dist = Math.round(vh * (small ? 1.35 : 1.75));
+        dist = Math.round(vh * (small ? .55 : .62) * (CN + 2));
         root.style.setProperty('--hx-top', stickyTop + 'px');
         track.style.height = (hh + dist) + 'px';
       }
-      if (!reduced) {
+      if (scrolly) {
         gsap.timeline({ delay: .1 })
           .to(state, { part: 1, duration: 1.2, ease: 'power1.out' }, 0)
           .to(state, { floor: 1, duration: 2.4, ease: 'power1.out' }, .3)
           .to(state, { form: .1, duration: 1.4, ease: 'power2.out' }, .2);   // la nube "respira" hacia el centro
-
-        if (scrolly) {
-          measureTrack();
-          var st = gsap.timeline({
-            defaults: { ease: 'none' },
-            scrollTrigger: {
-              trigger: track, scrub: .9, invalidateOnRefresh: true,
-              start: function () { return 'top ' + stickyTop + 'px'; },
-              end: function () { return '+=' + dist; }
-            }
-          });
-          st.fromTo(state, { form: .1 }, { form: 1, duration: .26, ease: 'power2.inOut' }, 0)
-            .to(state, { spin: 1, duration: 1 }, 0)
-            .to(state, { logo: 1, duration: .14, ease: 'power2.out' }, .18)
-            .to(state, { net: 1, duration: .18, ease: 'power1.inOut' }, .22)
-            .to(state, { rings: 1, duration: .14, ease: 'power2.out' }, .30);
-          cards.forEach(function (c, i) {
-            st.to(c, { intro: 1, duration: .14, ease: 'back.out(1.35)' }, .38 + i * .045);
-          });
-          st.to(state, { link: 1, duration: .10, ease: 'power2.out' }, .70)
-            .to(state, { exit: 1, duration: .14, ease: 'power1.in' }, .86);
-          if (hint) st.to(hint, { opacity: 0, y: 10, duration: .05 }, 0);
-          if (copy) st.to(copy, { opacity: 0, yPercent: -10, duration: .14, ease: 'power1.in' }, .86);
-        } else {
-          // sin contenedor de scroll: animación por tiempo (respaldo)
-          var tl = gsap.timeline({ delay: 1.2 });
-          tl.to(state, { form: 1, duration: 1.5, ease: 'power2.inOut' }, 0)
-            .to(state, { logo: 1, duration: 1.1 }, .9).to(state, { net: 1, duration: 1.3 }, 1)
-            .to(state, { rings: 1, duration: 1.3 }, 1.3);
-          cards.forEach(function (c, i) { tl.to(c, { intro: 1, duration: .95, ease: 'back.out(1.35)' }, 1.5 + i * .25); });
-          tl.to(state, { link: 1, duration: 1 }, 3);
-        }
+        measureTrack();
+        ScrollTrigger.create({
+          trigger: track, invalidateOnRefresh: true,
+          start: function () { return 'top ' + stickyTop + 'px'; },
+          end: function () { return '+=' + dist; },
+          onUpdate: function (self) { state.pT = self.progress; }
+        });
       } else {
+        // movimiento reducido (o sin contenedor): estado final estático
+        state.part = state.form = state.net = state.logo = state.rings = state.link = state.floor = 1;
         cards.forEach(function (c) { c.intro = 1; });
         if (hint) hint.style.display = 'none';
+      }
+
+      function seg(p, a, b) { return p <= a ? 0 : p >= b ? 1 : (p - a) / (b - a); }
+      function easeIO(x) { return x < .5 ? 2 * x * x : 1 - Math.pow(-2 * x + 2, 2) / 2; }
+      function easeBack(x) { if (x <= 0) return 0; if (x >= 1) return 1; var c1 = 1.4, c3 = c1 + 1; return 1 + c3 * Math.pow(x - 1, 3) + c1 * Math.pow(x - 1, 2); }
+      function wrapPi(a) { while (a > Math.PI) a -= Math.PI * 2; while (a < -Math.PI) a += Math.PI * 2; return a; }
+      var BASE_TINT = [.231, .51, .965], tint = BASE_TINT.slice(), tintCss = '';
+      var lastActive = -2, panelCache = [];
+
+      function story(dt) {
+        var p = state.p;
+        // núcleo
+        state.formS = Math.max(state.form, easeIO(seg(p, 0, .08)));
+        state.logoS = Math.max(state.logo, seg(p, .03, .08));
+        state.netS = Math.max(state.net, seg(p, .04, .10));
+        state.ringsS = Math.max(state.rings, seg(p, .06, .11));
+        state.linkS = Math.max(state.link, seg(p, C0, C0 + SPAN * .5));
+        state.exit = seg(p, FINAL1, 1);
+        // texto de bienvenida e indicador
+        var cf = 1 - seg(p, .055, .105);
+        if (copy) { copy.style.opacity = cf.toFixed(3); copy.style.transform = 'translateY(' + ((1 - cf) * -40).toFixed(1) + 'px)'; copy.style.pointerEvents = cf > .5 ? '' : 'none'; }
+        if (hint) hint.style.opacity = (1 - seg(p, 0, .03)).toFixed(3);
+        root.classList.toggle('is-story', p > C0 - .02 && p < FINAL1 + .01);
+
+        // capítulos
+        var active = (p >= C0 && p < CEND) ? Math.min(CN - 1, Math.floor((p - C0) / SPAN)) : -1;
+        for (var i = 0; i < CN; i++) {
+          var st0 = C0 + i * SPAN;
+          cards[i].intro = scrolly ? easeBack(seg(p, st0, st0 + SPAN * .42)) : 1;
+          var tOn = i === active ? 1 : 0;
+          cards[i].on += (tOn - cards[i].on) * (1 - Math.pow(.004, dt || .016));
+          if (cards[i].el.classList.contains('is-on') !== (i === active)) cards[i].el.classList.toggle('is-on', i === active);
+        }
+        // paneles: cada uno visible en el centro de su capítulo
+        for (var j = 0; j < panels.length; j++) {
+          var center, half;
+          if (j < CN) { center = C0 + (j + .5) * SPAN; half = SPAN; } else { center = (FINAL0 + FINAL1) / 2; half = FINAL1 - FINAL0; }
+          var d = (p - center) / half;
+          var vis = 1 - seg(Math.abs(d), .26, .5);
+          if (j === CN && p > center) vis = 1 - seg(p, FINAL1, FINAL1 + .02);
+          var key = vis.toFixed(3) + (d * -70).toFixed(1);
+          if (panelCache[j] !== key) {
+            panelCache[j] = key;
+            var el = panels[j];
+            el.style.opacity = vis.toFixed(3);
+            el.style.transform = 'translateY(' + (d * -70 * (1 - vis * .6)).toFixed(1) + 'px)';
+            el.style.visibility = vis > .01 ? 'visible' : 'hidden';
+            el.style.pointerEvents = vis > .6 ? 'auto' : 'none';
+          }
+        }
+        dots.forEach(function (dt0, k) { dt0.className = k === active ? 'on' : (k < active || p >= CEND ? 'done' : ''); });
+
+        // el núcleo toma el color del servicio activo
+        var target = active >= 0 ? cards[active].col : BASE_TINT;
+        var tk = 1 - Math.pow(.03, dt || .016);
+        for (var t = 0; t < 3; t++) tint[t] += (target[t] - tint[t]) * tk;
+        U.uTint.value.set(tint[0], tint[1], tint[2]);
+        U.uTintA.value += ((active >= 0 ? 1 : 0) - U.uTintA.value) * tk;
+        var css = Math.round(tint[0] * 255) + ',' + Math.round(tint[1] * 255) + ',' + Math.round(tint[2] * 255);
+        if (css !== tintCss) { tintCss = css; root.style.setProperty('--tint', css); }
+
+        // al cambiar de capítulo: pulso de energía desde el servicio
+        if (active !== lastActive) {
+          if (active >= 0 && cards[active].intro > 0) pulseFrom(cards[active].pos.lengthSq() ? cards[active].pos : new THREE.Vector3(1, 0, 0));
+          lastActive = active;
+        }
+        // el anillo del servicio activo lo trae al frente; los otros dos se escalonan
+        // 40° y 80° para que las 9 tarjetas queden repartidas sin encimarse
+        var ref = active >= 0 ? active : (p >= CEND ? CN - 1 : -1);
+        if (ref >= 0) {
+          var rA = cards[ref].ring, want = (small ? 72 : 22) * Math.PI / 180, kk = 1 - Math.pow(.08, dt || .016);
+          for (var q = 0; q < 3; q++) {
+            var order = (q - rA + 3) % 3, wq = want + order * 40 * Math.PI / 180;
+            var cq = q === rA ? cards[ref] : cards[q];
+            var cur = cq.th0 + ringOff[q] + state.orbit * RING[q].w;
+            var delta = q === rA && active >= 0 ? wrapPi(wq - cur) : wrapPi(3 * (wq - cur)) / 3;   // los demás: el giro más corto (simetría de 120°)
+            ringOff[q] += delta * kk;
+          }
+        }
       }
 
       /* ---------- loop ---------- */
@@ -556,7 +612,9 @@
 
       function update(dt) {
         state.time += dt; U.uTime.value = state.time;
-        // scroll suavizado
+        // scroll suavizado → historia
+        state.p += (state.pT - state.p) * (reduced ? 1 : 1 - Math.pow(.0006, Math.max(dt, .001)));
+        story(dt);
         state.scroll = state.exit;
         var s = state.scroll, sx = clamp01((s - .05) / .95);
         state.speed = smooth(state.speed, state.speedT, 1 - Math.pow(.02, dt));
@@ -572,28 +630,28 @@
         world.updateMatrixWorld(true);
 
         // giro del núcleo
-        if (!reduced) { coreSpin += dt * (.11 + s * .5) * (.4 + .6 * state.speed); core.rotation.y = coreSpin + state.spin * Math.PI * 1.1; core.rotation.x = .22 + Math.sin(state.time * .21) * .05; }
+        if (!reduced) { coreSpin += dt * (.11 + s * .5) * (.4 + .6 * state.speed); core.rotation.y = coreSpin + state.p * Math.PI * 2.2; core.rotation.x = .22 + Math.sin(state.time * .21) * .05; }
         else { core.rotation.set(.22, .6, 0); }
         floor.position.y = -H * .5 + H * .09 - s * H * .1;
 
         // uniformes
         var fade = 1 - sx * .9;
-        pMat.uniforms.uForm.value = state.form; pMat.uniforms.uAlpha.value = state.part * fade; pMat.uniforms.uExpand.value = sx * sx * .95;
-        nMat.uniforms.uNet.value = state.net; nMat.uniforms.uAlpha.value = fade;
-        lMat.uniforms.uNet.value = state.net; lMat.uniforms.uLink.value = state.link; lMat.uniforms.uAlpha.value = fade;
-        ringMats.forEach(function (m) { m.uniforms.uRing.value = state.rings; m.uniforms.uAlpha.value = fade; });
-        bMat.uniforms.uLink.value = state.link; bMat.uniforms.uAlpha.value = fade;
+        pMat.uniforms.uForm.value = state.formS; pMat.uniforms.uAlpha.value = state.part * fade; pMat.uniforms.uExpand.value = sx * sx * .95;
+        nMat.uniforms.uNet.value = state.netS; nMat.uniforms.uAlpha.value = fade;
+        lMat.uniforms.uNet.value = state.netS; lMat.uniforms.uLink.value = state.linkS; lMat.uniforms.uAlpha.value = fade;
+        ringMats.forEach(function (m) { m.uniforms.uRing.value = state.ringsS; m.uniforms.uAlpha.value = fade; });
+        bMat.uniforms.uLink.value = state.linkS; bMat.uniforms.uAlpha.value = fade;
         fMat.uniforms.uFloor.value = state.floor; fMat.uniforms.uAlpha.value = 1 - sx * .6;
-        var lo = state.logo * (1 - sx * 1.3); lo = lo < 0 ? 0 : lo;
-        logoMat.opacity = lo; backing.material.opacity = state.logo * .95 * fade;
-        halo.material.opacity = state.part * (.55 + .45 * state.form) * fade;
+        var lo = state.logoS * (1 - sx * 1.3); lo = lo < 0 ? 0 : lo;
+        logoMat.opacity = lo; backing.material.opacity = state.logoS * .95 * fade;
+        halo.material.opacity = state.part * (.55 + .45 * state.formS) * fade;
         logoGlow.material.opacity = lo * (.55 + .25 * Math.sin(state.time * 1.7));
-        var lsc = (.86 + .14 * state.logo) * (1 + Math.sin(state.time * 1.7) * .012);
+        var lsc = (.86 + .14 * state.logoS) * (1 + Math.sin(state.time * 1.7) * .012);
         var lw = R * .92 * lsc; logo.scale.set(lw, lw / logoAspect, 1);
 
         // pulsos de superficie (ambient + eventos)
         for (var p = 0; p < 3; p++) { var pu = pulses[p]; if (pu.w >= 0) { pu.w += dt / 1.7; if (pu.w > 1) pu.w = -1; } }
-        if (!reduced && state.link > .5 && state.time > ambientNext) {
+        if (!reduced && state.linkS > .5 && state.time > ambientNext) {
           var nd = nodePos[(rnd() * M) | 0];
           var k2 = ambientI++ % 3; pulses[k2].set(nd.x, nd.y, nd.z, 0);
           ambientNext = state.time + 1.4 + rnd() * 1.4;
@@ -602,7 +660,7 @@
         // tarjetas
         for (var i = 0; i < CN; i++) {
           var c = cards[i], rg = RING[c.ring];
-          var th = c.th0 + state.orbit * rg.w + state.spin * .9;
+          var th = c.th0 + state.orbit * rg.w + ringOff[c.ring];
           var e = c.intro; var ee = 1 - Math.pow(1 - clamp01(e), 3);
           var rad = R * rg.r * rx * (.32 + .68 * ee) * (1 + sx * .45);
           tv.set(Math.cos(th) * rad, 0, Math.sin(th) * rad).applyEuler(rg.eul);
@@ -613,20 +671,20 @@
           var scrX = W / 2 + tv2.x * sc, scrY = H / 2 - tv2.y * sc;
           var front = clamp01((tv.z / (R * rg.r * rx)) * .5 + .5);
           c.front = front;
-          var k = sc * (.8 + .2 * front) * (.55 + .45 * ee) * (1 + c.hl * .1);
+          var k = sc * (.8 + .2 * front) * (.55 + .45 * ee) * (1 + c.hl * .1 + c.on * .3);
           var op = clamp01(e * 1.4) * (.62 + .38 * front) * clamp01(1 - sx * 2.4);
-          op = Math.max(op, c.hl * clamp01(e) * (1 - sx));
+          op = Math.max(op, Math.max(c.hl, c.on) * clamp01(e) * (1 - sx));
           var tilt = (tv2.x / (R * 2.2)) * 4 - world.rotation.y * 6;
           c.el.style.transform = 'translate3d(' + (scrX - layoutInfo.aL).toFixed(1) + 'px,' + (scrY - layoutInfo.aT).toFixed(1) + 'px,0) translate(-50%,-50%) rotate(' + tilt.toFixed(2) + 'deg) scale(' + k.toFixed(3) + ')';
           c.el.style.opacity = op.toFixed(3);
-          c.el.style.zIndex = front > .5 || c.hl > .1 ? 3 : 1;
+          c.el.style.zIndex = c.on > .5 ? 4 : (front > .5 || c.hl > .1 ? 3 : 1);
           c.el.style.pointerEvents = op > .35 ? 'auto' : 'none';
           // beam: del borde del núcleo a la tarjeta
           var L = Math.max(1, tv.length());
-          var a0 = R * 1.03 / L, a1 = Math.max(a0, 1 - (c.w * .36 / L));
+          var a0 = R * 1.03 / L, a1 = Math.max(a0, 1 - ((c.on > .5 || c.hl > .5 ? c.w * .36 : 22) / L));
           bP[i * 6] = tv.x * a0; bP[i * 6 + 1] = tv.y * a0; bP[i * 6 + 2] = tv.z * a0;
           bP[i * 6 + 3] = tv.x * a1; bP[i * 6 + 4] = tv.y * a1; bP[i * 6 + 5] = tv.z * a1;
-          var str = (.16 + .5 * front * .6) * ee + c.hl * .9;
+          var str = (.12 + .3 * front) * ee + Math.max(c.hl, c.on) * .95;
           bS[i * 2] = bS[i * 2 + 1] = str;
         }
         bPos.needsUpdate = true; bStr.needsUpdate = true;

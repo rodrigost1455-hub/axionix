@@ -129,26 +129,25 @@ function Navbar() {
   );
 }
 
-// ---------- Hero · AXIONIX — THE INTELLIGENCE CORE ----------
-// La escena 3D (partículas, red neuronal, anillos, pulsos) vive en hero-core.js
-// (Three.js + GSAP + ScrollTrigger, carga diferida). Aquí solo está el marcado:
-// textos, CTAs y las tarjetas de servicio que orbitan el núcleo.
-const HERO_NODES = [
-  { k: 'ai',  label: ['Agentes de', 'IA'],               fx: '33%', fy: '13%',
-    icon: <><rect x="4" y="8.5" width="16" height="10.5" rx="3"/><path d="M12 8.5V5.2"/><circle cx="12" cy="4" r="1.2"/><circle cx="9" cy="13.5" r="1.2"/><circle cx="15" cy="13.5" r="1.2"/><path d="M9.5 16.6h5M2 12.5v3M22 12.5v3"/></> },
-  { k: 'inv', label: ['Digitalización', 'de inventario'], fx: '80%', fy: '13%',
-    icon: <><path d="M2.97 12.92A2 2 0 0 0 2 14.63v3.24a2 2 0 0 0 .97 1.71l3 1.8a2 2 0 0 0 2.06 0L12 19v-5.5l-5-3-4.03 2.42Z"/><path d="m7 16.5-4.74-2.85M7 16.5l5-3M7 16.5v5.17"/><path d="M12 13.5V19l3.97 2.38a2 2 0 0 0 2.06 0l3-1.8a2 2 0 0 0 .97-1.71v-3.24a2 2 0 0 0-.97-1.71L17 10.5l-5 3Z"/><path d="m17 16.5-5-3M17 16.5l4.74-2.85M17 16.5v5.17"/><path d="M7.97 4.42A2 2 0 0 0 7 6.13v4.37l5 3 5-3V6.13a2 2 0 0 0-.97-1.71l-3-1.8a2 2 0 0 0-2.06 0l-3 1.8Z"/><path d="M12 8 7.26 5.15M12 8l4.74-2.85M12 13.5V8"/></> },
-  { k: 'web', label: ['Sitios web', 'y software'],       fx: '14%', fy: '46%',
-    icon: <><rect x="4" y="5" width="16" height="11" rx="1.6"/><path d="M2 19.5h20"/><path d="m9.6 8.6-1.8 2.4 1.8 2.4M14.4 8.6l1.8 2.4-1.8 2.4"/></> },
-  { k: 'rsv', label: ['Reservaciones'],                   fx: '90%', fy: '48%',
-    icon: <><rect x="3.5" y="5" width="17" height="15.5" rx="2.6"/><path d="M8 3v4M16 3v4M3.5 10h17"/><path d="m9 15.2 2 2 4-4"/></> },
-  { k: 'pos', label: ['Punto', 'de venta'],               fx: '24%', fy: '84%',
-    icon: <><rect x="6" y="3" width="12" height="6" rx="1.2"/><path d="M4 21v-9a1 1 0 0 1 1-1h14a1 1 0 0 1 1 1v9z"/><path d="M8 15h.01M12 15h.01M16 15h.01M8 18h.01M12 18h.01M16 18h.01"/></> },
-  { k: 'nfc', label: ['Menús', 'NFC / QR'],               fx: '78%', fy: '84%',
-    icon: <><rect x="3" y="3" width="7" height="7" rx="1.2"/><rect x="14" y="3" width="7" height="7" rx="1.2"/><rect x="3" y="14" width="7" height="7" rx="1.2"/><path d="M14 14h3v3h-3zM20 14v.01M14 20.5h3M20.5 17v4"/></> },
+// ---------- Servicios (datos compartidos por el Hero 3D y la sección Servicios) ----------
+const SERVICES = [
+  { icon: 'ai', color: '37,211,102', short: 'Agentes de IA', kicker: 'Automatización', title: 'Agentes de IA para WhatsApp', desc: 'Atiende, cotiza, reserva y vende automáticamente con IA.', href: wa('Agentes de IA para WhatsApp'), cta: 'Cotizar por WhatsApp' },
+  { icon: 'inventory', color: '99,140,255', short: 'Inventario', kicker: 'Operación', title: 'Digitalización de inventario', desc: 'Controla tu inventario en la nube, con stock, alertas y reportes.', href: wa('Digitalización de inventario'), cta: 'Cotizar por WhatsApp' },
+  { icon: 'booking', color: '34,211,238', short: 'Reservaciones', kicker: 'Agenda', title: 'Páginas web con reservaciones', desc: 'Permite a tus clientes reservar citas, mesas o servicios en línea.', href: wa('Páginas web con reservaciones'), cta: 'Cotizar por WhatsApp' },
+  { icon: 'web', color: '34,211,238', short: 'Web empresarial', kicker: 'Presencia digital', title: 'Páginas web empresariales', desc: 'Sitios modernos, rápidos y optimizados para impulsar tu marca.', href: wa('Páginas web empresariales'), cta: 'Cotizar por WhatsApp' },
+  { icon: 'pos', color: '99,140,255', short: 'Punto de venta', kicker: 'Ventas', title: 'Punto de venta (POS)', desc: 'Vende, cobra y gestiona tu negocio desde cualquier lugar.', href: 'POS.html', cta: 'Conocer Axionix POS' },
+  { icon: 'menu', color: '34,211,238', short: 'Menú digital', kicker: 'Restaurantes', title: 'Menús digitales (sitio web)', desc: 'Muestra tu menú en línea, siempre actualizado y con tu propia marca.', href: wa('Menús digitales (sitio web)'), cta: 'Cotizar por WhatsApp' },
+  { icon: 'qr', color: '34,211,238', short: 'NFC y QR', kicker: 'Acceso instantáneo', title: 'Acceso al menú con NFC y QR', desc: 'Conecta a tus clientes con tu menú digital al instante.', href: wa('Acceso al menú con NFC y QR'), cta: 'Cotizar por WhatsApp' },
+  { icon: 'maps', color: '248,113,113', short: 'Reseñas Google', kicker: 'Reputación', title: 'Accesos directos a reseñas en Google Maps', desc: 'Facilita que tus clientes te recomienden y mejora tu reputación en línea.', href: wa('Accesos directos a reseñas en Google Maps'), cta: 'Cotizar por WhatsApp' },
+  { icon: 'energy', color: '74,222,128', short: 'Axionix Energy', kicker: 'Nuevo · Energía', title: 'Axionix Energy', desc: 'Instalación, reparación y mantenimiento de paneles solares.', href: 'Energy.html', cta: 'Conocer Axionix Energy', badge: 'Nuevo' },
 ];
 
+// ---------- Hero · AXIONIX — THE INTELLIGENCE CORE ----------
+// Al hacer scroll, el hero queda fijo y cada servicio aparece en el mundo 3D:
+// sale del núcleo, entra en órbita y se presenta a la izquierda (hero-core.js).
 function Hero() {
+  const ext = (href) => href.startsWith('http') ? { target: '_blank', rel: 'noopener' } : {};
+  const pad = (n) => String(n).padStart(2, '0');
   return (
     <div className="hx-track">
     <section className="hx" id="hero" aria-label="Axionix · Inteligencia para negocios">
@@ -157,26 +156,55 @@ function Hero() {
       <div className="hx-fx" aria-hidden="true" />
 
       <div className="container hx-grid">
-        <div className="hx-copy">
-          <div className="tag" style={{ marginBottom: 26 }}>
-            <span className="pulse-dot" />
-            <span>INTELIGENCIA PARA NEGOCIOS</span>
+        <div className="hx-left">
+          <div className="hx-copy">
+            <div className="tag" style={{ marginBottom: 26 }}>
+              <span className="pulse-dot" />
+              <span>INTELIGENCIA PARA NEGOCIOS</span>
+            </div>
+            <h1>
+              El futuro de tu negocio.{' '}
+              <span className="gradient-text">Empieza aquí.</span>
+            </h1>
+            <p className="hx-sub">
+              Automatización, software y experiencias digitales para negocios modernos.
+            </p>
+            <div className="hx-cta">
+              <a href="#servicios" className="btn btn-primary" style={{ padding: '14px 24px', fontSize: 15 }}>
+                Explorar servicios <Icon.Arrow size={15} />
+              </a>
+              <a href="Proyectos.html" className="btn btn-outline" style={{ padding: '14px 24px', fontSize: 15 }}>
+                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinejoin="round" aria-hidden="true"><path d="M7 5v14l12-7z"/></svg>
+                Ver proyectos
+              </a>
+            </div>
           </div>
-          <h1>
-            El futuro de tu negocio.{' '}
-            <span className="gradient-text">Empieza aquí.</span>
-          </h1>
-          <p className="hx-sub">
-            Automatización, software y experiencias digitales para negocios modernos.
-          </p>
-          <div className="hx-cta">
-            <a href="#servicios" className="btn btn-primary" style={{ padding: '14px 24px', fontSize: 15 }}>
-              Explorar servicios <Icon.Arrow size={15} />
-            </a>
-            <a href="Proyectos.html" className="btn btn-outline" style={{ padding: '14px 24px', fontSize: 15 }}>
-              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinejoin="round" aria-hidden="true"><path d="M7 5v14l12-7z"/></svg>
-              Ver proyectos
-            </a>
+
+          {/* Historia por scroll: un panel por servicio */}
+          <div className="hx-story">
+            {SERVICES.map((s, i) => {
+              const Ico = SvcIcon[s.icon];
+              return (
+                <article key={s.title} className="hx-svc" style={{ '--c': s.color }}>
+                  <div className="hx-svc-top">
+                    <span className="hx-svc-ico"><Ico /></span>
+                    <span className="hx-svc-n">{pad(i + 1)} <em>/ {pad(SERVICES.length)}</em> · {s.kicker}</span>
+                  </div>
+                  <h2 className="hx-svc-t">{s.title}</h2>
+                  <div className="hx-svc-d">{s.desc}</div>
+                  <a href={s.href} className="btn hx-svc-btn" {...ext(s.href)}>{s.cta} <Icon.Arrow size={15} /></a>
+                </article>
+              );
+            })}
+            <article className="hx-svc hx-final" style={{ '--c': '34,211,238' }}>
+              <div className="hx-svc-top"><span className="hx-svc-n">{pad(SERVICES.length)} servicios · 1 ecosistema</span></div>
+              <h2 className="hx-svc-t">Todo conectado.<br /><span className="gradient-text">Un solo sistema.</span></h2>
+              <div className="hx-svc-d">Combina los servicios que tu negocio necesita y opéralos desde Axionix.</div>
+              <div className="hx-cta">
+                <a href="Paquetes.html" className="btn btn-primary" style={{ padding: '14px 24px', fontSize: 15 }}>Ver paquetes por giro <Icon.Arrow size={15} /></a>
+                <a href="#servicios" className="btn btn-outline" style={{ padding: '14px 24px', fontSize: 15 }}>Ver todos los servicios</a>
+              </div>
+            </article>
           </div>
         </div>
 
@@ -204,16 +232,22 @@ function Hero() {
           </svg>
 
           <div className="hx-orbit">
-            {HERO_NODES.map(n => (
-              <a key={n.k} href="#servicios" className="hx-card" data-k={n.k} style={{ '--fx': n.fx, '--fy': n.fy }}>
-                <svg className="hx-ic" width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">{n.icon}</svg>
-                <span className="hx-lb">{n.label.map((l, i) => <span key={i}>{l}</span>)}</span>
-              </a>
-            ))}
+            {SERVICES.map((s, i) => {
+              const Ico = SvcIcon[s.icon];
+              const a = (-90 + i * 40) * Math.PI / 180;
+              return (
+                <a key={s.title} href={s.href} {...ext(s.href)} className="hx-card" data-c={s.color}
+                  style={{ '--c': s.color, '--fx': (50 + 42 * Math.cos(a)).toFixed(1) + '%', '--fy': (50 + 40 * Math.sin(a)).toFixed(1) + '%' }}>
+                  <span className="hx-ic"><Ico /></span>
+                  <span className="hx-lb">{s.short}</span>
+                </a>
+              );
+            })}
           </div>
         </div>
       </div>
 
+      <div className="hx-rail" aria-hidden="true">{SERVICES.map((s, i) => <i key={i} style={{ '--c': s.color }} />)}</div>
       <div className="hx-scroll" aria-hidden="true"><span className="hx-mouse"><i /></span><b>Desliza</b></div>
     </section>
     </div>
@@ -537,17 +571,7 @@ function wa(text) {
 }
 
 function Servicios() {
-  const items = [
-    { icon: 'ai', color: '37,211,102', title: 'Agentes de IA para WhatsApp', desc: 'Atiende, cotiza, reserva y vende automáticamente con IA.', href: wa('Agentes de IA para WhatsApp') },
-    { icon: 'inventory', color: '99,140,255', title: 'Digitalización de inventario', desc: 'Controla tu inventario en la nube, con stock, alertas y reportes.', href: wa('Digitalización de inventario') },
-    { icon: 'booking', color: '34,211,238', title: 'Páginas web con reservaciones', desc: 'Permite a tus clientes reservar citas, mesas o servicios en línea.', href: wa('Páginas web con reservaciones') },
-    { icon: 'web', color: '34,211,238', title: 'Páginas web empresariales', desc: 'Sitios modernos, rápidos y optimizados para impulsar tu marca.', href: wa('Páginas web empresariales') },
-    { icon: 'pos', color: '99,140,255', title: 'Punto de venta (POS)', desc: 'Vende, cobra y gestiona tu negocio desde cualquier lugar.', href: 'POS.html' },
-    { icon: 'menu', color: '34,211,238', title: 'Menús digitales (sitio web)', desc: 'Muestra tu menú en línea, siempre actualizado y con tu propia marca.', href: wa('Menús digitales (sitio web)') },
-    { icon: 'qr', color: '34,211,238', title: 'Acceso al menú con NFC y QR', desc: 'Conecta a tus clientes con tu menú digital al instante.', href: wa('Acceso al menú con NFC y QR') },
-    { icon: 'maps', color: '248,113,113', title: 'Accesos directos a reseñas en Google Maps', desc: 'Facilita que tus clientes te recomienden y mejora tu reputación en línea.', href: wa('Accesos directos a reseñas en Google Maps') },
-    { icon: 'energy', color: '74,222,128', title: 'Axionix Energy', desc: 'Instalación, reparación y mantenimiento de paneles solares.', href: 'Energy.html', badge: 'Nuevo' },
-  ];
+  const items = SERVICES;
   return (
     <section id="servicios" style={{ padding: '24px 0 40px' }}>
       <div className="container">
