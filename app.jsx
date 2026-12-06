@@ -247,6 +247,7 @@ function Hero() {
         </div>
       </div>
 
+      <a href="#servicios" className="hx-skip">Saltar recorrido <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M12 5v14M6 13l6 6 6-6"/></svg></a>
       <div className="hx-rail" aria-hidden="true">{SERVICES.map((s, i) => <i key={i} style={{ '--c': s.color }} />)}</div>
       <div className="hx-scroll" aria-hidden="true"><span className="hx-mouse"><i /></span><b>Desliza</b></div>
     </section>

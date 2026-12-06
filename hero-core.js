@@ -53,7 +53,8 @@
 
     var reduced = matchMedia('(prefers-reduced-motion: reduce)').matches;
     var coarse = matchMedia('(pointer: coarse)').matches;
-    var small = matchMedia('(max-width: 820px)').matches;
+    var mqStack = matchMedia('(max-width: 960px)');   // móvil y tablet vertical: layout apilado
+    var small = mqStack.matches;
     var lowCpu = (navigator.hardwareConcurrency || 4) <= 2 || (navigator.deviceMemory || 4) <= 2;
     var lite = small || coarse || lowCpu;
 
@@ -421,35 +422,68 @@
       /* ---------- layout ---------- */
       var layoutInfo = { aL: 0, aT: 0, cx: 0, cy: 0 };
       var rx = 2, xsq = 1;
+      // geometría del núcleo (centro y radio); en móvil/tablet se interpola con el scroll
+      var geoKey = '';
+      function applyGeom(cx, cy, Rv) {
+        R = Rv; U.uR.value = R;
+        layoutInfo.cx = cx; layoutInfo.cy = cy;
+        world.position.x = cx - W / 2;
+        var lw = R * 0.92; logo.scale.set(lw, lw / logoAspect, 1); logo.position.set(0, R * 0.02, 1);
+        logoGlow.scale.set(R * 1.15, R * 1.15, 1);
+        halo.scale.set(R * 5.2, R * 5.2, 1);
+        backing.scale.set(R * 2.2, R * 2.2, 1);
+        ringMats.forEach(function (m, ri) { m.uniforms.uRad.value = R * RING[ri].r * rx; });
+        var k = Math.round(cx) + ',' + Math.round(cy);
+        if (k !== geoKey) { geoKey = k; root.style.setProperty('--cx', Math.round(cx) + 'px'); root.style.setProperty('--cy', Math.round(cy) + 'px'); }
+      }
+      var lastVW = 0, lastVH = 0, panelH = [], sheetKey = -9;
       function layout() {
+        small = mqStack.matches;
+        var stackTour = small && !!scrolly;
+        root.classList.toggle('is-stack', stackTour);
         var rr = root.getBoundingClientRect(), ar = anchor.getBoundingClientRect();
         W = Math.max(1, rr.width); H = Math.max(1, rr.height);
+        lastVW = window.innerWidth; lastVH = window.innerHeight;
         renderer.setSize(W, H, false);
         camera.aspect = W / H;
         D = (H / 2) / Math.tan(FOV * Math.PI / 360);
         camera.position.set(0, 0, D); camera.near = D * 0.2; camera.far = D * 8; camera.updateProjectionMatrix();
         U.uD.value = D;
         layoutInfo.aL = ar.left - rr.left; layoutInfo.aT = ar.top - rr.top;
-        var cx = layoutInfo.aL + ar.width / 2, cy = layoutInfo.aT + ar.height / 2;
-        layoutInfo.cx = cx; layoutInfo.cy = cy;
-        root.style.setProperty('--cx', cx + 'px'); root.style.setProperty('--cy', cy + 'px');
 
         var hw = 0;
         cards.forEach(function (c) { c.w = c.el.offsetWidth || 130; c.h = c.el.offsetHeight || 52; hw = Math.max(hw, c.w / 2); });
-        var halfAvail = Math.min(W - cx - 10, ar.width / 2 + (small ? 0 : 90));
-        var Rpx = small ? Math.min(ar.width * .31, ar.height * .27)
-                        : Math.min(ar.height * .31, (halfAvail - hw * .85) / 2.1);
-        R = Math.max(70, Rpx);
-        U.uR.value = R;
-        rx = Math.max(.6, Math.min(1, (halfAvail - hw * .85) / (R * 2.1)));
-        xsq = 1; if (small) { xsq = Math.max(.5, Math.min(1, (halfAvail - hw * .85) / (R * 2.1))); rx = 1; }
-        world.position.set(cx - W / 2, -(cy - H / 2), 0);
-        // logo + sprites
-        var lw = R * 0.92; logo.scale.set(lw, lw / logoAspect, 1); logo.position.set(0, R * 0.02, 1);
-        logoGlow.scale.set(R * 1.15, R * 1.15, 1);
-        halo.scale.set(R * 5.2, R * 5.2, 1);
-        backing.scale.set(R * 2.2, R * 2.2, 1);
-        ringMats.forEach(function (m, ri) { m.uniforms.uRad.value = R * RING[ri].r * rx; });
+
+        if (stackTour) {
+          // móvil / tablet vertical: hero a pantalla completa.
+          // Bienvenida: núcleo debajo del texto · Recorrido: núcleo arriba y ficha del servicio abajo.
+          var sheet = 0;
+          panelH = panels.map(function (p) { var h = p.offsetHeight; sheet = Math.max(sheet, h); return h; });
+          sheetKey = -9;
+          var copyB = copy ? copy.getBoundingClientRect().bottom - rr.top : H * .5;
+          var introH = Math.max(160, H - copyB);
+          var top = 64, bot = H - sheet - 16 - 44;
+          var storyH = Math.max(180, bot - top);
+          var hwC = 40;                                             // nodos compactos
+          var halfAvail = W / 2 - 8;
+          layoutInfo.mode = 'stack';
+          layoutInfo.iC = [W / 2, copyB + introH / 2]; layoutInfo.iR = Math.max(56, Math.min(W * .27, introH * .34));
+          layoutInfo.sC = [W / 2, top + storyH / 2];  layoutInfo.sR = Math.max(56, Math.min(W * .3, storyH * .32));
+          rx = 1;
+          xsq = Math.max(.5, Math.min(1, (halfAvail - hwC) / (layoutInfo.sR * 2.1)));
+          applyGeom(layoutInfo.iC[0], layoutInfo.iC[1], layoutInfo.iR);
+        } else {
+          layoutInfo.mode = 'side';
+          var cx = layoutInfo.aL + ar.width / 2, cy = layoutInfo.aT + ar.height / 2;
+          var halfAvail2 = Math.min(W - cx - 10, ar.width / 2 + (small ? 0 : 90));
+          var Rpx = small ? Math.min(ar.width * .31, ar.height * .27)
+                          : Math.min(ar.height * .31, (halfAvail2 - hw * .85) / 2.1);
+          var Rv = Math.max(70, Rpx);
+          rx = Math.max(.6, Math.min(1, (halfAvail2 - hw * .85) / (Rv * 2.1)));
+          xsq = 1; if (small) { xsq = Math.max(.5, Math.min(1, (halfAvail2 - hw * .85) / (Rv * 2.1))); rx = 1; }
+          applyGeom(cx, cy, Rv);
+        }
+        world.position.y = -(layoutInfo.cy - H / 2);
         // floor
         fMat.uniforms.uWidth.value = W * 1.5; fMat.uniforms.uDepth.value = Math.min(1500, D * 1.1);
         fMat.uniforms.uAmp.value = H * .05;
@@ -492,7 +526,9 @@
       var panels = [].slice.call(root.querySelectorAll('.hx-svc'));
       var dots = [].slice.call(root.querySelectorAll('.hx-rail i'));
       var scrolly = !reduced && !!track;
-      var stickyTop = 0, dist = 0;
+      var stickyTop = 0, dist = 0, stI = null;
+      var skip = root.querySelector('.hx-skip');
+      function goTo(prog) { if (stI) window.scrollTo({ top: stI.start + (stI.end - stI.start) * prog, behavior: 'smooth' }); }
       var C0 = .11, CEND = .90, SPAN = (CEND - C0) / Math.max(1, CN), FINAL0 = CEND, FINAL1 = .965;
       function measureTrack() {
         if (!scrolly) return;
@@ -500,7 +536,7 @@
         track.classList.add('is-scrolly');
         var hh = root.offsetHeight;
         stickyTop = Math.min(0, vh - hh);                 // si el hero es más alto que la pantalla, se fija por abajo
-        dist = Math.round(vh * (small ? .55 : .62) * (CN + 2));
+        dist = Math.round(vh * (small ? .42 : (coarse ? .5 : .62)) * (CN + 2));
         root.style.setProperty('--hx-top', stickyTop + 'px');
         track.style.height = (hh + dist) + 'px';
       }
@@ -510,12 +546,28 @@
           .to(state, { floor: 1, duration: 2.4, ease: 'power1.out' }, .3)
           .to(state, { form: .1, duration: 1.4, ease: 'power2.out' }, .2);   // la nube "respira" hacia el centro
         measureTrack();
-        ScrollTrigger.create({
+        ScrollTrigger.config({ ignoreMobileResize: true });       // la barra del navegador móvil no recalcula todo
+        var SNAPS = [0];
+        for (var si = 0; si < CN; si++) SNAPS.push(C0 + (si + .5) * SPAN);
+        SNAPS.push((FINAL0 + FINAL1) / 2, 1);
+        var useSnap = coarse || small;
+        stI = ScrollTrigger.create({
           trigger: track, invalidateOnRefresh: true,
           start: function () { return 'top ' + stickyTop + 'px'; },
           end: function () { return '+=' + dist; },
-          onUpdate: function (self) { state.pT = self.progress; }
+          onUpdate: function (self) { state.pT = self.progress; },
+          // en pantallas táctiles cada deslizamiento se acomoda en un servicio
+          snap: useSnap ? { snapTo: SNAPS, duration: { min: .2, max: .6 }, delay: .08, ease: 'power1.inOut' } : undefined
         });
+        // tocar un nodo en órbita lleva a su capítulo (si ya está activo, abre su enlace)
+        cards.forEach(function (c, idx) {
+          c.el.addEventListener('click', function (e) {
+            if (!stI || c.el.classList.contains('is-on')) return;
+            e.preventDefault();
+            goTo(C0 + (idx + .5) * SPAN);
+          });
+        });
+        if (skip) skip.addEventListener('click', function (e) { if (!stI) return; e.preventDefault(); window.scrollTo({ top: stI.end + 2, behavior: 'smooth' }); });
       } else {
         // movimiento reducido (o sin contenedor): estado final estático
         state.part = state.form = state.net = state.logo = state.rings = state.link = state.floor = 1;
@@ -539,6 +591,10 @@
         state.ringsS = Math.max(state.rings, seg(p, .06, .11));
         state.linkS = Math.max(state.link, seg(p, C0, C0 + SPAN * .5));
         state.exit = seg(p, FINAL1, 1);
+        if (layoutInfo.mode === 'stack') {                       // móvil: el núcleo sube para dejar sitio a la ficha
+          var m = easeIO(seg(p, .04, .11)), iC = layoutInfo.iC, sC = layoutInfo.sC;
+          applyGeom(iC[0] + (sC[0] - iC[0]) * m, iC[1] + (sC[1] - iC[1]) * m, layoutInfo.iR + (layoutInfo.sR - layoutInfo.iR) * m);
+        }
         // texto de bienvenida e indicador
         var cf = 1 - seg(p, .055, .105);
         if (copy) { copy.style.opacity = cf.toFixed(3); copy.style.transform = 'translateY(' + ((1 - cf) * -40).toFixed(1) + 'px)'; copy.style.pointerEvents = cf > .5 ? '' : 'none'; }
@@ -571,6 +627,9 @@
             el.style.pointerEvents = vis > .6 ? 'auto' : 'none';
           }
         }
+        // en móvil los puntos de progreso se colocan justo encima de la ficha visible
+        var shown = active >= 0 ? active : (p >= CEND ? CN : -1);
+        if (layoutInfo.mode === 'stack' && shown >= 0 && shown !== sheetKey && panelH[shown]) { sheetKey = shown; root.style.setProperty('--sheet-h', panelH[shown] + 'px'); }
         dots.forEach(function (dt0, k) { dt0.className = k === active ? 'on' : (k < active || p >= CEND ? 'done' : ''); });
 
         // el núcleo toma el color del servicio activo
@@ -591,7 +650,7 @@
         // 40° y 80° para que las 9 tarjetas queden repartidas sin encimarse
         var ref = active >= 0 ? active : (p >= CEND ? CN - 1 : -1);
         if (ref >= 0) {
-          var rA = cards[ref].ring, want = (small ? 72 : 22) * Math.PI / 180, kk = 1 - Math.pow(.08, dt || .016);
+          var rA = cards[ref].ring, want = (small ? 50 : 22) * Math.PI / 180, kk = 1 - Math.pow(.08, dt || .016);
           for (var q = 0; q < 3; q++) {
             var order = (q - rA + 3) % 3, wq = want + order * 40 * Math.PI / 180;
             var cq = q === rA ? cards[ref] : cards[q];
@@ -674,6 +733,9 @@
           var k = sc * (.8 + .2 * front) * (.55 + .45 * ee) * (1 + c.hl * .1 + c.on * .3);
           var op = clamp01(e * 1.4) * (.62 + .38 * front) * clamp01(1 - sx * 2.4);
           op = Math.max(op, Math.max(c.hl, c.on) * clamp01(e) * (1 - sx));
+          if (layoutInfo.mode === 'stack' && c.on > .05) {       // que la tarjeta activa no se salga de la pantalla
+            var hwA = 78 * k; scrX = Math.min(Math.max(scrX, hwA + 10), W - hwA - 10);
+          }
           var tilt = (tv2.x / (R * 2.2)) * 4 - world.rotation.y * 6;
           c.el.style.transform = 'translate3d(' + (scrX - layoutInfo.aL).toFixed(1) + 'px,' + (scrY - layoutInfo.aT).toFixed(1) + 'px,0) translate(-50%,-50%) rotate(' + tilt.toFixed(2) + 'deg) scale(' + k.toFixed(3) + ')';
           c.el.style.opacity = op.toFixed(3);
@@ -717,7 +779,11 @@
       if (document.fonts && document.fonts.ready) document.fonts.ready.then(function () { layout(); if (reduced) renderOnce(); });
       var rto; var ro = new ResizeObserver(function () { clearTimeout(rto); rto = setTimeout(function () { layout(); if (reduced) renderOnce(); }, 80); });
       ro.observe(root); ro.observe(anchor);
-      window.addEventListener('resize', function () { clearTimeout(rto); rto = setTimeout(function () { layout(); }, 120); });
+      window.addEventListener('resize', function () {
+        // en móvil, mostrar/ocultar la barra del navegador solo cambia el alto unos px: no recalcular
+        if (window.innerWidth === lastVW && Math.abs(window.innerHeight - lastVH) < 140) return;
+        clearTimeout(rto); rto = setTimeout(function () { layout(); }, 120);
+      });
 
       if (reduced) { renderOnce(); }
       else { gsap.ticker.add(tick); gsap.ticker.lagSmoothing(500, 33); }
