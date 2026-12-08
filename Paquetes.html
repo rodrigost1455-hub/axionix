@@ -315,6 +315,168 @@
   footer a { display:inline-flex; align-items:center; min-height:44px; padding:0 10px; color:var(--dim); }
   footer a:hover { color:var(--accent); }
   @media (prefers-reduced-motion:reduce) { html { scroll-behavior:auto; } *,*::before,*::after { animation-duration:.01ms !important; animation-delay:0s !important; transition-duration:.01ms !important; } }
+
+  /* ---------- Así se ve: mocks de cada servicio ---------- */
+  .tabs { max-width:520px; }
+  .tabs button { padding:0 8px; font-size:14px; }
+  .sd { display:grid; gap:18px; }
+  .sd-intro { text-align:center; color:var(--dim); font-size:15px; line-height:1.5; max-width:34em; margin:0 auto 6px; }
+  .sd-intro small { display:block; margin-top:6px; font-size:12.5px; color:var(--faint); }
+  .sd-card { --c:34,211,238; position:relative; display:grid; gap:0; overflow:hidden; border-radius:26px; border:1px solid rgba(var(--c),.30); background:linear-gradient(160deg,rgba(var(--c),.10),rgba(10,16,30,.9) 46%); box-shadow:0 30px 70px -40px rgba(var(--c),.6); transition:border-color .4s ease,box-shadow .4s ease; }
+  .sd-card:hover { border-color:rgba(var(--c),.6); }
+  .sd-info { padding:24px 22px 8px; display:flex; flex-direction:column; justify-content:center; gap:10px; }
+  .sd-k { font:500 11.5px/1 'JetBrains Mono',monospace; letter-spacing:.14em; text-transform:uppercase; color:rgb(var(--c)); }
+  .sd-info h3 { font-size:clamp(22px,5.4vw,30px); line-height:1.12; font-weight:800; letter-spacing:-.03em; }
+  .sd-info p { color:var(--dim); font-size:15px; line-height:1.55; }
+  .sd-info ul { list-style:none; padding:0; margin:4px 0 0; display:grid; gap:7px; }
+  .sd-info li { display:flex; gap:9px; align-items:flex-start; font-size:14px; line-height:1.4; color:#c9d4ee; }
+  .sd-info li::before { content:""; flex:none; width:17px; height:17px; margin-top:1px; border-radius:50%; background:rgba(var(--c),.18) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23fff' stroke-width='3.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 12.5 4 4 8-9'/%3E%3C/svg%3E") center/10px no-repeat; box-shadow:inset 0 0 0 1px rgba(var(--c),.55); }
+  .sd-act { display:flex; flex-wrap:wrap; gap:10px; margin-top:10px; }
+  .sd-act .btn { width:auto; min-height:48px; padding:0 20px; font-size:14.5px; }
+  .sd-act .alt { background:rgba(255,255,255,.04); color:var(--text); box-shadow:inset 0 0 0 1px var(--line2); }
+  .sd-act .alt:hover { box-shadow:inset 0 0 0 1px rgba(var(--c),.7); }
+  .sd-stage { position:relative; display:flex; align-items:center; justify-content:center; min-height:420px; padding:26px 14px; overflow:hidden; background:radial-gradient(ellipse 70% 60% at 50% 55%,rgba(var(--c),.22),transparent 70%); }
+  .sd-stage::before { content:""; position:absolute; inset:0; background:radial-gradient(rgba(var(--c),.55) 1px,transparent 1.5px) 0 0/18px 18px; opacity:.28; -webkit-mask-image:radial-gradient(ellipse 70% 70% at 50% 50%,#000,transparent 75%); mask-image:radial-gradient(ellipse 70% 70% at 50% 50%,#000,transparent 75%); }
+  @media (min-width:740px) {
+    .sd-card { grid-template-columns:.85fr 1.15fr; }
+    .sd-card:nth-child(even) .sd-stage { order:-1; }
+    .sd-info { padding:30px 28px; }
+    .sd-stage { min-height:440px; }
+  }
+  /* marcos de dispositivo */
+  .sdv { position:relative; z-index:1; flex:none; background:#070b16; box-shadow:0 0 0 1px rgba(255,255,255,.12),0 40px 70px -26px rgba(0,0,0,.9),0 0 60px -18px rgba(var(--c),.55); }
+  .sdv-phone { width:232px; height:372px; border-radius:34px; padding:7px; }
+  .sdv-phone .scr { height:100%; border-radius:28px; overflow:hidden; position:relative; background:#0b1220; display:flex; flex-direction:column; }
+  .sdv-phone::before { content:""; position:absolute; z-index:3; top:11px; left:50%; width:62px; height:15px; margin-left:-31px; border-radius:10px; background:#000; }
+  .sdv-browser { width:min(100%,390px); height:340px; border-radius:16px; display:flex; flex-direction:column; overflow:hidden; }
+  .sdv-browser .bar { flex:none; display:flex; align-items:center; gap:6px; height:30px; padding:0 11px; background:#0f1626; border-bottom:1px solid rgba(255,255,255,.07); }
+  .sdv-browser .bar i { width:8px; height:8px; border-radius:50%; background:#ff5f57; } .sdv-browser .bar i:nth-child(2) { background:#febc2e; } .sdv-browser .bar i:nth-child(3) { background:#28c840; }
+  .sdv-browser .bar span { flex:1; margin-left:8px; height:18px; line-height:18px; padding:0 10px; border-radius:9px; background:#070b16; font:500 9.5px/18px 'Inter',sans-serif; color:#7f8db0; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
+  .sdv-browser .scr { flex:1; min-height:0; overflow:hidden; position:relative; background:#0b1220; }
+  .sdv-tablet { width:min(100%,400px); height:290px; border-radius:22px; padding:8px; }
+  .sdv-tablet .scr { height:100%; border-radius:15px; overflow:hidden; position:relative; background:#0b1220; display:flex; }
+  .sdv .sx { font-family:'Inter',sans-serif; color:#e6ecff; }
+  .sx b { font-weight:700; } .sx em { font-style:normal; }
+  .sx-chip { display:inline-flex; align-items:center; justify-content:center; padding:5px 9px; border-radius:8px; font:600 10.5px/1 'Inter',sans-serif; color:#a9b8d8; background:#131c31; border:1px solid rgba(255,255,255,.08); }
+  .sx-chip.on { color:#04141c; background:rgb(var(--c)); border-color:transparent; }
+  .sx-btn { display:flex; align-items:center; justify-content:center; height:34px; border-radius:10px; font:700 11.5px/1 'Inter',sans-serif; color:#04141c; background:rgb(var(--c)); box-shadow:0 8px 20px -8px rgba(var(--c),.9); }
+  /* ---- 1 · WhatsApp IA ---- */
+  .sx-wa .top { flex:none; display:flex; align-items:center; gap:8px; padding:30px 12px 9px; background:#0f2a24; border-bottom:1px solid rgba(255,255,255,.06); }
+  .sx-wa .av { width:28px; height:28px; border-radius:50%; background:linear-gradient(135deg,#25d366,#128c7e); display:grid; place-items:center; font:800 11px/1 'Inter'; color:#04210f; }
+  .sx-wa .top b { display:block; font-size:11.5px; } .sx-wa .top small { display:block; font-size:9.5px; color:#6fe0a0; }
+  .sx-wa .msgs { flex:1; display:flex; flex-direction:column; justify-content:flex-end; gap:7px; padding:10px; background:#0a1512; background-image:radial-gradient(rgba(37,211,102,.06) 1px,transparent 1.3px); background-size:14px 14px; }
+  .sx-wa .m { max-width:84%; padding:7px 9px; border-radius:11px; font-size:10.5px; line-height:1.38; opacity:0; animation-duration:15s; animation-iteration-count:infinite; animation-timing-function:ease-out; }
+  .sx-wa .m.c { align-self:flex-end; background:#075e54; border-bottom-right-radius:3px; } .sx-wa .m.b { align-self:flex-start; background:#1d2a2d; border-bottom-left-radius:3px; }
+  .sx-wa .m small { display:block; margin-top:2px; font-size:8.5px; color:rgba(255,255,255,.45); text-align:right; }
+  .sx-wa .ok { background:#12372b !important; border:1px solid rgba(37,211,102,.5); }
+  .sx-wa .m:nth-child(1) { animation-name:sdm1; } .sx-wa .m:nth-child(2) { animation-name:sdm2; } .sx-wa .m:nth-child(3) { animation-name:sdm3; } .sx-wa .m:nth-child(4) { animation-name:sdm4; } .sx-wa .m:nth-child(5) { animation-name:sdm5; }
+  @keyframes sdm1 { 0%,3% { opacity:0; transform:translateY(8px); } 7%,92% { opacity:1; transform:none; } 98%,100% { opacity:0; } }
+  @keyframes sdm2 { 0%,16% { opacity:0; transform:translateY(8px); } 20%,92% { opacity:1; transform:none; } 98%,100% { opacity:0; } }
+  @keyframes sdm3 { 0%,32% { opacity:0; transform:translateY(8px); } 36%,92% { opacity:1; transform:none; } 98%,100% { opacity:0; } }
+  @keyframes sdm4 { 0%,48% { opacity:0; transform:translateY(8px); } 52%,92% { opacity:1; transform:none; } 98%,100% { opacity:0; } }
+  @keyframes sdm5 { 0%,64% { opacity:0; transform:translateY(8px); } 68%,92% { opacity:1; transform:none; } 98%,100% { opacity:0; } }
+  .sx-wa .inp { flex:none; margin:0 8px 8px; height:28px; border-radius:14px; background:#16231f; display:flex; align-items:center; padding:0 11px; font-size:9.5px; color:#6c7f78; }
+  /* ---- 2 · web con reservaciones ---- */
+  .sx-rv { display:flex; flex-direction:column; }
+  .sx-rv .hero { flex:none; position:relative; height:92px; background:#111 center/cover; }
+  .sx-rv .hero::after { content:""; position:absolute; inset:0; background:linear-gradient(180deg,rgba(5,9,18,.15),rgba(5,9,18,.9)); }
+  .sx-rv .hero div { position:absolute; z-index:1; left:14px; bottom:10px; } .sx-rv .hero small { font:500 8.5px/1 'JetBrains Mono'; letter-spacing:.14em; color:rgb(var(--c)); } .sx-rv .hero b { display:block; margin-top:4px; font-size:15px; letter-spacing:-.02em; }
+  .sx-rv .bd { flex:1; padding:11px 14px 12px; display:flex; flex-direction:column; gap:7px; }
+  .sx-rv label { font:600 9.5px/1 'Inter'; color:#8a96b3; text-transform:uppercase; letter-spacing:.06em; }
+  .sx-rv .row { display:flex; gap:6px; }
+  .sx-rv .row .sx-chip { flex:1; }
+  .sx-rv .sx-chip.an { animation:sdchip 9s infinite; } .sx-rv .sx-chip.an2 { animation:sdchip2 9s infinite; }
+  @keyframes sdchip { 0%,18% { color:#a9b8d8; background:#131c31; } 24%,100% { color:#04141c; background:rgb(var(--c)); } }
+  @keyframes sdchip2 { 0%,40% { color:#a9b8d8; background:#131c31; } 46%,100% { color:#04141c; background:rgb(var(--c)); } }
+  .sx-rv .sx-btn { margin-top:auto; animation:sdpress 9s infinite; }
+  @keyframes sdpress { 0%,62% { transform:none; } 66% { transform:scale(.96); } 70%,100% { transform:none; } }
+  .sx-rv .toast { position:absolute; left:14px; right:14px; bottom:12px; padding:9px 11px; border-radius:11px; display:flex; gap:8px; align-items:center; background:#0f2f27; border:1px solid rgba(37,211,102,.6); font:700 10.5px/1.25 'Inter'; color:#b9ffd4; opacity:0; animation:sdtoast 9s infinite; }
+  .sx-rv .toast i { flex:none; width:18px; height:18px; border-radius:50%; background:#25d366; color:#04210f; display:grid; place-items:center; font-style:normal; font-size:11px; }
+  @keyframes sdtoast { 0%,68% { opacity:0; transform:translateY(10px); } 74%,94% { opacity:1; transform:none; } 100% { opacity:0; } }
+  /* ---- 3 · web empresarial ---- */
+  .sx-web .nv { display:flex; align-items:center; gap:10px; padding:9px 14px; font-size:9.5px; color:#8a96b3; border-bottom:1px solid rgba(255,255,255,.06); }
+  .sx-web .nv b { color:#fff; font-size:11px; margin-right:auto; } .sx-web .nv .sx-chip { padding:4px 8px; font-size:9px; background:rgb(var(--c)); color:#04141c; }
+  .sx-web .hr { padding:20px 16px 16px; background:radial-gradient(ellipse 80% 90% at 85% 0,rgba(var(--c),.35),transparent 70%); }
+  .sx-web .hr small { font:500 8.5px/1 'JetBrains Mono'; letter-spacing:.14em; color:rgb(var(--c)); } .sx-web .hr h4 { margin:7px 0 6px; font-size:19px; line-height:1.12; letter-spacing:-.03em; max-width:11em; } .sx-web .hr p { font-size:10px; line-height:1.45; color:#9db0d3; max-width:20em; margin:0 0 11px; }
+  .sx-web .hr .sx-btn { display:inline-flex; padding:0 14px; height:28px; font-size:10px; }
+  .sx-web .cd { display:grid; grid-template-columns:repeat(3,1fr); gap:8px; padding:0 14px; }
+  .sx-web .cd div { padding:9px 8px; border-radius:10px; background:#101a2e; border:1px solid rgba(255,255,255,.07); font-size:9px; color:#9db0d3; line-height:1.35; animation:sdup 6s ease-in-out infinite alternate; }
+  .sx-web .cd div:nth-child(2) { animation-delay:.6s; } .sx-web .cd div:nth-child(3) { animation-delay:1.2s; }
+  .sx-web .cd i { display:block; width:20px; height:20px; margin-bottom:6px; border-radius:6px; background:rgba(var(--c),.22); box-shadow:inset 0 0 0 1px rgba(var(--c),.5); }
+  .sx-web .cd b { display:block; color:#fff; font-size:10px; margin-bottom:2px; }
+  @keyframes sdup { to { transform:translateY(-4px); } }
+  /* ---- 4 · punto de venta ---- */
+  .sx-pos { width:100%; }
+  .sx-pos .gr { flex:1.5; padding:10px; display:grid; grid-template-columns:repeat(3,1fr); grid-auto-rows:1fr; gap:7px; align-content:start; }
+  .sx-pos .pr { position:relative; border-radius:10px; overflow:hidden; background:#101a2e center/cover; min-height:62px; border:1px solid rgba(255,255,255,.07); }
+  .sx-pos .pr::after { content:""; position:absolute; inset:0; background:linear-gradient(180deg,transparent 35%,rgba(5,9,18,.92)); }
+  .sx-pos .pr span { position:absolute; z-index:1; left:7px; right:6px; bottom:5px; display:flex; flex-direction:column; gap:1px; font:700 9px/1.15 'Inter'; } .sx-pos .pr span { white-space:nowrap; overflow:hidden; text-overflow:ellipsis; display:block !important; } .sx-pos .pr em { display:block; font-weight:600; color:rgb(var(--c)); }
+  .sx-pos .pr.hit { animation:sdhit 8s infinite; } .sx-pos .pr.hit2 { animation:sdhit2 8s infinite; }
+  @keyframes sdhit { 0%,10% { box-shadow:none; } 14%,22% { box-shadow:0 0 0 2px rgb(var(--c)); } 28%,100% { box-shadow:none; } }
+  @keyframes sdhit2 { 0%,30% { box-shadow:none; } 34%,42% { box-shadow:0 0 0 2px rgb(var(--c)); } 48%,100% { box-shadow:none; } }
+  .sx-pos .tk { flex:1; min-width:0; display:flex; flex-direction:column; gap:6px; padding:10px; background:#0d1424; border-left:1px solid rgba(255,255,255,.07); }
+  .sx-pos .tk h5 { margin:0; font:700 10px/1 'Inter'; display:flex; justify-content:space-between; color:#9db0d3; } .sx-pos .tk h5 em { color:rgb(var(--c)); }
+  .sx-pos .ln { display:flex; justify-content:space-between; font-size:9.5px; color:#c9d4ee; opacity:0; animation:sdln 8s infinite; } .sx-pos .ln:nth-of-type(2) { animation-delay:.2s; }
+  @keyframes sdln { 0%,13% { opacity:0; transform:translateX(8px); } 18%,95% { opacity:1; transform:none; } 100% { opacity:0; } }
+  .sx-pos .ln.l2 { animation-name:sdln2; } @keyframes sdln2 { 0%,33% { opacity:0; transform:translateX(8px); } 38%,95% { opacity:1; transform:none; } 100% { opacity:0; } }
+  .sx-pos .tt { margin-top:auto; display:flex; justify-content:space-between; align-items:baseline; padding-top:7px; border-top:1px dashed rgba(255,255,255,.14); font-size:10px; color:#9db0d3; } .sx-pos .tt b { font-size:17px; color:#fff; letter-spacing:-.02em; }
+  .sx-pos .pay { display:flex; gap:4px; } .sx-pos .pay .sx-chip { flex:1; padding:5px 0; font-size:8.5px; }
+  .sx-pos .sx-btn { height:30px; font-size:10.5px; }
+  /* ---- 5 · inventario ---- */
+  .sx-inv { padding:12px 14px; display:flex; flex-direction:column; gap:9px; }
+  .sx-inv .kp { display:grid; grid-template-columns:repeat(3,1fr); gap:7px; }
+  .sx-inv .kp div { padding:8px; border-radius:10px; background:#101a2e; border:1px solid rgba(255,255,255,.07); font-size:8.5px; color:#8a96b3; } .sx-inv .kp b { display:block; margin-top:3px; font-size:16px; color:#fff; letter-spacing:-.02em; }
+  .sx-inv .kp div.warn { border-color:rgba(251,191,36,.55); background:rgba(251,191,36,.08); animation:sdwarn 2.4s ease-in-out infinite; } .sx-inv .kp div.warn b { color:#fbbf24; }
+  @keyframes sdwarn { 50% { box-shadow:0 0 18px -2px rgba(251,191,36,.55); } }
+  .sx-inv .it { display:grid; grid-template-columns:70px 1fr 38px; align-items:center; gap:8px; font-size:9.5px; color:#c9d4ee; }
+  .sx-inv .it i { display:block; height:7px; border-radius:4px; background:#16213a; overflow:hidden; } .sx-inv .it i::after { content:""; display:block; height:100%; width:var(--w); border-radius:4px; background:rgb(var(--c)); transform-origin:left; animation:sdgrow 6s ease-in-out infinite alternate; }
+  .sx-inv .it.low i::after { background:#fbbf24; } .sx-inv .it.low em { color:#fbbf24; font-weight:700; } .sx-inv .it em { text-align:right; color:#8a96b3; }
+  @keyframes sdgrow { from { transform:scaleX(.82); } to { transform:scaleX(1); } }
+  .sx-inv .ch { margin-top:auto; display:flex; align-items:flex-end; gap:5px; height:54px; } .sx-inv .ch span { flex:1; height:var(--h); border-radius:4px 4px 0 0; background:linear-gradient(180deg,rgba(var(--c),.9),rgba(var(--c),.25)); transform-origin:bottom; animation:sdbar 5s ease-in-out infinite alternate; } .sx-inv .ch span:nth-child(2n) { animation-delay:.5s; } .sx-inv .ch span:nth-child(3n) { animation-delay:1s; }
+  @keyframes sdbar { from { transform:scaleY(.7); } to { transform:scaleY(1); } }
+  .sx-inv .lg { font:600 8.5px/1 'Inter'; color:#8a96b3; display:flex; justify-content:space-between; }
+  /* ---- 6 · menú digital ---- */
+  .sx-mn .hd { flex:none; padding:30px 12px 8px; display:flex; justify-content:space-between; align-items:center; } .sx-mn .hd b { font-size:12.5px; letter-spacing:-.02em; } .sx-mn .hd span { font-size:9px; color:#8a96b3; }
+  .sx-mn .tb { flex:none; display:flex; gap:5px; padding:0 12px 8px; overflow:hidden; }
+  .sx-mn .ls { flex:1; min-height:0; padding:0 12px; display:flex; flex-direction:column; gap:8px; }
+  .sx-mn .d { display:flex; gap:9px; align-items:center; padding:6px; border-radius:12px; background:#101a2e; border:1px solid rgba(255,255,255,.07); }
+  .sx-mn .d i { flex:none; width:48px; height:48px; border-radius:9px; background:#16213a center/cover; } .sx-mn .d div { flex:1; min-width:0; } .sx-mn .d b { display:block; font-size:10.5px; } .sx-mn .d small { display:block; margin-top:2px; font-size:8.5px; color:#8a96b3; } .sx-mn .d strong { display:block; margin-top:3px; font-size:10.5px; color:rgb(var(--c)); }
+  .sx-mn .d u { flex:none; width:22px; height:22px; border-radius:50%; background:rgb(var(--c)); color:#04141c; display:grid; place-items:center; text-decoration:none; font:800 14px/1 'Inter'; }
+  .sx-mn .d.pulse u { animation:sdpop 3.2s infinite; } @keyframes sdpop { 0%,60%,100% { transform:none; } 70% { transform:scale(1.35); } 80% { transform:scale(1); } }
+  .sx-mn .cart { flex:none; margin:8px 10px 10px; padding:0 12px; height:36px; border-radius:12px; display:flex; align-items:center; justify-content:space-between; background:rgb(var(--c)); color:#04141c; font:700 10.5px/1 'Inter'; box-shadow:0 10px 24px -8px rgba(var(--c),.9); }
+  /* ---- 7 · QR y NFC ---- */
+  .sdv-qr { width:min(100%,360px); height:340px; border-radius:22px; overflow:hidden; background:#0b1220 center/cover; }
+  .sdv-qr::after { content:""; position:absolute; inset:0; background:linear-gradient(180deg,rgba(5,9,18,.05) 35%,rgba(5,9,18,.88)); }
+  .sdv-qr .bd { position:absolute; z-index:2; left:14px; right:14px; bottom:14px; display:flex; flex-direction:column; gap:8px; }
+  .sdv-qr .bd .sx-btn { height:32px; font-size:10.5px; } .sdv-qr .bd small { font:500 9px/1.3 'Inter'; color:#c9d4ee; }
+  .sdv-qr .wv { position:absolute; z-index:2; right:34px; top:112px; width:14px; height:14px; border-radius:50%; background:rgb(var(--c)); }
+  .sdv-qr .wv::before,.sdv-qr .wv::after { content:""; position:absolute; inset:0; border-radius:50%; border:2px solid rgb(var(--c)); animation:sdwave 2.6s ease-out infinite; } .sdv-qr .wv::after { animation-delay:1.3s; }
+  @keyframes sdwave { from { transform:scale(1); opacity:.9; } to { transform:scale(7); opacity:0; } }
+  .sdv-qr .mini { position:absolute; z-index:2; top:14px; right:14px; width:84px; height:128px; border-radius:16px; padding:4px; background:#070b16; box-shadow:0 0 0 1px rgba(255,255,255,.18),0 18px 30px -10px #000; transform:rotate(7deg); animation:sdfloat 5s ease-in-out infinite alternate; }
+  .sdv-qr .mini div { height:100%; border-radius:12px; background:#0b1220; padding:9px 6px; display:flex; flex-direction:column; gap:4px; font:700 7px/1.1 'Inter'; } .sdv-qr .mini i { display:block; height:14px; border-radius:4px; background:#16213a; } .sdv-qr .mini i.on { background:rgba(var(--c),.55); }
+  @keyframes sdfloat { to { transform:rotate(3deg) translateY(-6px); } }
+  .sdv-qr .tag { position:absolute; z-index:2; left:14px; top:14px; padding:6px 10px; border-radius:999px; font:600 9.5px/1 'Inter'; background:rgba(7,11,22,.75); border:1px solid rgba(var(--c),.55); -webkit-backdrop-filter:blur(6px); backdrop-filter:blur(6px); }
+  /* ---- 8 · reseñas Google ---- */
+  .sx-gm { background:#f7f8fa !important; color:#202124 !important; padding:34px 12px 12px; gap:8px; }
+  .sx-gm .t { display:flex; align-items:center; gap:7px; font:700 12px/1.2 'Inter'; } .sx-gm .t span { width:22px; height:22px; border-radius:50%; background:#ea4335; display:grid; place-items:center; color:#fff; } .sx-gm .t small { display:block; font:400 8.5px/1 'Inter'; color:#70757a; margin-top:2px; }
+  .sx-gm .rv { padding:9px; border-radius:11px; background:#fff; box-shadow:0 1px 3px rgba(60,64,67,.25); display:flex; flex-direction:column; gap:5px; opacity:0; animation:sdrv 10s infinite; } .sx-gm .rv:nth-of-type(2) { animation-delay:.2s; }
+  @keyframes sdrv { 0%,4% { opacity:0; transform:translateY(10px); } 10%,92% { opacity:1; transform:none; } 100% { opacity:0; } }
+  .sx-gm .rv.r2 { animation-name:sdrv2; } @keyframes sdrv2 { 0%,22% { opacity:0; transform:translateY(10px); } 30%,92% { opacity:1; transform:none; } 100% { opacity:0; } }
+  .sx-gm .pr { display:flex; align-items:center; gap:6px; font:700 9.5px/1 'Inter'; } .sx-gm .pr span { width:20px; height:20px; border-radius:50%; background:#1a73e8; color:#fff; display:grid; place-items:center; font:700 8px/1 'Inter'; } .sx-gm .pr small { display:block; margin-top:2px; font:400 8px/1 'Inter'; color:#70757a; }
+  .sx-gm .st { display:flex; gap:1px; } .sx-gm .st svg { width:11px; height:11px; fill:#fbbc04; stroke:none; }
+  .sx-gm p { margin:0; font:400 9.5px/1.4 'Inter'; color:#3c4043; } .sx-gm .ph { display:flex; gap:5px; } .sx-gm .ph i { width:46px; height:34px; border-radius:6px; background:#ddd center/cover; }
+  .sx-gm .lk { margin-top:auto; display:flex; align-items:center; gap:8px; padding:8px 10px; border-radius:11px; background:#e8f0fe; color:#1a73e8; font:700 9.5px/1.2 'Inter'; animation:sdring 3s ease-out infinite; } .sx-gm .lk svg { width:15px; height:15px; flex:none; stroke:#1a73e8; }
+  @keyframes sdring { 0% { box-shadow:0 0 0 0 rgba(26,115,232,.45); } 70%,100% { box-shadow:0 0 0 9px rgba(26,115,232,0); } }
+  /* ---- 9 · agenda ---- */
+  .sx-ag { flex-direction:column; width:100%; padding:12px 14px; gap:8px; }
+  .sx-ag .hd { display:flex; justify-content:space-between; align-items:center; } .sx-ag .hd b { font-size:13px; letter-spacing:-.02em; } .sx-ag .hd span { font-size:9.5px; color:#8a96b3; }
+  .sx-ag .dy { display:flex; gap:5px; } .sx-ag .dy .sx-chip { flex:1; padding:6px 0; }
+  .sx-ag .ev { display:grid; grid-template-columns:42px 1fr auto; align-items:center; gap:9px; padding:8px 10px; border-radius:11px; background:#101a2e; border:1px solid rgba(255,255,255,.07); font-size:10px; } .sx-ag .ev time { font:600 10px/1 'JetBrains Mono',monospace; color:rgb(var(--c)); } .sx-ag .ev b { display:block; font-size:10.5px; } .sx-ag .ev small { display:block; margin-top:2px; font-size:8.5px; color:#8a96b3; } .sx-ag .ev .sx-chip { font-size:8.5px; padding:4px 7px; }
+  .sx-ag .ev.nw { opacity:0; animation:sdnew 9s infinite; border-color:rgba(var(--c),.7); background:rgba(var(--c),.12); } @keyframes sdnew { 0%,35% { opacity:0; transform:translateY(-8px) scale(.97); } 42%,92% { opacity:1; transform:none; } 100% { opacity:0; } }
+  .sx-ag .ev .sx-chip.on { animation:none; }
+  .sx-ag .ft { margin-top:auto; display:flex; justify-content:space-between; font:600 9px/1 'Inter'; color:#8a96b3; }
+  .sd-note { margin:4px auto 0; text-align:center; font-size:12.5px; color:var(--faint); max-width:36em; line-height:1.5; }
+  @media (prefers-reduced-motion:reduce) { .sd *,.sd *::before,.sd *::after { animation:none !important; } .sx-wa .m,.sx-gm .rv,.sx-pos .ln { opacity:1 !important; } .sx-rv .toast { opacity:1; } }
 </style>
 </head>
 <body>
@@ -361,6 +523,7 @@
   <div class="tabs" role="tablist" aria-label="Cómo quieres verlo">
     <button type="button" role="tab" id="t-giros" aria-selected="true" aria-controls="v-giros">Por giro</button>
     <button type="button" role="tab" id="t-build" aria-selected="false" aria-controls="v-build" tabindex="-1">Arma el tuyo</button>
+    <button type="button" role="tab" id="t-demo" aria-selected="false" aria-controls="v-demo" tabindex="-1">Así se ve</button>
   </div>
 
   <div id="v-giros" role="tabpanel" aria-labelledby="t-giros">
@@ -390,6 +553,10 @@
       <div class="bsum"><div class="bn"><b id="bcount">0</b><span id="blabel">servicios</span></div><span class="bl2" id="bnames">Elige al menos uno</span><button type="button" class="lnk" id="bclear" hidden>Limpiar</button></div>
       <a class="btn btn-wa dis" id="bsend" href="#" target="_blank" rel="noopener" aria-disabled="true">Cotizar mi paquete</a>
     </div>
+  </section>
+
+  <section id="v-demo" role="tabpanel" aria-labelledby="t-demo" hidden>
+    <div class="sd" id="sd"></div>
   </section>
 
   <section class="final">
@@ -684,12 +851,53 @@
   $('biz').addEventListener('input', function () { bsync(false); });
   $('bsend').addEventListener('click', function (e) { if (!bsel.length) e.preventDefault(); });
 
+  // ---------- Así se ve ----------
+  var vD = $('v-demo'), tD = $('t-demo'), sdEl = $('sd');
+  var IMG = function (n) { return 'assets/paquetes/m/' + n + '.webp'; };
+  var STAR = '<svg viewBox="0 0 24 24"><path d="M12 2l3 6.9 7.5.7-5.6 5 1.7 7.4L12 18l-6.6 4 1.7-7.4-5.6-5 7.5-.7z"/></svg>';
+  var STARS = '<div class="st">' + STAR + STAR + STAR + STAR + STAR + '</div>';
+  var D = {
+    ai: '<div class="sdv sdv-phone"><div class="scr sx sx-wa"><div class="top"><span class="av">A</span><div><b>Tu negocio</b><small>en línea · responde al instante</small></div></div><div class="msgs"><div class="m c">Hola, ¿tienen mesa hoy para 4?<small>8:02</small></div><div class="m b">¡Hola! Sí, tengo 8:30 pm. ¿La aparto a tu nombre?<small>8:02</small></div><div class="m c">Sí, a nombre de Rodrigo<small>8:03</small></div><div class="m b ok">✅ Reservado: hoy 8:30 pm · 4 personas<small>8:03</small></div><div class="m b">Te mando recordatorio una hora antes 😉<small>8:03</small></div></div><div class="inp">Escribe un mensaje…</div></div></div>',
+    rsv: '<div class="sdv sdv-browser"><div class="bar"><i></i><i></i><i></i><span>tunegocio.mx/reservar</span></div><div class="scr sx sx-rv"><div class="hero" style="background-image:url(' + IMG('res-salon') + ')"><div><small>RESERVA EN LÍNEA</small><b>Tu mesa en 3 toques</b></div></div><div class="bd"><label>Personas</label><div class="row"><span class="sx-chip">2</span><span class="sx-chip an">4</span><span class="sx-chip">6</span><span class="sx-chip">8+</span></div><label>Hora</label><div class="row"><span class="sx-chip">19:00</span><span class="sx-chip an2">20:30</span><span class="sx-chip">21:00</span></div><div class="sx-btn">Confirmar reservación</div></div><div class="toast"><i>✓</i>¡Listo! Te esperamos hoy 8:30 pm</div></div></div>',
+    web: '<div class="sdv sdv-browser"><div class="bar"><i></i><i></i><i></i><span>tuempresa.mx</span></div><div class="scr sx sx-web"><div class="nv"><b>Tu marca</b><span>Servicios</span><span>Nosotros</span><span class="sx-chip">Contacto</span></div><div class="hr"><small>TU EMPRESA · TU CIUDAD</small><h4>Que te encuentren y te contacten</h4><p>Un sitio rápido, claro y con tu identidad, listo para convertir visitas en clientes.</p><span class="sx-btn">Escríbenos por WhatsApp</span></div><div class="cd"><div><i></i><b>Servicios</b>Lo que ofreces</div><div><i></i><b>Galería</b>Tu trabajo</div><div><i></i><b>Contacto</b>Mapa y horarios</div></div></div></div>',
+    pos: '<div class="sdv sdv-tablet"><div class="scr sx sx-pos"><div class="gr"><div class="pr hit" style="background-image:url(' + IMG('cafe-latte') + ')"><span>Latte<em>$55</em></span></div><div class="pr" style="background-image:url(' + IMG('cafe-capuchino') + ')"><span>Capuchino<em>$50</em></span></div><div class="pr hit2" style="background-image:url(' + IMG('cafe-croissant') + ')"><span>Croissant<em>$65</em></span></div><div class="pr" style="background-image:url(' + IMG('cafe-americano') + ')"><span>Americano<em>$40</em></span></div><div class="pr" style="background-image:url(' + IMG('des-avena') + ')"><span>Avena<em>$70</em></span></div><div class="pr" style="background-image:url(' + IMG('des-omelette') + ')"><span>Omelette<em>$90</em></span></div></div><div class="tk"><h5>Cuenta <em>Mesa 3</em></h5><div class="ln"><span>1 × Latte</span><b>$55</b></div><div class="ln l2"><span>1 × Croissant</span><b>$65</b></div><div class="tt"><span>Total</span><b>$120</b></div><div class="pay"><span class="sx-chip">Efectivo</span><span class="sx-chip on">Tarjeta</span></div><div class="sx-btn">Cobrar</div></div></div></div>',
+    inv: '<div class="sdv sdv-browser"><div class="bar"><i></i><i></i><i></i><span>app.tunegocio.mx/inventario</span></div><div class="scr sx sx-inv"><div class="kp"><div>Productos<b>128</b></div><div>Valor<b>$48k</b></div><div class="warn">Por agotarse<b>3</b></div></div><div class="it" style="--w:82%"><span>Café en grano</span><i></i><em>82%</em></div><div class="it" style="--w:56%"><span>Leche</span><i></i><em>56%</em></div><div class="it low" style="--w:14%"><span>Vasos 12 oz</span><i></i><em>14%</em></div><div class="lg"><span>Ventas de la semana</span><span>L–D</span></div><div class="ch"><span style="--h:46%"></span><span style="--h:62%"></span><span style="--h:54%"></span><span style="--h:78%"></span><span style="--h:68%"></span><span style="--h:100%"></span><span style="--h:88%"></span></div></div></div>',
+    menu: '<div class="sdv sdv-phone"><div class="scr sx sx-mn"><div class="hd"><b>Café Aroma</b><span>Mesa 4</span></div><div class="tb"><span class="sx-chip on">Calientes</span><span class="sx-chip">Fríos</span><span class="sx-chip">Comer</span></div><div class="ls"><div class="d pulse"><i style="background-image:url(' + IMG('cafe-latte') + ')"></i><div><b>Latte</b><small>Arte latte en cada taza</small><strong>$55</strong></div><u>+</u></div><div class="d"><i style="background-image:url(' + IMG('cafe-capuchino') + ')"></i><div><b>Capuchino</b><small>Con un toque de canela</small><strong>$50</strong></div><u>+</u></div><div class="d"><i style="background-image:url(' + IMG('cafe-croissant') + ')"></i><div><b>Croissant</b><small>Jamón y queso</small><strong>$65</strong></div><u>+</u></div></div><div class="cart"><span>Ver mi pedido</span><span>$55</span></div></div></div>',
+    qr: '<div class="sdv sdv-qr" style="background-image:url(' + IMG('qr-cafe') + ')"><span class="tag sx">📲 Acerca tu celular</span><div class="mini"><div class="sx"><i class="on"></i><i></i><i></i><i></i></div></div><span class="wv"></span><div class="bd sx"><small>Un toque o un escaneo y tu cliente ve el menú, reserva o te califica.</small><div class="sx-btn">Abrir menú</div></div></div>',
+    maps: '<div class="sdv sdv-phone"><div class="scr sx sx-gm"><div class="t"><span>★</span><div>Tu negocio<small>Reseñas de Google</small></div></div><div class="rv"><div class="pr"><span>MG</span><div>María G.<small>hace 2 días</small></div></div>' + STARS + '<p>Excelente atención y el lugar muy limpio. ¡Volveré!</p></div><div class="rv r2"><div class="pr"><span>JR</span><div>Jorge R.<small>hace 1 semana</small></div></div>' + STARS + '<p>Reservé desde WhatsApp y todo fue rápido y sencillo.</p></div><div class="lk"><svg viewBox="0 0 24 24" fill="none" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21s7-6.2 7-11.5A7 7 0 0 0 5 9.5C5 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.4"/></svg>Pídele a tus clientes su reseña con un toque</div></div></div>',
+    agenda: '<div class="sdv sdv-tablet"><div class="scr sx sx-ag"><div class="hd"><b>Agenda de hoy</b><span>Sin empalmes · recordatorios automáticos</span></div><div class="dy"><span class="sx-chip">Lun</span><span class="sx-chip on">Mar</span><span class="sx-chip">Mié</span><span class="sx-chip">Jue</span><span class="sx-chip">Vie</span></div><div class="ev"><time>10:00</time><div><b>Corte clásico</b><small>Cliente ejemplo</small></div><span class="sx-chip">Confirmada</span></div><div class="ev"><time>11:00</time><div><b>Corte + barba</b><small>Cliente ejemplo</small></div><span class="sx-chip">Confirmada</span></div><div class="ev nw"><time>12:30</time><div><b>Barba</b><small>Nueva cita desde WhatsApp</small></div><span class="sx-chip on">Nueva</span></div><div class="ft"><span>3 citas</span><span>Libre desde 14:00</span></div></div></div>'
+  };
+  var DEMO = [
+    { k:'ai', c:'37,211,102', kick:'Agente de IA', t:'Contesta y reserva por ti en WhatsApp', d:'Atiende a tus clientes a cualquier hora, resuelve dudas y aparta su lugar sin que tú intervengas.', li:['Responde en segundos, 24/7','Toma reservas y pedidos','Tú entras cuando quieras'] },
+    { k:'rsv', c:'167,139,250', kick:'Reservaciones en línea', t:'Tus clientes reservan solos', d:'Una página con tu marca donde eligen día, hora y personas. Tú solo recibes la confirmación.', li:['Sin llamadas ni mensajes de ida y vuelta','Confirmación y recordatorio automáticos','Menos cancelaciones de última hora'] },
+    { k:'web', c:'59,130,246', kick:'Página web', t:'Un sitio que habla bien de tu negocio', d:'Rápido, claro y adaptado al celular, con botón directo a WhatsApp para que te contacten en un toque.', li:['Diseño con tu identidad','Cargas rápidas en cualquier celular','Mapa, horarios y contacto'] },
+    { k:'pos', c:'251,191,36', kick:'Punto de venta', t:'Cobra en segundos, sin errores', d:'Productos con foto, cuenta por mesa y corte de caja. Funciona en tablet o celular.', li:['Cuenta por mesa o por pedido','Efectivo, tarjeta y dividir cuenta','Corte de caja claro cada día'] },
+    { k:'inv', c:'45,212,191', kick:'Inventario', t:'Sabe qué tienes y qué se acaba', d:'Existencias en la nube con alertas antes de quedarte sin producto y reportes simples de ventas.', li:['Alertas de bajo inventario','Reportes de lo que más se vende','Consúltalo desde donde estés'] },
+    { k:'menu', c:'34,211,238', kick:'Menú digital', t:'Tu menú con fotos, siempre al día', d:'Cambia precios y platillos al instante, sin reimprimir nada. Tus clientes lo ven desde su celular.', li:['Fotos que abren el apetito','Actualización en tiempo real','Con tu marca y tus colores'] },
+    { k:'qr', c:'232,121,249', kick:'QR y NFC', t:'Un toque y tu cliente está dentro', d:'Letreros y tarjetas que abren tu menú, tu reservación o tus reseñas con solo acercar el celular.', li:['QR para mesa, vitrina o ticket','NFC en tarjetas y letreros','Un enlace, muchas acciones'] },
+    { k:'maps', c:'248,113,113', kick:'Reseñas en Google Maps', t:'Más reseñas, más confianza', d:'Facilita que tus clientes contentos te califiquen y mejora cómo te ve la gente que te busca.', li:['Enlace directo a tu ficha','Ideal para QR en mostrador','Tu reputación crece sola'] },
+    { k:'agenda', c:'251,146,60', kick:'Agenda inteligente', t:'Tu día organizado, sin empalmes', d:'Citas en una sola vista, con recordatorios automáticos que reducen las faltas.', li:['Horarios sin traslapes','Recordatorios por WhatsApp','Citas nuevas al instante'] }
+  ];
+  sdEl.innerHTML = '<p class="sd-intro">Así podrían verse los servicios en tu negocio.<small>Vistas de ejemplo; los datos son ilustrativos.</small></p>' + DEMO.map(function (x) {
+    var wa = 'https://wa.me/526183259452?text=' + encodeURIComponent('Hola, vi la vista de ejemplo de "' + NAME[x.k] + '" en Axionix y me interesa para mi negocio.');
+    return '<article class="sd-card" data-k="' + x.k + '" style="--c:' + x.c + '"><div class="sd-info"><span class="sd-k">' + x.kick + '</span><h3>' + x.t + '</h3><p>' + x.d + '</p><ul>' + x.li.map(function (l) { return '<li>' + l + '</li>'; }).join('') + '</ul><div class="sd-act"><a class="btn btn-wa" href="' + wa + '" target="_blank" rel="noopener">Lo quiero así</a><a class="btn alt" href="#arma=' + x.k + '">Agregar a mi paquete</a></div></div><div class="sd-stage" role="img" aria-label="Vista de ejemplo: ' + x.kick + '">' + D[x.k] + '</div></article>';
+  }).join('') + '<p class="sd-note">Cada negocio es distinto: adaptamos colores, fotos, textos y precios a lo tuyo.</p>';
+  var sdIO = null, sdCur = null;
+  function sdWatch(on) {
+    if (sdIO) { sdIO.disconnect(); sdIO = null; }
+    if (!on || !('IntersectionObserver' in window)) return;
+    sdIO = new IntersectionObserver(function (es) {
+      es.forEach(function (e) { if (e.isIntersecting && e.target !== sdCur) { sdCur = e.target; tint(DEMO.filter(function (x) { return x.k === e.target.dataset.k; })[0].c); } });
+    }, { rootMargin: '-40% 0px -40% 0px' });
+    [].forEach.call(sdEl.querySelectorAll('.sd-card'), function (c) { sdIO.observe(c); });
+  }
+
   function showTab(name) {
-    var b = name === 'build';
-    vB.hidden = !b; vG.hidden = b;
-    tB.setAttribute('aria-selected', b ? 'true' : 'false'); tG.setAttribute('aria-selected', b ? 'false' : 'true');
-    tB.tabIndex = b ? 0 : -1; tG.tabIndex = b ? -1 : 0;
-    if (b) tint(bcol); else if (cur) tint(P.filter(function (x) { return x.id === cur; })[0].c);
+    var b = name === 'build', d = name === 'demo';
+    vB.hidden = !b; vG.hidden = b || d; vD.hidden = !d;
+    [[tG, !b && !d], [tB, b], [tD, d]].forEach(function (x) { x[0].setAttribute('aria-selected', x[1] ? 'true' : 'false'); x[0].tabIndex = x[1] ? 0 : -1; });
+    sdWatch(d);
+    if (b) tint(bcol); else if (d) { sdCur = null; tint(DEMO[0].c); } else if (cur) tint(P.filter(function (x) { return x.id === cur; })[0].c);
   }
   function route(user) {
     var h = location.hash.slice(1), m = /^arma(?:=(.*))?$/.exec(h);
@@ -697,15 +905,18 @@
       var ks = (m[1] || '').split(',').filter(function (k) { return NAME[k]; });
       if (!user || m[1] !== undefined) { bsel = ks; bbase = null; bcol = BASE_C; }
       showTab('build'); bsync(false);
-    } else { showTab('giros'); render(h); }
+    } else if (h === 'asi-se-ve') { showTab('demo'); }
+    else { showTab('giros'); render(h); }
   }
   function goTab(name) {
     if (name === 'build') { try { history.replaceState(null, '', '#arma' + (bsel.length ? '=' + SVC.map(function (x) { return x[0]; }).filter(function (k) { return bsel.indexOf(k) > -1; }).join(',') : '')); } catch (e) {} showTab('build'); bsync(false); }
+    else if (name === 'demo') { try { history.replaceState(null, '', '#asi-se-ve'); } catch (e) {} showTab('demo'); window.scrollTo(0, 0); }
     else { var id = cur || P[0].id; try { history.replaceState(null, '', '#' + id); } catch (e) {} showTab('giros'); }
   }
   tG.addEventListener('click', function () { goTab('giros'); });
   tB.addEventListener('click', function () { goTab('build'); });
-  [tG, tB].forEach(function (t) { t.addEventListener('keydown', function (e) { if (e.key === 'ArrowRight' || e.key === 'ArrowLeft') { var o = t === tG ? tB : tG; o.focus(); o.click(); } }); });
+  tD.addEventListener('click', function () { goTab('demo'); });
+  [tG, tB, tD].forEach(function (t, i, all) { t.addEventListener('keydown', function (e) { if (e.key === 'ArrowRight' || e.key === 'ArrowLeft') { var o = all[(i + (e.key === 'ArrowRight' ? 1 : all.length - 1)) % all.length]; o.focus(); o.click(); } }); });
   bindTilt(panel);
   pick.addEventListener('click', function (e) { var b = e.target.closest('.gi'); if (b) render(b.dataset.id, true); });
   window.addEventListener('hashchange', function () { route(true); });
