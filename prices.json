@@ -1,0 +1,110 @@
+{
+  "_ayuda": "Único lugar para cambiar precios. Lo leen Paquetes.html (pestaña Precios) y Servicios.html (resumen). Montos en pesos, sin comas. mensual = cobro mensual (null si no aplica). desde = true muestra 'Desde'.",
+  "moneda": "MXN",
+  "whatsapp": "526182225975",
+  "nota": "Precios en MXN con IVA incluido. 50% de anticipo, 50% contra entrega.",
+  "planes": [
+    {
+      "id": "presencia",
+      "nombre": "Presencia",
+      "precio": 1750,
+      "desde": false,
+      "mensual": null,
+      "entrega": "5 a 7 días",
+      "incluye": [
+        "1 página: WhatsApp, mapa, menú o servicios",
+        "Dominio y hosting incluidos el 1er año"
+      ]
+    },
+    {
+      "id": "pedidos-reservaciones",
+      "nombre": "Pedidos o Reservaciones",
+      "precio": 2900,
+      "desde": false,
+      "mensual": null,
+      "entrega": "10 a 15 días",
+      "incluye": [
+        "Sitio con menú o catálogo",
+        "Pedidos en línea o reservaciones (una de las dos)"
+      ]
+    },
+    {
+      "id": "completo",
+      "nombre": "Completo",
+      "precio": 3900,
+      "desde": false,
+      "mensual": null,
+      "entrega": "15 días",
+      "incluye": [
+        "Sitio con menú o catálogo",
+        "Pedidos en línea y reservaciones",
+        "Reseñas de Google por QR"
+      ]
+    },
+    {
+      "id": "todo-axionix",
+      "nombre": "Todo Axionix",
+      "precio": 6500,
+      "desde": false,
+      "mensual": 599,
+      "entrega": null,
+      "incluye": [
+        "Todo lo del paquete Completo",
+        "Menú NFC por mesa",
+        "Agente de WhatsApp con IA"
+      ]
+    }
+  ],
+  "comparar": [
+    { "fila": "Sitio", "valores": ["1 página", "Con menú o catálogo", "Con menú o catálogo", "Con menú o catálogo"] },
+    { "fila": "Pedidos en línea", "valores": ["no", "1 de las 2", "si", "si"] },
+    { "fila": "Reservaciones", "valores": ["no", "1 de las 2", "si", "si"] },
+    { "fila": "Reseñas de Google por QR", "valores": ["no", "no", "si", "si"] },
+    { "fila": "Menú NFC por mesa", "valores": ["no", "no", "no", "si"] },
+    { "fila": "Agente de WhatsApp con IA", "valores": ["no", "no", "no", "si"] }
+  ],
+  "complementos": [
+    {
+      "id": "menu-nfc",
+      "nombre": "Menú NFC por mesa",
+      "precio": 1500,
+      "desde": true,
+      "extra": "+ tarjetas",
+      "mensual": null,
+      "incluye": [
+        "Pedido desde la mesa",
+        "La orden llega a cocina o barra"
+      ]
+    },
+    {
+      "id": "agente-ia",
+      "nombre": "Agente de WhatsApp con IA",
+      "precio": 1500,
+      "desde": true,
+      "extra": "de configuración",
+      "mensual": 599,
+      "incluye": [
+        "La mensualidad incluye ~1,000 conversaciones",
+        "El excedente se cobra aparte"
+      ]
+    }
+  ],
+  "mensualidad": {
+    "id": "mensualidad",
+    "nombre": "Mensualidad opcional para tu página",
+    "mensual": 199,
+    "incluye": ["Soporte", "Cambios menores", "Renovación de dominio"]
+  },
+  "energy": {
+    "id": "energy",
+    "nombre": "Axionix Energy",
+    "descripcion": "Paneles solares: instalación, reparación y mantenimiento.",
+    "texto": "Cotización sin costo"
+  },
+  "mensajes": {
+    "plan": "Hola, me interesa el paquete {nombre}",
+    "complemento": "Hola, me interesa el {nombre}",
+    "mensualidad": "Hola, me interesa la mensualidad opcional para mi página",
+    "energy": "Hola, quiero una cotización sin costo de Axionix Energy"
+  }
+}

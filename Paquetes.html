@@ -525,6 +525,42 @@
   .fl-kb .od.nw { background:#fff4dc; box-shadow:inset 0 0 0 1.5px #d8a24a; animation:gxkb 12s infinite; } @keyframes gxkb { 0%,10% { opacity:0; transform:translateY(-8px); } 15%,92% { opacity:1; transform:none; } 100% { opacity:0; } }
   .fl-kb .od.rd { background:#e6f5ec; } .fl-kb .od.rd b { color:#1f7a45; }
   @media (prefers-reduced-motion:reduce) { .gx *,.gx *::before,.gx *::after { animation:none !important; } }
+  /* ---------- Precios (datos en prices.json) ---------- */
+  .pz { --pb:59,130,246; --pb2:#60a5fa; --pt:#f1f5f9; }
+  .pz-intro { text-align:center; color:var(--dim); font-size:15px; line-height:1.5; max-width:34em; margin:0 auto 16px; text-wrap:balance; }
+  .pz-st { text-align:center; color:var(--dim); font-size:15px; padding:30px 0; }
+  .pz-grid { display:grid; gap:12px; }
+  @media (min-width:760px) { .pz-grid { grid-template-columns:repeat(2,1fr); gap:14px; } }
+  .pz-card { position:relative; display:flex; flex-direction:column; padding:20px 18px 18px; border-radius:22px; border:1px solid rgba(var(--pb),.30); background:linear-gradient(170deg,rgba(var(--pb),.12),rgba(10,15,28,.9) 55%); }
+  .pz-card h3 { font-size:19px; font-weight:800; letter-spacing:-.02em; color:var(--pt); }
+  .pz-pr { display:flex; align-items:baseline; flex-wrap:wrap; gap:4px 8px; margin-top:10px; }
+  .pz-pr small { font-size:13px; color:var(--dim); }
+  .pz-pr b { font-size:34px; line-height:1; font-weight:800; letter-spacing:-.03em; color:var(--pt); font-variant-numeric:tabular-nums; }
+  .pz-pr b em { font-style:normal; font-size:18px; font-weight:700; margin-right:1px; color:var(--pb2); }
+  .pz-pr span { font-size:14px; color:var(--dim); }
+  .pz-mo { margin-top:6px; font-size:14px; font-weight:600; color:var(--pb2); }
+  .pz-del { display:inline-flex; align-items:center; gap:6px; margin-top:10px; font:500 12px/1 'JetBrains Mono',monospace; letter-spacing:.04em; color:var(--dim); }
+  .pz-del svg { width:14px; height:14px; fill:none; stroke:var(--pb2); stroke-width:2; }
+  .pz-card ul { list-style:none; margin:14px 0 16px; padding:0; display:grid; gap:8px; }
+  .pz-card li { display:flex; gap:9px; align-items:flex-start; font-size:14.5px; line-height:1.4; color:#cbd5e1; }
+  .pz-card li::before { content:""; flex:none; width:17px; height:17px; margin-top:1px; border-radius:50%; background:rgba(var(--pb),.2) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%2360a5fa' stroke-width='3.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 12.5 4 4 8-9'/%3E%3C/svg%3E") center/10px no-repeat; }
+  .pz-card .btn { margin-top:auto; width:100%; min-height:50px; font-size:15px; }
+  .pz-h { margin:26px 0 12px; font:600 12px 'Inter',sans-serif; letter-spacing:.1em; text-transform:uppercase; color:var(--faint); }
+  .pz-cmp { --c:96,165,250; }
+  .pz-cmp table { min-width:560px; }
+  .pz-cmp thead th { color:var(--pb2); }
+  .pz-cmp tbody tr.pz-price th, .pz-cmp tbody tr.pz-price td { font-weight:800; color:var(--pt); }
+  .pz-cmp td.pz-t { font-size:13px; color:#cbd5e1; }
+  .pz-card.sm { padding:18px 18px 16px; }
+  .pz-card.sm .pz-pr b { font-size:28px; }
+  .pz-card.en { border-color:rgba(74,222,128,.35); background:linear-gradient(170deg,rgba(74,222,128,.10),rgba(10,15,28,.9) 55%); }
+  .pz-card.en .pz-q { margin-top:10px; font-size:22px; font-weight:800; color:#86efac; letter-spacing:-.02em; }
+  .pz-card.en p { margin-top:8px; font-size:14.5px; line-height:1.45; color:#cbd5e1; }
+  .pz-card.en .lk { display:inline-flex; align-items:center; min-height:44px; margin:6px 0 10px; font-size:14px; font-weight:600; color:#86efac; text-decoration:underline; text-underline-offset:3px; }
+  .pz-note { margin:18px auto 0; padding:14px 16px; border-radius:16px; text-align:center; font-size:14px; line-height:1.5; color:var(--pt); background:rgba(var(--pb),.10); border:1px solid rgba(var(--pb),.32); }
+  .pz-go { display:block; margin:10px 0 0; text-align:center; font-size:14px; font-weight:600; color:#60a5fa; min-height:44px; line-height:44px; text-decoration:underline; text-underline-offset:3px; }
+  @media (max-width:420px) { .tabs { max-width:none; } .tabs button { padding:0 2px; font-size:12.5px; white-space:nowrap; } }
+  @media (max-width:380px) { .tabs { gap:2px; } .tabs button { font-size:12px; letter-spacing:-.01em; white-space:nowrap; } }
 </style>
 </head>
 <body>
@@ -572,6 +608,7 @@
     <button type="button" role="tab" id="t-giros" aria-selected="true" aria-controls="v-giros">Por giro</button>
     <button type="button" role="tab" id="t-build" aria-selected="false" aria-controls="v-build" tabindex="-1">Arma el tuyo</button>
     <button type="button" role="tab" id="t-demo" aria-selected="false" aria-controls="v-demo" tabindex="-1">Así se ve</button>
+    <button type="button" role="tab" id="t-precios" aria-selected="false" aria-controls="v-precios" tabindex="-1">Precios</button>
   </div>
 
   <div id="v-giros" role="tabpanel" aria-labelledby="t-giros">
@@ -605,6 +642,10 @@
 
   <section id="v-demo" role="tabpanel" aria-labelledby="t-demo" hidden>
     <div id="gx"></div>
+  </section>
+
+  <section id="v-precios" class="pz" role="tabpanel" aria-labelledby="t-precios" hidden>
+    <div id="pz"><p class="pz-st">Cargando precios…</p></div>
   </section>
 
   <section class="final">
@@ -832,7 +873,7 @@
       '<h3 class="h3">Incluye <small>Vistas de ejemplo</small></h3><ul class="inc" data-odd="' + (p.inc.length % 2) + '" data-r="' + (p.inc.length % 3) + '">' + p.inc.map(function (it, n) { return card(p, it, n); }).join('') + '</ul>' +
       '<h3 class="h3">Agrega si lo necesitas</h3><div class="opt">' + p.opt.map(function (it) { return '<span><i>+</i>' + it[1] + '</span>'; }).join('') + '</div>' +
       '<details><summary>Qué resuelve</summary><p>' + p.solves + '</p></details>' +
-      '<div class="cta"><a class="btn btn-wa" href="https://wa.me/526183259452?text=' + msg + '" target="_blank" rel="noopener">' + ICON.wa.replace('<svg ', '<svg aria-hidden="true" ') + 'Cotizar ' + p.n + '</a></div><p class="demo">Demo gratis por WhatsApp · Durango, México</p>';
+      '<div class="cta"><a class="btn btn-wa" href="https://wa.me/526183259452?text=' + msg + '" target="_blank" rel="noopener">' + ICON.wa.replace('<svg ', '<svg aria-hidden="true" ') + 'Cotizar ' + p.n + '</a></div><p class="demo">Demo gratis por WhatsApp · Durango, México</p><a class="pz-go" href="#precios">Ver planes y precios</a>';
     try { history.replaceState(null, '', '#' + p.id); } catch (e) {}
     if (user && matchMedia('(max-width:759px)').matches) {
       var reduce = matchMedia('(prefers-reduced-motion:reduce)').matches;
@@ -1025,11 +1066,51 @@
   gxEl.addEventListener('click', function (e) { var b = e.target.closest('.gx-pick button'); if (b) gxShow(b.dataset.g, true); });
   window.addEventListener('resize', gxFit);
 
+  // ---------- Precios (se leen de prices.json) ----------
+  var vZ = $('v-precios'), tZ = $('t-precios'), pzEl = $('pz'), PZ_C = '59,130,246', pzState = 0;
+  var CLK = '<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>';
+  function esc(t) { return String(t).replace(/[&<>"]/g, function (c) { return { '&':'&amp;', '<':'&lt;', '>':'&gt;', '"':'&quot;' }[c]; }); }
+  function money(n) { return '<em>$</em>' + Number(n).toLocaleString('es-MX'); }
+  function pzWa(num, msg) { return 'https://wa.me/' + num + '?text=' + encodeURIComponent(msg); }
+  function pzBtn(num, msg) { return '<a class="btn btn-wa" href="' + pzWa(num, msg) + '" target="_blank" rel="noopener">' + ICON.wa.replace('<svg ', '<svg aria-hidden="true" ') + 'Cotizar por WhatsApp</a>'; }
+  function pzRender(d) {
+    var M = d.mensajes || {}, num = d.whatsapp;
+    function msg(t, n) { return (t || 'Hola, me interesa {nombre}').replace('{nombre}', n); }
+    function card(x, kind, sm) {
+      var pr = '<div class="pz-pr">' + (x.desde ? '<small>Desde</small>' : '') + '<b>' + money(x.precio) + '</b>' + (x.extra ? '<span>' + esc(x.extra) + '</span>' : '') + '</div>';
+      return '<article class="pz-card' + (sm ? ' sm' : '') + '"><h3>' + esc(x.nombre) + '</h3>' + pr +
+        (x.mensual ? '<div class="pz-mo">+ $' + Number(x.mensual).toLocaleString('es-MX') + '/mes</div>' : '') +
+        (x.entrega ? '<span class="pz-del">' + CLK + 'Entrega en ' + esc(x.entrega) + '</span>' : '') +
+        '<ul>' + x.incluye.map(function (i) { return '<li>' + esc(i) + '</li>'; }).join('') + '</ul>' + pzBtn(num, msg(M[kind], x.nombre)) + '</article>';
+    }
+    var cell = function (v) { return v === 'si' ? '<span class="y" aria-label="Incluido">✓</span>' : v === 'no' ? '<span class="n" aria-label="No incluido">–</span>' : '<span>' + esc(v) + '</span>'; };
+    var pl = d.planes;
+    var tbl = '<thead><tr><th scope="col"><span class="sr">Concepto</span></th>' + pl.map(function (x) { return '<th scope="col">' + esc(x.nombre) + '</th>'; }).join('') + '</tr></thead><tbody>' +
+      '<tr class="pz-price"><th scope="row">Precio</th>' + pl.map(function (x) { return '<td>' + (x.desde ? 'Desde ' : '') + '$' + Number(x.precio).toLocaleString('es-MX') + (x.mensual ? '<br><small>+ $' + x.mensual + '/mes</small>' : '') + '</td>'; }).join('') + '</tr>' +
+      (d.comparar || []).map(function (r) { return '<tr><th scope="row">' + esc(r.fila) + '</th>' + r.valores.map(function (v) { return '<td' + (v !== 'si' && v !== 'no' ? ' class="pz-t"' : '') + '>' + cell(v) + '</td>'; }).join('') + '</tr>'; }).join('') +
+      '<tr><th scope="row">Entrega</th>' + pl.map(function (x) { return '<td class="pz-t">' + (x.entrega ? esc(x.entrega) : '–') + '</td>'; }).join('') + '</tr></tbody>';
+    var mo = d.mensualidad, en = d.energy;
+    pzEl.innerHTML = '<p class="pz-intro">Elige el paquete para tu página o cotiza por WhatsApp.</p>' +
+      '<div class="pz-grid">' + pl.map(function (x) { return card(x, 'plan'); }).join('') + '</div>' +
+      '<section class="cmp pz-cmp" aria-label="Comparar paquetes"><details><summary>Comparar los ' + pl.length + ' paquetes</summary><div class="scroll" tabindex="0" role="region" aria-label="Comparativa de paquetes con precio"><table>' + tbl + '</table></div><p class="legend"><span><span class="y">✓</span> Incluido</span><span><span class="n">–</span> No incluido</span></p></details></section>' +
+      '<h3 class="pz-h">Complementos</h3><div class="pz-grid">' + (d.complementos || []).map(function (x) { return card(x, 'complemento', true); }).join('') + '</div>' +
+      '<h3 class="pz-h">Para tu página</h3><div class="pz-grid">' +
+        (mo ? '<article class="pz-card sm"><h3>' + esc(mo.nombre) + '</h3><div class="pz-pr"><b>' + money(mo.mensual) + '</b><span>/mes</span></div><ul>' + mo.incluye.map(function (i) { return '<li>' + esc(i) + '</li>'; }).join('') + '</ul>' + pzBtn(num, M.mensualidad || mo.nombre) + '</article>' : '') +
+        (en ? '<article class="pz-card sm en"><h3>' + esc(en.nombre) + '</h3><div class="pz-q">' + esc(en.texto) + '</div><p>' + esc(en.descripcion) + '</p><a class="lk" href="Energy.html">Ver Axionix Energy</a>' + pzBtn(num, M.energy || en.nombre) + '</article>' : '') +
+      '</div><p class="pz-note">' + esc(d.nota) + '</p>';
+  }
+  function pzLoad() {
+    if (pzState) return; pzState = 1;
+    fetch('prices.json', { cache: 'no-cache' }).then(function (r) { if (!r.ok) throw 0; return r.json(); })
+      .then(function (d) { pzState = 2; pzRender(d); })
+      .catch(function () { pzState = 0; pzEl.innerHTML = '<p class="pz-st">No pudimos cargar los precios. Recarga la página o escríbenos por WhatsApp.</p>'; });
+  }
+
   function showTab(name) {
-    var b = name === 'build', d = name === 'demo';
-    vB.hidden = !b; vG.hidden = b || d; vD.hidden = !d;
-    [[tG, !b && !d], [tB, b], [tD, d]].forEach(function (x) { x[0].setAttribute('aria-selected', x[1] ? 'true' : 'false'); x[0].tabIndex = x[1] ? 0 : -1; });
-    if (b) tint(bcol); else if (d) gxShow(gxCur || (cur && GXC[cur]) || GX[0].id); else if (cur) tint(P.filter(function (x) { return x.id === cur; })[0].c);
+    var b = name === 'build', d = name === 'demo', z = name === 'precios';
+    vB.hidden = !b; vG.hidden = b || d || z; vD.hidden = !d; vZ.hidden = !z;
+    [[tG, !b && !d && !z], [tB, b], [tD, d], [tZ, z]].forEach(function (x) { x[0].setAttribute('aria-selected', x[1] ? 'true' : 'false'); x[0].tabIndex = x[1] ? 0 : -1; });
+    if (z) { tint(PZ_C); pzLoad(); } else if (b) tint(bcol); else if (d) gxShow(gxCur || (cur && GXC[cur]) || GX[0].id); else if (cur) tint(P.filter(function (x) { return x.id === cur; })[0].c);
   }
   function route(user) {
     var h = location.hash.slice(1), m = /^arma(?:=(.*))?$/.exec(h);
@@ -1037,18 +1118,21 @@
       var ks = (m[1] || '').split(',').filter(function (k) { return NAME[k]; });
       if (!user || m[1] !== undefined) { bsel = ks; bbase = null; bcol = BASE_C; }
       showTab('build'); bsync(false);
-    } else if (/^asi-se-ve/.test(h)) { var g = h.split('=')[1]; if (g) gxCur = g; showTab('demo'); }
+    } else if (h === 'precios') { showTab('precios'); }
+    else if (/^asi-se-ve/.test(h)) { var g = h.split('=')[1]; if (g) gxCur = g; showTab('demo'); }
     else { showTab('giros'); render(h); }
   }
   function goTab(name) {
     if (name === 'build') { try { history.replaceState(null, '', '#arma' + (bsel.length ? '=' + SVC.map(function (x) { return x[0]; }).filter(function (k) { return bsel.indexOf(k) > -1; }).join(',') : '')); } catch (e) {} showTab('build'); bsync(false); }
+    else if (name === 'precios') { try { history.replaceState(null, '', '#precios'); } catch (e) {} showTab('precios'); window.scrollTo(0, 0); }
     else if (name === 'demo') { try { history.replaceState(null, '', '#asi-se-ve' + (gxCur ? '=' + gxCur : '')); } catch (e) {} showTab('demo'); window.scrollTo(0, 0); }
     else { var id = cur || P[0].id; try { history.replaceState(null, '', '#' + id); } catch (e) {} showTab('giros'); }
   }
   tG.addEventListener('click', function () { goTab('giros'); });
   tB.addEventListener('click', function () { goTab('build'); });
   tD.addEventListener('click', function () { goTab('demo'); });
-  [tG, tB, tD].forEach(function (t, i, all) { t.addEventListener('keydown', function (e) { if (e.key === 'ArrowRight' || e.key === 'ArrowLeft') { var o = all[(i + (e.key === 'ArrowRight' ? 1 : all.length - 1)) % all.length]; o.focus(); o.click(); } }); });
+  tZ.addEventListener('click', function () { goTab('precios'); });
+  [tG, tB, tD, tZ].forEach(function (t, i, all) { t.addEventListener('keydown', function (e) { if (e.key === 'ArrowRight' || e.key === 'ArrowLeft') { var o = all[(i + (e.key === 'ArrowRight' ? 1 : all.length - 1)) % all.length]; o.focus(); o.click(); } }); });
   bindTilt(panel);
   pick.addEventListener('click', function (e) { var b = e.target.closest('.gi'); if (b) render(b.dataset.id, true); });
   window.addEventListener('hashchange', function () { route(true); });
