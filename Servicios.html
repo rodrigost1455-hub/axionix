@@ -144,19 +144,6 @@
   .toast { position:fixed; left:50%; bottom:max(24px,env(safe-area-inset-bottom)); z-index:60; transform:translate(-50%,20px); opacity:0; padding:12px 20px; border-radius:999px; background:#0d1426; border:1px solid var(--line2); font-size:14px; transition:all .25s var(--ease); pointer-events:none; }
   .toast.show { opacity:1; transform:translate(-50%,0); }
   @media (prefers-reduced-motion:reduce) { *,*::before,*::after { animation-duration:.01ms !important; animation-delay:0s !important; transition-duration:.01ms !important; } .tile { opacity:1; } }
-  /* resumen de precios (datos en prices.json) */
-  .pzs { margin-top:18px; padding:18px 18px 8px; border-radius:20px; border:1px solid rgba(59,130,246,.35); background:linear-gradient(160deg,rgba(59,130,246,.12),rgba(10,15,28,.85) 60%); }
-  .pzs h2 { font-size:18px; font-weight:800; letter-spacing:-.02em; color:#f1f5f9; }
-  .pzs ul { list-style:none; margin:10px 0 0; padding:0; }
-  .pzs li { display:flex; align-items:baseline; justify-content:space-between; gap:12px; padding:11px 0; border-bottom:1px solid var(--line); font-size:15px; color:#cbd5e1; }
-  .pzs li:last-child { border-bottom:0; }
-  .pzs li span { min-width:0; }
-  .pzs li b { flex:none; text-align:right; font-weight:700; color:#f1f5f9; font-variant-numeric:tabular-nums; }
-  .pzs li b small { display:block; font-size:12.5px; font-weight:600; color:#60a5fa; }
-  .pzs li.en b { color:#86efac; }
-  .pzs .nt { margin-top:8px; font-size:13px; line-height:1.45; color:var(--dim); }
-  .pzs .go { display:flex; align-items:center; justify-content:center; gap:8px; min-height:48px; margin:6px 0 4px; font-size:15px; font-weight:600; color:#60a5fa; }
-  .pzs .go svg { width:18px; height:18px; fill:none; stroke:currentColor; stroke-width:2; stroke-linecap:round; stroke-linejoin:round; }
 </style>
 </head>
 <body>
@@ -227,13 +214,6 @@
     <span><b>Arma tu paquete</b><small>Elige solo lo que necesitas</small></span>
     <svg class="arrow" viewBox="0 0 24 24" aria-hidden="true"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
   </a>
-
-  <section class="pzs" id="precios" aria-labelledby="pzs-t" hidden>
-    <h2 id="pzs-t">Precios</h2>
-    <ul id="pzs-l"></ul>
-    <p class="nt" id="pzs-n"></p>
-    <a class="go" href="Paquetes.html#precios">Ver todos los precios y qué incluye cada paquete <svg viewBox="0 0 24 24" aria-hidden="true"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg></a>
-  </section>
 
   <div class="cta">
     <a class="btn btn-wa" href="https://wa.me/526183259452?text=Hola%2C%20quiero%20informaci%C3%B3n%20sobre%20los%20servicios%20de%20Axionix" target="_blank" rel="noopener">
@@ -355,17 +335,6 @@
   sheet.addEventListener('touchstart', function (e) { if (matchMedia('(min-width:700px)').matches) return; y0 = e.touches[0].clientY; dy = 0; sheet.classList.add('drag'); }, { passive: true });
   sheet.addEventListener('touchmove', function (e) { if (y0 === null) return; dy = Math.max(0, e.touches[0].clientY - y0); sheet.style.transform = 'translateY(' + dy + 'px)'; }, { passive: true });
   sheet.addEventListener('touchend', function () { if (y0 === null) return; sheet.classList.remove('drag'); y0 = null; if (dy > 90) close(); else sheet.style.transform = ''; });
-
-  // resumen de precios: se lee de prices.json (si falla, la sección queda oculta)
-  fetch('prices.json', { cache: 'no-cache' }).then(function (r) { if (!r.ok) throw 0; return r.json(); }).then(function (d) {
-    var f = function (n) { return '$' + Number(n).toLocaleString('es-MX'); };
-    var e = function (t) { var x = document.createElement('i'); x.textContent = t; return x.innerHTML; };
-    var row = function (x) { return '<li><span>' + e(x.nombre) + '</span><b>' + (x.desde ? 'Desde ' : '') + f(x.precio) + (x.mensual ? '<small>+ ' + f(x.mensual) + '/mes</small>' : '') + '</b></li>'; };
-    var h = d.planes.map(row).join('') + (d.complementos || []).map(row).join('');
-    if (d.mensualidad) h += '<li><span>' + e(d.mensualidad.nombre) + '</span><b>' + f(d.mensualidad.mensual) + '/mes</b></li>';
-    if (d.energy) h += '<li class="en"><span>' + e(d.energy.nombre) + '</span><b>' + e(d.energy.texto) + '</b></li>';
-    $('pzs-l').innerHTML = h; $('pzs-n').textContent = d.nota; $('precios').hidden = false;
-  }).catch(function () {});
 
   var sb = $('share'), t = $('toast');
   function toast(m) { t.textContent = m; t.classList.add('show'); setTimeout(function () { t.classList.remove('show'); }, 1800); }
