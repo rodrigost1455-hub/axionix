@@ -60,44 +60,35 @@ function Hero() {
 }
 
 // Visual placeholders per project — no third-party names/marks
-function BigoteVisual() {
+function SiteVisual({ url, brand, title, lines, color, soft, bg, glow }) {
   return (
-    <div style={{ position: 'absolute', inset: 0, background: 'linear-gradient(135deg, #1e0f1a 0%, #2d1420 40%, #0d1426 100%)' }}>
-      {/* Radial glow */}
-      <div style={{ position: 'absolute', top: '50%', left: '50%', transform: 'translate(-50%, -50%)', width: '120%', height: '120%', background: 'radial-gradient(ellipse at center, rgba(239, 68, 68, 0.2), transparent 60%)' }} />
-      {/* Grid */}
-      <div style={{ position: 'absolute', inset: 0, backgroundImage: 'linear-gradient(rgba(239,68,68,0.06) 1px, transparent 1px), linear-gradient(90deg, rgba(239,68,68,0.06) 1px, transparent 1px)', backgroundSize: '32px 32px', maskImage: 'radial-gradient(ellipse at center, black 40%, transparent 80%)', WebkitMaskImage: 'radial-gradient(ellipse at center, black 40%, transparent 80%)' }} />
+    <div style={{ position: 'absolute', inset: 0, background: bg }}>
+      <div style={{ position: 'absolute', top: '50%', left: '50%', transform: 'translate(-50%, -50%)', width: '120%', height: '120%', background: `radial-gradient(ellipse at center, ${glow}, transparent 60%)` }} />
+      <div style={{ position: 'absolute', inset: 0, backgroundImage: 'linear-gradient(rgba(255,255,255,0.035) 1px, transparent 1px), linear-gradient(90deg, rgba(255,255,255,0.035) 1px, transparent 1px)', backgroundSize: '32px 32px', maskImage: 'radial-gradient(ellipse at center, black 40%, transparent 80%)', WebkitMaskImage: 'radial-gradient(ellipse at center, black 40%, transparent 80%)' }} />
 
-      {/* Mock browser */}
       <div style={{ position: 'absolute', inset: '14% 10% 14% 10%', background: '#0a0e1a', border: '1px solid rgba(148,184,255,0.12)', borderRadius: 10, overflow: 'hidden', boxShadow: '0 30px 60px -20px rgba(0,0,0,0.6)' }}>
         <div style={{ display: 'flex', alignItems: 'center', gap: 6, padding: '8px 12px', background: '#05070d', borderBottom: '1px solid rgba(148,184,255,0.1)' }}>
           <div style={{ width: 8, height: 8, borderRadius: '50%', background: '#ef4444' }} />
           <div style={{ width: 8, height: 8, borderRadius: '50%', background: '#f59e0b' }} />
           <div style={{ width: 8, height: 8, borderRadius: '50%', background: '#22c55e' }} />
-          <span className="mono" style={{ fontSize: 9, color: 'var(--text-faint)', marginLeft: 8 }}>bigote-rojo.vercel.app</span>
+          <span className="mono" style={{ fontSize: 9, color: 'var(--text-faint)', marginLeft: 8, overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' }}>{url}</span>
         </div>
         <div style={{ padding: 20, display: 'flex', flexDirection: 'column', gap: 10 }}>
-          <div style={{ display: 'flex', alignItems: 'center', gap: 10 }}>
-            <div style={{ width: 24, height: 24, borderRadius: 6, background: '#dc2626', display: 'flex', alignItems: 'center', justifyContent: 'center', fontSize: 12 }}>✦</div>
-            <div style={{ height: 8, width: 80, background: 'rgba(255,255,255,0.12)', borderRadius: 2 }} />
-            <div style={{ marginLeft: 'auto', display: 'flex', gap: 6 }}>
-              <div style={{ height: 6, width: 30, background: 'rgba(255,255,255,0.08)', borderRadius: 2 }} />
-              <div style={{ height: 6, width: 30, background: 'rgba(255,255,255,0.08)', borderRadius: 2 }} />
-              <div style={{ height: 6, width: 30, background: 'rgba(255,255,255,0.08)', borderRadius: 2 }} />
-            </div>
-          </div>
-          <div style={{ height: 14, width: '70%', background: 'linear-gradient(90deg, #dc2626, rgba(255,255,255,0.3))', borderRadius: 3, marginTop: 8 }} />
-          <div style={{ height: 6, width: '55%', background: 'rgba(255,255,255,0.15)', borderRadius: 2 }} />
-          <div style={{ height: 6, width: '48%', background: 'rgba(255,255,255,0.1)', borderRadius: 2 }} />
-          <div style={{ display: 'flex', gap: 8, marginTop: 8 }}>
-            <div style={{ height: 18, width: 60, background: '#dc2626', borderRadius: 4 }} />
-            <div style={{ height: 18, width: 60, background: 'rgba(255,255,255,0.06)', border: '1px solid rgba(255,255,255,0.15)', borderRadius: 4 }} />
+          <div className="mono" style={{ fontSize: 9, letterSpacing: '0.32em', color: soft }}>{brand}</div>
+          <div style={{ fontSize: 17, fontWeight: 800, letterSpacing: '-0.02em', color: '#fff', lineHeight: 1.1 }}>{title}</div>
+          <div style={{ display: 'flex', flexDirection: 'column', gap: 5, marginTop: 6 }}>
+            {lines.map((x, i) => (
+              <div key={i} style={{ display: 'flex', alignItems: 'center', gap: 8, padding: '5px 8px', background: 'rgba(255,255,255,0.03)', border: `1px solid ${color}33`, borderRadius: 4 }}>
+                <span className="mono" style={{ fontSize: 8, color }}>0{i + 1}</span>
+                <span style={{ fontSize: 9, color: 'var(--text-dim)' }}>{x[0]}</span>
+                <span style={{ marginLeft: 'auto', fontSize: 8, color: soft }}>{x[1]}</span>
+              </div>
+            ))}
           </div>
         </div>
       </div>
 
-      {/* Floating metric */}
-      <div style={{ position: 'absolute', top: 16, right: 16, padding: '6px 10px', background: 'rgba(5,7,13,0.85)', border: '1px solid rgba(239,68,68,0.3)', borderRadius: 6, fontSize: 10, color: '#fca5a5', fontFamily: 'JetBrains Mono' }}>
+      <div style={{ position: 'absolute', top: 16, right: 16, padding: '6px 10px', background: 'rgba(5,7,13,0.85)', border: `1px solid ${color}59`, borderRadius: 6, fontSize: 10, color: soft, fontFamily: 'JetBrains Mono' }}>
         ● LIVE · vercel
       </div>
     </div>
@@ -159,7 +150,7 @@ function TractoVisual() {
 
       {/* Floating tag */}
       <div style={{ position: 'absolute', top: 16, right: 16, padding: '6px 10px', background: 'rgba(5,7,13,0.85)', border: '1px solid rgba(59,130,246,0.3)', borderRadius: 6, fontSize: 10, color: '#93c5fd', fontFamily: 'JetBrains Mono' }}>
-        ● LIVE · netlify
+        ● LIVE · vercel
       </div>
     </div>
   );
@@ -242,36 +233,51 @@ function Projects() {
         <div style={{ display: 'grid', gridTemplateColumns: 'repeat(2, 1fr)', gap: 28 }} className="proj-grid">
           <ProjectCard
             delay={0.15}
-            tag="IMPLEMENTACIÓN SAAS"
-            tagColor="#F87171"
-            title="Bigote Rojo"
-            subtitle="Automatización y presencia digital optimizada."
-            body="Rediseño del flujo operativo y despliegue de la presencia digital, integrando agenda, contacto y experiencia de marca sobre nuestra plataforma Core SaaS."
+            tag="BARBERÍA"
+            tagColor="#C8A96A"
+            title="Sir Domingo"
+            subtitle="Barbería en el centro de Durango."
+            body="Sitio para una barbería clásica: la experiencia de la casa, menú de servicios, ubicación con mapa y reserva de citas en línea."
             bullets={[
-              { k: 'Stack', v: 'Axionix Core · Next.js' },
-              { k: 'Deploy', v: 'Vercel · CDN global' },
-              { k: 'Go-live', v: '2025 Q4' },
+              { k: 'Giro', v: 'Barbería · Durango' },
+              { k: 'Reservas', v: 'Citas en línea' },
+              { k: 'Deploy', v: 'Vercel' },
             ]}
-            href="https://bigote-rojo.vercel.app/"
-            visual={<BigoteVisual />}
+            href="https://sir-domingo-dgo.vercel.app/"
+            visual={<SiteVisual url="sir-domingo-dgo.vercel.app" brand="SIR DOMINGO" title={<>Cuidado personal.<br/>Presencia.</>} lines={[['Corte a tijera', 'Reservar'], ['Ritual de toalla caliente', 'Reservar']]} color="#C8A96A" soft="#e3cf9f" bg="linear-gradient(135deg, #0c100e 0%, #18201a 45%, #0d1426 100%)" glow="rgba(200,169,106,0.18)" />}
           />
           <ProjectCard
             delay={0.3}
             tag="DESARROLLO A LA MEDIDA"
             tagColor="#60A5FA"
             title="Tracto Partes La Curva"
-            subtitle="Compromiso enterprise. Gestión precisa de catálogo."
-            body="Un compromiso específico con el cliente que requirió un desarrollo a la medida, estructurado de forma independiente a nuestro producto SaaS principal. Sistema enfocado en la gestión precisa de catálogo."
+            subtitle="Refaccionaria para camiones. Piezas y cotización al instante."
+            body="Un compromiso específico con el cliente, desarrollado a la medida e independiente de nuestro producto SaaS principal: buscador de piezas, cotización por WhatsApp y un asistente para platicar con el cliente."
             bullets={[
               { k: 'Arquitectura', v: 'Stack dedicado' },
-              { k: 'Deploy', v: 'Netlify · edge' },
+              { k: 'Deploy', v: 'Vercel' },
               { k: 'Modalidad', v: 'Compromiso directo' },
             ]}
-            href="https://tractoparteslacurva.netlify.app/"
+            href="https://la-curva-prototipo.vercel.app/"
             visual={<TractoVisual />}
           />
           <ProjectCard
             delay={0.45}
+            tag="BAR & BEBIDAS"
+            tagColor="#F87171"
+            title="Clamatos JJ"
+            subtitle="Menú con carrito de pedido."
+            body="SPA con carrito de compra, guardado local del pedido y datos reales de los productos del negocio."
+            bullets={[
+              { k: 'Giro', v: 'Bar & bebidas' },
+              { k: 'Pedido', v: 'Carrito en línea' },
+              { k: 'Deploy', v: 'Vercel' },
+            ]}
+            href="https://clamatos-jj-eight.vercel.app"
+            visual={<SiteVisual url="clamatos-jj-eight.vercel.app" brand="CLAMATOS JJ" title={<>Arma tu pedido<br/>en un minuto.</>} lines={[['Menú del día', 'Ver'], ['Tu carrito', 'Pedir']]} color="#F87171" soft="#fca5a5" bg="linear-gradient(135deg, #1e0f1a 0%, #2d1420 40%, #0d1426 100%)" glow="rgba(239,68,68,0.2)" />}
+          />
+          <ProjectCard
+            delay={0.6}
             tag="COACHING DEPORTIVO"
             tagColor="#A78BFA"
             title="Quantum Performance"
@@ -287,6 +293,44 @@ function Projects() {
           />
         </div>
 
+        <div style={{ margin: '72px 0 28px', maxWidth: 720 }}>
+          <div className="mono" style={{ fontSize: 11, color: 'var(--text-faint)', letterSpacing: '0.1em', marginBottom: 10 }}>DEMOS POR GIRO</div>
+          <h2 style={{ fontSize: 'clamp(26px, 3.4vw, 36px)' }}>Así se vería <span className="gradient-text">tu negocio.</span></h2>
+          <p style={{ fontSize: 15, marginTop: 10 }}>Negocios de ejemplo, con productos y precios de muestra, para que veas cómo funciona cada solución en tu giro.</p>
+        </div>
+        <div style={{ display: 'grid', gridTemplateColumns: 'repeat(3, 1fr)', gap: 28 }} className="proj-grid demo-grid">
+          <ProjectCard
+            delay={0.15}
+            tag="DEMO · PIZZERÍA"
+            tagColor="#E0893A"
+            title="La Fornería"
+            subtitle="Pedido desde la mesa."
+            body="Menú interactivo por tamaño y extras. El cliente ordena desde su mesa acercando el teléfono a la etiqueta NFC o escaneando el código QR."
+            href="https://lafoneria.vercel.app/"
+            visual={<SiteVisual url="lafoneria.vercel.app" brand="LA FORNERÍA" title={<>El sabor<br/>da una vuelta.</>} lines={[['Margherita', '$169'], ['Pepperoni', '$189']]} color="#E0893A" soft="#f3b77a" bg="linear-gradient(135deg, #171310 0%, #2a1d15 45%, #0d1426 100%)" glow="rgba(224,137,58,0.2)" />}
+          />
+          <ProjectCard
+            delay={0.3}
+            tag="DEMO · DESAYUNOS Y BRUNCH"
+            tagColor="#F59E0B"
+            title="Casa Mañana"
+            subtitle="Menú, pedidos y reservaciones."
+            body="Desayunos mexicanos con menú en línea, pedidos y reservación de mesa desde el celular."
+            href="https://casa-manana.vercel.app/"
+            visual={<SiteVisual url="casa-manana.vercel.app" brand="CASA MAÑANA" title={<>¡Qué buenos<br/>días!</>} lines={[['Chilaquiles', 'Pedir'], ['Mesa para 4', 'Reservar']]} color="#F59E0B" soft="#fcd34d" bg="linear-gradient(135deg, #1a1408 0%, #2b2110 45%, #0d1426 100%)" glow="rgba(245,158,11,0.18)" />}
+          />
+          <ProjectCard
+            delay={0.45}
+            tag="DEMO · CAFÉ DE ESPECIALIDAD"
+            tagColor="#34D399"
+            title="Café Origen"
+            subtitle="Pide, recoge y acumula puntos."
+            body="Pide desde tu mesa, recoge en tienda, reserva y acumula puntos en cada visita."
+            href="https://cafe-beta-nine.vercel.app/"
+            visual={<SiteVisual url="cafe-beta-nine.vercel.app" brand="ORIGEN." title={<>Good coffee.<br/>Make it yours.</>} lines={[['Latte · recoger 8:15', 'Pedir'], ['Puntos por visita', 'Acumular']]} color="#34D399" soft="#6ee7b7" bg="linear-gradient(135deg, #0b1512 0%, #12241d 45%, #0d1426 100%)" glow="rgba(52,211,153,0.16)" />}
+          />
+        </div>
+
         <div style={{ marginTop: 48, padding: '28px 32px', border: '1px dashed var(--line-strong)', borderRadius: 16, display: 'flex', alignItems: 'center', justifyContent: 'space-between', flexWrap: 'wrap', gap: 20, background: 'rgba(255,255,255,0.015)' }}>
           <div>
             <div className="mono" style={{ fontSize: 11, color: 'var(--text-faint)', letterSpacing: '0.1em', marginBottom: 6 }}>PORTAFOLIO EN EXPANSIÓN</div>
@@ -294,7 +338,7 @@ function Projects() {
           </div>
           <a href="#contacto" className="btn btn-outline" style={{ padding: '12px 20px' }}>Solicitar referencias <I.Arrow size={13} /></a>
         </div>
-        <style>{`@media (max-width: 900px) { .proj-grid { grid-template-columns: 1fr !important; } }`}</style>
+        <style>{`@media (max-width: 1100px) { .demo-grid { grid-template-columns: repeat(2, 1fr) !important; } } @media (max-width: 900px) { .proj-grid { grid-template-columns: 1fr !important; } }`}</style>
       </div>
     </section>
   );

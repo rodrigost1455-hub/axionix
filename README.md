@@ -105,12 +105,10 @@ Luego abre `http://localhost:3000/index.html` en tu navegador.
 ## 🤝 Clientes activos
 
 - Tracto Partes La Curva
-- Clínica Dental Norte
-- Sur Barbershop District
-- La Tortillería Central
-- Refaccionaria Pacífico
-- Nodo Restaurante
-- Bigote Rojo
+- Sir Domingo
+- Clamatos JJ
+
+Demos por giro (negocios de ejemplo): La Fornería, Casa Mañana, Café Origen.
 
 ---
 

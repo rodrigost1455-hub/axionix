@@ -741,20 +741,14 @@ function CasosList() {
     {
       tag: 'Refaccionaria & Logística',
       title: 'Tracto Partes La Curva',
-      desc: 'Agente de ventas IA + inventario en la nube',
-      url: 'https://tractopartes-production.up.railway.app',
+      desc: 'Buscador de piezas, cotización por WhatsApp y asistente para platicar con el cliente',
+      url: 'https://la-curva-prototipo.vercel.app/',
     },
     {
-      tag: 'Barbershop Luxury',
-      title: 'BR Studio',
-      desc: 'Sitio con sistema de reservas WhatsApp, estética dark marble/gold',
-      url: '#',
-    },
-    {
-      tag: 'Implementación SaaS',
-      title: 'Bigote Rojo',
-      desc: 'Agenda, contacto y experiencia de marca sobre Axionix Core',
-      url: 'https://bigote-rojo.vercel.app',
+      tag: 'Barbería · Durango',
+      title: 'Sir Domingo',
+      desc: 'Sitio con menú de servicios, ubicación y reserva de citas en línea',
+      url: 'https://sir-domingo-dgo.vercel.app/',
     },
     {
       tag: 'Bar & Bebidas',
@@ -767,6 +761,24 @@ function CasosList() {
       title: 'Quantum Performance',
       desc: 'Sitio con servicios, comunidad y agenda de citas en línea',
       url: 'https://quantumperformance.vercel.app/',
+    },
+    {
+      tag: 'Demo · Pizzería',
+      title: 'La Fornería',
+      desc: 'Menú interactivo y pedido desde la mesa con NFC o código QR',
+      url: 'https://lafoneria.vercel.app/',
+    },
+    {
+      tag: 'Demo · Desayunos y brunch',
+      title: 'Casa Mañana',
+      desc: 'Menú, pedidos en línea y reservaciones',
+      url: 'https://casa-manana.vercel.app/',
+    },
+    {
+      tag: 'Demo · Café de especialidad',
+      title: 'Café Origen',
+      desc: 'Pide desde tu mesa, recoge en tienda, reserva y acumula puntos',
+      url: 'https://cafe-beta-nine.vercel.app/',
     },
   ];
 
