@@ -1,4 +1,4 @@
-/* AXIONIX · Barra de Proyectos y Servicios: aparece al bajar y dice qué sección estás viendo */
+/* AXIONIX · Barra de Proyectos, Servicios y Energy: aparece al bajar y dice qué sección estás viendo */
 (function () {
   'use strict';
   var $ = function (id) { return document.getElementById(id); };

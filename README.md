@@ -30,7 +30,8 @@ axionix/
 
 ├── home.css / home.js  # Estilos y animaciones por scroll del inicio
 ├── servicios.css      # Servicios: usa home.css, paquetes.css y proyectos.css, con las pantallas de ejemplo de Paquetes
-├── barra.js           # Barra fija de Proyectos y Servicios
+├── energy.css         # Energy: usa home.css, paquetes.css y servicios.css
+├── barra.js           # Barra fija de Proyectos, Servicios y Energy
 ├── nav.js              # Menú del celular (inicio, paquetes, proyectos y servicios)
 ├── paquetes.css / .js  # Paquetes: cada giro como página de producto y "arma el tuyo"
 
