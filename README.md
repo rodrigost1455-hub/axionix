@@ -30,6 +30,7 @@ axionix/
 
 ├── home.css / home.js  # Estilos y animaciones por scroll del inicio
 ├── servicios.css      # Servicios: usa home.css, paquetes.css y proyectos.css, con las pantallas de ejemplo de Paquetes
+├── menu.html          # Menú de servicios para mandar por link (/menu); oculto: no se enlaza desde el sitio
 ├── energy.css         # Energy: usa home.css, paquetes.css y servicios.css
 ├── barra.js           # Barra fija de Proyectos, Servicios y Energy
 ├── nav.js              # Menú del celular (inicio, paquetes, proyectos y servicios)
