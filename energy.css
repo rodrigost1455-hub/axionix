@@ -1,15 +1,30 @@
 /* ==========================================================================
    AXIONIX · Energy
    Va encima de home.css, paquetes.css y servicios.css. Aquí solo lo propio:
-   la casa de la portada, las fotos, los pasos y el formulario.
+   el verde de Energy, la casa de la portada, las fotos, los pasos y el
+   formulario.
    ========================================================================== */
+/* verde: Energy es la marca de energías renovables; mismo diseño, otro color */
+:root { --bg: #030b06; --surface: #0a1a10; --text: #f2fff5; --dim: #9db5a4; --blue: #5fe34a; --link: #86f268; }
+.en { --alt: #07150c; --linea: rgba(140,255,160,.15); }
+.en .btn, .en .nav nav .nav-wa { color: #04210d; font-weight: 600; }
+.en .btn:hover, .en .nav nav .nav-wa:hover { background: #82f56b; }
+.en .bar { background: rgba(8,26,15,.82); }
+.en .nav nav a { color: #c3dccb; }
+.en .bar button { border-color: rgba(190,235,202,.5); }
+.en .bar-m { background: #0d2115; } .en .bar-m a:hover { background: rgba(140,255,160,.1); }
+.en .skip { color: #04210d; }
+.en .brand svg { display: block; width: 30px; height: 25px; }
+.en .brand em { font-style: normal; color: var(--link); }
+.en .port h1 span { color: var(--link); }
+
 html { scroll-behavior: smooth; }
 
 /* portada: el cielo de la foto se funde con el fondo y el texto va encima */
 .en .pick { z-index: 2; }
 .en .port { position: relative; isolation: isolate; }
-.en .port .cuerpo { padding: 22px 0 0; text-align: center; max-width: 30em; color: #c3cde4; }
-.en .port .link { color: #b4d2ff; }
+.en .port .cuerpo { padding: 22px 0 0; text-align: center; max-width: 30em; color: #cfe3d5; }
+.en .port .link { color: #b6ffa0; }
 .en .port .acts { margin-top: 24px; }
 .casa { position: relative; z-index: -1; margin-top: calc(clamp(120px, 15vw, 330px) * -1); }
 .casa img { width: 100%; height: auto; -webkit-mask-image: linear-gradient(transparent, #000 34%, #000 82%, transparent); mask-image: linear-gradient(transparent, #000 34%, #000 82%, transparent); }
@@ -52,10 +67,10 @@ html { scroll-behavior: smooth; }
 .forma .t { grid-column: 1 / -1; }
 .forma label { display: block; margin-bottom: 8px; font-weight: 550; }
 .forma label i { font-style: normal; font-weight: 400; color: var(--dim); }
-.forma input, .forma select, .forma textarea { display: block; width: 100%; min-height: 52px; margin: 0; padding: 13px 16px; border: 1px solid #37425c; border-radius: 14px; background-color: #0d1322; color: var(--text); font: inherit; -webkit-appearance: none; appearance: none; }
-.forma select { padding-right: 42px; background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='14' height='9' fill='none' stroke='%2393a0bd' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m1 1 6 6 6-6'/%3E%3C/svg%3E"); background-repeat: no-repeat; background-position: right 17px center; }
+.forma input, .forma select, .forma textarea { display: block; width: 100%; min-height: 52px; margin: 0; padding: 13px 16px; border: 1px solid #34523f; border-radius: 14px; background-color: var(--surface); color: var(--text); font: inherit; -webkit-appearance: none; appearance: none; }
+.forma select { padding-right: 42px; background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='14' height='9' fill='none' stroke='%239db5a4' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m1 1 6 6 6-6'/%3E%3C/svg%3E"); background-repeat: no-repeat; background-position: right 17px center; }
 .forma textarea { min-height: 112px; resize: vertical; }
-.forma ::placeholder { color: #8390ad; opacity: 1; }
+.forma ::placeholder { color: #86a08e; opacity: 1; }
 .forma :is(input, select, textarea):focus { outline: 2px solid var(--link); outline-offset: 1px; border-color: transparent; border-radius: 14px; }
 .forma [aria-invalid="true"] { border-color: #ff8d8d; }
 .err { margin-top: 8px; color: #ff9c9c; }
