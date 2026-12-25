@@ -3,9 +3,9 @@
 <head>
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<meta name="theme-color" content="#05070d" />
 <title>Servicios — Axionix</title>
 <meta name="description" content="Agentes de IA para WhatsApp, inventario en la nube, páginas web con reservaciones, POS, menús digitales con QR/NFC, reseñas en Google Maps y energía solar. Todo en un solo lugar." />
-<meta name="theme-color" content="#05070d" />
 <meta property="og:type" content="website" />
 <meta property="og:title" content="Servicios de Axionix" />
 <meta property="og:description" content="Un ecosistema completo para operar, automatizar y hacer crecer tu negocio." />
@@ -21,336 +21,119 @@
 <link rel="icon" type="image/png" href="assets/axionix-mark.png" />
 <link rel="preconnect" href="https://fonts.googleapis.com" />
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
-<style>
-  :root { --bg:#05070d; --text:#e6ecff; --dim:#8a96b3; --faint:#53607d; --line:rgba(148,184,255,.10); --line2:rgba(148,184,255,.18); --accent:#22d3ee; --accent2:#3b82f6; --ease:cubic-bezier(.23,1,.32,1); }
-  * { box-sizing:border-box; }
-  html { -webkit-text-size-adjust:100%; }
-  /* fondo: ondas aurora + puntos, el color sigue al paquete elegido */
-  @property --r { syntax:'<number>'; inherits:true; initial-value:34; }
-  @property --g { syntax:'<number>'; inherits:true; initial-value:211; }
-  @property --b { syntax:'<number>'; inherits:true; initial-value:238; }
-  .bg { --acc:rgb(var(--r) var(--g) var(--b)); --acc2:color-mix(in srgb,var(--acc) 50%,#fff); --acc3:color-mix(in srgb,var(--acc) 55%,#3b82f6); position:fixed; inset:0; z-index:-1; overflow:hidden; pointer-events:none; transition:--r 1s ease,--g 1s ease,--b 1s ease; }
-  .bg .glow { position:absolute; inset:0; background:radial-gradient(ellipse 60% 45% at 0% 70%,rgb(var(--r) var(--g) var(--b)/.20),transparent 70%),radial-gradient(ellipse 55% 40% at 100% 100%,rgb(var(--r) var(--g) var(--b)/.14),transparent 70%),radial-gradient(ellipse 70% 40% at 12% 0%,rgb(var(--r) var(--g) var(--b)/.16),transparent 70%); }
-  .bg .orb { position:absolute; border-radius:50%; filter:blur(70px); background:var(--acc); opacity:.2; will-change:transform; }
-  .bg .o1 { width:46vw; height:46vw; max-width:560px; max-height:560px; left:-12vw; top:34vh; }
-  .bg .o2 { width:38vw; height:38vw; max-width:460px; max-height:460px; right:-10vw; bottom:-8vh; background:var(--acc3); opacity:.17; }
-  .bg svg { position:absolute; display:block; overflow:visible; }
-  .bg .w1 { left:0; top:0; width:max(64vw,400px); height:auto; transform-origin:0 0; }
-  .bg .w2 { right:0; bottom:0; width:max(36vw,220px); height:auto; transform-origin:100% 100%; }
-  .bg .s1 { stop-color:var(--acc); } .bg .s2 { stop-color:var(--acc2); } .bg .s3 { stop-color:var(--acc3); }
-  .bg .dots { position:absolute; width:min(46vw,520px); height:min(34vh,300px); background:radial-gradient(rgb(var(--r) var(--g) var(--b)/.9) 1.1px,transparent 1.6px) 0 0/16px 16px; opacity:.5; }
-  .bg .d1 { left:0; top:0; -webkit-mask-image:linear-gradient(135deg,#000 0,transparent 70%); mask-image:linear-gradient(135deg,#000 0,transparent 70%); }
-  .bg .d2 { right:0; bottom:0; -webkit-mask-image:linear-gradient(315deg,#000 0,transparent 70%); mask-image:linear-gradient(315deg,#000 0,transparent 70%); }
-  @media (prefers-reduced-motion:no-preference) {
-    .bg .w1 { animation:sway1 11s ease-in-out infinite alternate; }
-    .bg .w2 { animation:sway2 14s ease-in-out infinite alternate; }
-    .bg .edge { animation:pulse 5s ease-in-out infinite alternate; }
-    .bg .o1 { animation:float1 19s ease-in-out infinite alternate; }
-    .bg .o2 { animation:float2 23s ease-in-out infinite alternate; }
-    .bg .dots { animation:twinkle 6s ease-in-out infinite alternate; }
-    .bg .d2 { animation-delay:-3s; }
-  }
-  @media (prefers-reduced-motion:reduce) { .bg { transition:none; } }
-  @keyframes sway1 { from { transform:translate3d(-14px,-6px,0) scale(1) rotate(0); } to { transform:translate3d(26px,18px,0) scale(1.07) rotate(1.4deg); } }
-  @keyframes sway2 { from { transform:translate3d(10px,10px,0) scale(1.05) rotate(0); } to { transform:translate3d(-24px,-20px,0) scale(1) rotate(-1.6deg); } }
-  @keyframes pulse { from { opacity:.45; } to { opacity:1; } }
-  @keyframes float1 { from { transform:translate3d(0,0,0) scale(1); } to { transform:translate3d(10vw,-14vh,0) scale(1.25); } }
-  @keyframes float2 { from { transform:translate3d(0,0,0) scale(1.15); } to { transform:translate3d(-12vw,12vh,0) scale(.9); } }
-  @keyframes twinkle { from { opacity:.22; } to { opacity:.6; } }
-  .bg .w3 { left:0; bottom:0; width:max(52vw,320px); height:auto; transform-origin:0 100%; }
-  .bg .stars { position:absolute; inset:0; background-image:radial-gradient(1.6px 1.6px at 12% 22%,var(--acc2),transparent),radial-gradient(1.2px 1.2px at 28% 64%,var(--acc),transparent),radial-gradient(1.8px 1.8px at 41% 12%,var(--acc2),transparent),radial-gradient(1.2px 1.2px at 57% 82%,var(--acc),transparent),radial-gradient(1.6px 1.6px at 72% 36%,var(--acc2),transparent),radial-gradient(1.2px 1.2px at 86% 58%,var(--acc),transparent),radial-gradient(1.8px 1.8px at 93% 14%,var(--acc2),transparent),radial-gradient(1.2px 1.2px at 8% 88%,var(--acc),transparent),radial-gradient(1.4px 1.4px at 64% 48%,var(--acc2),transparent); opacity:.55; }
-  .bg .grid { position:absolute; left:0; right:0; bottom:0; height:46vh; background:linear-gradient(rgb(var(--r) var(--g) var(--b)/.12) 1px,transparent 1px) 0 0/100% 46px,linear-gradient(90deg,rgb(var(--r) var(--g) var(--b)/.10) 1px,transparent 1px) 0 0/46px 100%; -webkit-mask-image:linear-gradient(0deg,#000 0,transparent 85%); mask-image:linear-gradient(0deg,#000 0,transparent 85%); opacity:.5; }
-  @media (prefers-reduced-motion:no-preference) {
-    .bg .w3 { animation:sway3 16s ease-in-out infinite alternate; }
-    .bg .stars { animation:twinkle 5s ease-in-out infinite alternate; }
-    .bg .grid { animation:gridmove 9s linear infinite; }
-  }
-  @keyframes sway3 { from { transform:translate3d(-12px,10px,0) scale(1.04); } to { transform:translate3d(22px,-14px,0) scale(1) rotate(-1.2deg); } }
-  @keyframes gridmove { from { background-position:0 0,0 0; } to { background-position:0 46px,46px 0; } }
-  body { margin:0; min-height:100vh; color:var(--text); font-family:'Inter',system-ui,sans-serif; -webkit-font-smoothing:antialiased; background:var(--bg); padding:0 max(20px,env(safe-area-inset-right)) max(32px,env(safe-area-inset-bottom)) max(20px,env(safe-area-inset-left)); }
-  a { color:inherit; text-decoration:none; -webkit-tap-highlight-color:transparent; }
-  button { font:inherit; color:inherit; -webkit-tap-highlight-color:transparent; }
-  :focus-visible { outline:2px solid var(--accent); outline-offset:3px; border-radius:14px; }
-  h1,h2,p { margin:0; }
-  .wrap { max-width:760px; margin:0 auto; }
-
-  header { display:flex; flex-direction:column; align-items:center; text-align:center; padding:32px 0 22px; }
-  header img { width:104px; height:auto; filter:drop-shadow(0 0 22px rgba(34,211,238,.35)); }
-  h1 { margin-top:16px; font-size:clamp(28px,7vw,42px); line-height:1.1; font-weight:800; letter-spacing:-.03em; text-wrap:balance; }
-  h1 span { background:linear-gradient(135deg,var(--accent),#fff 55%,var(--accent2)); -webkit-background-clip:text; background-clip:text; -webkit-text-fill-color:transparent; }
-  header p { margin-top:8px; color:var(--dim); font-size:15px; }
-
-  /* tiles */
-  .grid { display:grid; grid-template-columns:repeat(2,1fr); gap:12px; }
-  .tile { position:relative; display:flex; flex-direction:column; align-items:center; justify-content:flex-start; gap:10px; padding:8px 8px 14px; min-height:132px; border-radius:22px; cursor:pointer; text-align:center; background:linear-gradient(180deg,rgba(13,20,38,.92),rgba(10,15,28,.78)); border:1px solid var(--line2); transition:transform .16s var(--ease),border-color .2s ease,box-shadow .2s ease; opacity:0; animation:rise .5s var(--ease) forwards; animation-delay:calc(var(--i)*40ms); }
-  .tile:hover { border-color:rgba(var(--c),.65); box-shadow:0 16px 36px -18px rgba(var(--c),.7); transform:translateY(-3px); }
-  .tile:active { transform:scale(.96); }
-  .ico { flex:none; display:grid; place-items:center; width:60px; height:60px; border-radius:18px; color:rgb(var(--c)); background:rgba(var(--c),.12); border:1px solid rgba(var(--c),.3); box-shadow:0 0 28px -8px rgba(var(--c),.55); }
-  .ico svg { width:28px; height:28px; fill:none; stroke:currentColor; stroke-width:1.7; stroke-linecap:round; stroke-linejoin:round; }
-  .ico svg[fill="currentColor"] { fill:currentColor; stroke:none; }
-  .pic { display:block; width:100%; aspect-ratio:1; border-radius:16px; overflow:hidden; background:#050a1a; }
-  .pic img { display:block; width:100%; height:100%; object-fit:cover; transition:transform .5s var(--ease); }
-  .tile:hover .pic img { transform:scale(1.05); }
-  .tile.wide { grid-column:1 / -1; flex-direction:row; justify-content:flex-start; gap:16px; padding:14px 18px; min-height:88px; text-align:left; }
-  .tile.wide .lbl { font-size:17px; }
-  .tile.wide .pic { width:112px; flex:none; }
-  .tile .ico { margin-top:10px; width:72px; height:72px; }
-  .tile.wide .ico { margin-top:0; }
-  .lbl { font-size:14px; line-height:1.25; font-weight:600; letter-spacing:-.005em; text-wrap:balance; padding:0 2px; }
-  .new { position:absolute; top:10px; right:10px; width:9px; height:9px; border-radius:50%; background:rgb(var(--c)); box-shadow:0 0 0 3px rgba(var(--c),.25); }
-  @keyframes rise { from { opacity:0; transform:translateY(12px) scale(.97); } to { opacity:1; transform:none; } }
-  @media (min-width:700px) { .grid { grid-template-columns:repeat(3,1fr); gap:16px; } .tile { gap:14px; padding:10px 10px 18px; } .tile.wide { grid-column:auto; flex-direction:column; justify-content:flex-start; text-align:center; padding:10px 10px 18px; } .tile.wide .pic { width:100%; } .tile .ico, .tile.wide .ico { width:96px; height:96px; margin:26px 0 12px; } .tile .ico svg { width:42px; height:42px; } .lbl, .tile.wide .lbl { font-size:16px; } header { padding-top:52px; } }
-
-  /* paquetes banner */
-  .pk { display:flex; align-items:center; gap:14px; margin-top:18px; padding:16px 18px; min-height:76px; border-radius:20px; border:1px solid rgba(34,211,238,.45); background:linear-gradient(135deg,rgba(34,211,238,.14),rgba(59,130,246,.10)); transition:transform .16s var(--ease); }
-  .pk2 { margin-top:10px; border-color:rgba(167,139,250,.45); background:linear-gradient(135deg,rgba(167,139,250,.14),rgba(59,130,246,.08)); }
-  .pk:active { transform:scale(.985); }
-  .pk-ic { display:flex; }
-  .pk-ic i { display:grid; place-items:center; width:30px; height:30px; margin-left:-10px; border-radius:50%; color:rgb(var(--c)); background:#0a1020; border:1.5px solid rgba(var(--c),.6); }
-  .pk-ic i:first-child { margin-left:0; }
-  .pk-ic svg { width:15px; height:15px; fill:none; stroke:currentColor; stroke-width:1.8; stroke-linecap:round; stroke-linejoin:round; }
-  .pk b { display:block; font-size:16px; letter-spacing:-.01em; white-space:nowrap; }
-  .pk small { display:block; margin-top:2px; font-size:13px; color:var(--dim); }
-  .pk > span:nth-child(2) { flex:1; min-width:0; }
-  .arrow { flex:none; width:20px; height:20px; fill:none; stroke:var(--accent); stroke-width:2; stroke-linecap:round; stroke-linejoin:round; }
-
-  .cta { margin-top:22px; display:flex; flex-direction:column; gap:12px; }
-  @media (min-width:700px) { .cta { flex-direction:row; justify-content:center; } }
-  .btn { display:inline-flex; align-items:center; justify-content:center; gap:10px; min-height:54px; padding:0 28px; border-radius:999px; font:600 16px 'Inter',sans-serif; border:1px solid transparent; cursor:pointer; transition:transform .16s var(--ease),box-shadow .2s ease,border-color .2s ease; }
-  .btn:active { transform:scale(.97); }
-  .btn svg { width:20px; height:20px; flex:none; fill:none; stroke:currentColor; stroke-width:2; stroke-linecap:round; stroke-linejoin:round; }
-  .btn svg[fill="currentColor"] { fill:currentColor; stroke:none; }
-  .btn-wa { color:#fff; background:linear-gradient(135deg,#25d366,#128c7e); box-shadow:0 12px 30px -12px rgba(37,211,102,.7); }
-  .btn-wa:hover { transform:translateY(-2px); }
-  .btn-ghost { color:var(--text); background:rgba(255,255,255,.03); border-color:var(--line2); }
-  .btn-ghost:hover { border-color:var(--accent); color:var(--accent); }
-  footer { margin-top:30px; text-align:center; font-size:13px; color:var(--faint); }
-  footer a { display:inline-flex; align-items:center; min-height:44px; padding:0 8px; color:var(--dim); }
-  footer a:hover { color:var(--accent); }
-
-  /* sheet */
-  .scrim { position:fixed; inset:0; z-index:50; display:flex; align-items:flex-end; justify-content:center; background:rgba(2,4,10,.66); backdrop-filter:blur(6px); -webkit-backdrop-filter:blur(6px); opacity:0; visibility:hidden; transition:opacity .22s ease,visibility 0s .22s; }
-  .scrim.open { opacity:1; visibility:visible; transition:opacity .22s ease; }
-  .sheet { position:relative; width:100%; max-width:520px; padding:10px 22px max(26px,env(safe-area-inset-bottom)); border-radius:28px 28px 0 0; background:linear-gradient(180deg,#0f1830,#0a1020); border:1px solid var(--line2); border-bottom:0; box-shadow:0 -30px 80px -30px rgba(var(--c),.5); transform:translateY(100%); transition:transform .3s var(--ease); touch-action:pan-y; }
-  .scrim.open .sheet { transform:none; }
-  .sheet.drag { transition:none; }
-  .grab { width:44px; height:5px; margin:2px auto 14px; border-radius:3px; background:var(--line2); }
-  .close { position:absolute; top:14px; right:14px; display:grid; place-items:center; width:44px; height:44px; border-radius:50%; border:0; background:rgba(255,255,255,.05); cursor:pointer; }
-  .close svg { width:18px; height:18px; fill:none; stroke:var(--dim); stroke-width:2; stroke-linecap:round; }
-  .sheet .pic { width:120px; border-radius:24px; margin-top:6px; box-shadow:0 18px 40px -18px rgba(var(--c),.7); }
-  .sheet .ico { width:72px; height:72px; border-radius:22px; margin-top:6px; }
-  .sheet .ico svg { width:34px; height:34px; }
-  .sheet h2 { margin-top:16px; font-size:24px; line-height:1.15; font-weight:800; letter-spacing:-.025em; }
-  .sheet p { margin-top:8px; font-size:16px; line-height:1.55; color:var(--dim); }
-  .acts { display:flex; flex-direction:column; gap:10px; margin-top:22px; }
-  .acts .btn { width:100%; }
-  @media (min-width:700px) { .scrim { align-items:center; } .sheet { border-radius:28px; border-bottom:1px solid var(--line2); padding:34px 34px 30px; transform:translateY(14px) scale(.96); opacity:0; transition:transform .3s var(--ease),opacity .22s ease; } .scrim.open .sheet { transform:none; opacity:1; } .grab { display:none; } }
-
-  .toast { position:fixed; left:50%; bottom:max(24px,env(safe-area-inset-bottom)); z-index:60; transform:translate(-50%,20px); opacity:0; padding:12px 20px; border-radius:999px; background:#0d1426; border:1px solid var(--line2); font-size:14px; transition:all .25s var(--ease); pointer-events:none; }
-  .toast.show { opacity:1; transform:translate(-50%,0); }
-  @media (prefers-reduced-motion:reduce) { *,*::before,*::after { animation-duration:.01ms !important; animation-delay:0s !important; transition-duration:.01ms !important; } .tile { opacity:1; } }
-</style>
+<link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,400..700&display=swap" rel="stylesheet" />
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600&family=Oswald:wght@600&family=Playfair+Display:wght@600&family=Plus+Jakarta+Sans:wght@800&display=swap" rel="stylesheet" />
+<link rel="stylesheet" href="home.css" />
+<link rel="stylesheet" href="paquetes.css" />
+<link rel="stylesheet" href="proyectos.css" />
+<link rel="stylesheet" href="servicios.css" />
+<script>if(!matchMedia('(prefers-reduced-motion: reduce)').matches)document.documentElement.classList.add('js')</script>
 </head>
-<body>
-<div class="bg" id="bg" aria-hidden="true">
-  <div class="glow"></div><div class="orb o1"></div><div class="orb o2"></div>
-  <div class="grid"></div><div class="stars"></div><div class="dots d1"></div><div class="dots d2"></div>
-  <svg class="w1" viewBox="0 0 600 340" fill="none">
-    <defs>
-      <linearGradient id="gA" gradientUnits="userSpaceOnUse" x1="120" y1="-30" x2="330" y2="215"><stop offset="0" class="s1" stop-opacity="0"/><stop offset=".7" class="s1" stop-opacity=".30"/><stop offset="1" class="s3" stop-opacity=".5"/></linearGradient>
-      <linearGradient id="gL" gradientUnits="userSpaceOnUse" x1="0" y1="300" x2="600" y2="0"><stop offset="0" class="s1" stop-opacity="0"/><stop offset=".35" class="s1"/><stop offset=".72" class="s3"/><stop offset="1" class="s2"/></linearGradient>
-      <filter id="soft" x="-30%" y="-30%" width="160%" height="160%"><feGaussianBlur stdDeviation="16"/></filter>
-      <filter id="gl" x="-20%" y="-20%" width="140%" height="140%"><feGaussianBlur stdDeviation="5"/></filter>
-    </defs>
-    <path d="M-40 310C160 300 330 205 450 112 520 56 565 22 640 -30V-40H-40Z" fill="url(#gA)" filter="url(#soft)"/>
-    <g class="edge">
-      <path d="M-40 310C160 300 330 205 450 112 520 56 565 22 640 -30" stroke="url(#gL)" stroke-width="8" filter="url(#gl)"/>
-      <path d="M-40 310C160 300 330 205 450 112 520 56 565 22 640 -30" stroke="url(#gL)" stroke-width="2"/>
-    </g>
-    <path d="M-40 255C120 248 270 170 380 84 440 38 480 14 540 -22" stroke="url(#gL)" stroke-opacity=".3" stroke-width="1.5"/>
-    <path d="M-40 200C90 196 210 135 300 64 350 26 385 6 430 -18" stroke="url(#gL)" stroke-opacity=".18" stroke-width="1.5"/>
-  </svg>
-  <svg class="w2" viewBox="0 0 300 330" fill="none">
-    <defs>
-      <linearGradient id="gB" gradientUnits="userSpaceOnUse" x1="300" y1="360" x2="120" y2="120"><stop offset="0" class="s3" stop-opacity=".0"/><stop offset=".55" class="s1" stop-opacity=".28"/><stop offset="1" class="s2" stop-opacity=".45"/></linearGradient>
-      <linearGradient id="gM" gradientUnits="userSpaceOnUse" x1="0" y1="330" x2="300" y2="0"><stop offset="0" class="s3" stop-opacity="0"/><stop offset=".4" class="s3"/><stop offset="1" class="s2"/></linearGradient>
-      <filter id="soft2" x="-30%" y="-30%" width="160%" height="160%"><feGaussianBlur stdDeviation="14"/></filter>
-      <filter id="gl2" x="-20%" y="-20%" width="140%" height="140%"><feGaussianBlur stdDeviation="4"/></filter>
-    </defs>
-    <path d="M-20 350C20 275 75 238 125 198 190 142 250 92 330 -20V350Z" fill="url(#gB)" filter="url(#soft2)"/>
-    <g class="edge">
-      <path d="M-20 350C20 275 75 238 125 198 190 142 250 92 330 -20" stroke="url(#gM)" stroke-width="6" filter="url(#gl2)"/>
-      <path d="M-20 350C20 275 75 238 125 198 190 142 250 92 330 -20" stroke="url(#gM)" stroke-width="2"/>
-    </g>
-    <path d="M50 350C85 292 135 264 180 228 235 184 280 132 330 60" stroke="url(#gM)" stroke-opacity=".3" stroke-width="1.5"/>
-  </svg>
-  <svg class="w3" viewBox="0 0 520 300" fill="none">
-    <defs>
-      <linearGradient id="gC" gradientUnits="userSpaceOnUse" x1="100" y1="320" x2="260" y2="110"><stop offset="0" stop-color="#7c3aed" stop-opacity=".0"/><stop offset=".55" stop-color="#7c3aed" stop-opacity=".26"/><stop offset="1" class="s3" stop-opacity=".4"/></linearGradient>
-      <linearGradient id="gE" gradientUnits="userSpaceOnUse" x1="0" y1="140" x2="520" y2="320"><stop offset="0" stop-color="#a78bfa" stop-opacity="0"/><stop offset=".35" stop-color="#a78bfa"/><stop offset=".75" class="s3"/><stop offset="1" class="s2"/></linearGradient>
-      <filter id="soft3" x="-30%" y="-30%" width="160%" height="160%"><feGaussianBlur stdDeviation="15"/></filter>
-      <filter id="gl3" x="-20%" y="-20%" width="140%" height="140%"><feGaussianBlur stdDeviation="5"/></filter>
-    </defs>
-    <path d="M-40 150C100 140 250 172 360 244 410 277 460 305 560 350V330H-40Z" fill="url(#gC)" filter="url(#soft3)"/>
-    <g class="edge">
-      <path d="M-40 150C100 140 250 172 360 244 410 277 460 305 560 350" stroke="url(#gE)" stroke-width="7" filter="url(#gl3)"/>
-      <path d="M-40 150C100 140 250 172 360 244 410 277 460 305 560 350" stroke="url(#gE)" stroke-width="2"/>
-    </g>
-    <path d="M-40 100C90 92 220 120 320 182 370 213 420 245 520 290" stroke="url(#gE)" stroke-opacity=".25" stroke-width="1.5"/>
-  </svg>
-</div>
-<main class="wrap" id="main">
-  <header>
-    <img src="assets/axionix-logo-full.png" alt="Axionix" width="104" height="68" />
-    <h1>Nuestros <span>servicios</span></h1>
-    <p>Toca el que te interesa</p>
-  </header>
+<body class="pq sv">
+<a class="skip" href="#contenido">Ir al contenido</a>
 
-  <nav class="grid" id="grid" aria-label="Servicios"></nav>
+<header class="nav" id="nav">
+  <div class="nav-in">
+    <a class="brand" href="/" aria-label="Axionix, inicio"><img src="assets/inicio/marca.webp" alt="" width="28" height="22" /><span>Axionix</span></a>
+    <button class="burger" type="button" aria-expanded="false" aria-controls="menu" aria-label="Menú"><i></i><i></i></button>
+    <nav id="menu" aria-label="Principal">
+      <a href="Servicios.html" aria-current="page">Servicios</a>
+      <a href="Paquetes.html">Paquetes</a>
+      <a href="Proyectos.html">Proyectos</a>
+      <a href="Energy.html">Energy</a>
+      <a class="nav-wa" href="https://wa.me/526183259452?text=Hola%2C%20quiero%20informaci%C3%B3n%20de%20Axionix" target="_blank" rel="noopener">WhatsApp</a>
+    </nav>
+  </div>
+</header>
 
-  <a class="pk" href="Paquetes.html">
-    <span class="pk-ic" id="pk-ic" aria-hidden="true"></span>
-    <span><b>Paquetes por giro</b><small>Cafés, barberías, consultorios y más</small></span>
-    <svg class="arrow" viewBox="0 0 24 24" aria-hidden="true"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
-  </a>
+<main id="contenido">
+  <nav class="pick" aria-label="Servicios"><a href="#ai">Agente de IA</a><a href="#web">Páginas web</a><a href="#menu-digital">Menú digital</a><a href="#pos">Punto de venta</a><a href="#rsv">Reservaciones</a><a href="#inv">Inventario</a><a href="#maps">Reseñas</a><a href="#sun">Energía solar</a></nav>
 
-  <a class="pk pk2" href="Paquetes.html#arma">
-    <span class="pk-ic" aria-hidden="true"><i style="--c:167,139,250"><svg viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg></i></span>
-    <span><b>Arma tu paquete</b><small>Elige solo lo que necesitas</small></span>
-    <svg class="arrow" viewBox="0 0 24 24" aria-hidden="true"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
-  </a>
-
-  <div class="cta">
-    <a class="btn btn-wa" href="https://wa.me/526183259452?text=Hola%2C%20quiero%20informaci%C3%B3n%20sobre%20los%20servicios%20de%20Axionix" target="_blank" rel="noopener">
-      <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M20.52 3.48A11.86 11.86 0 0 0 12.06 0C5.5 0 .17 5.32.17 11.87a11.8 11.8 0 0 0 1.59 5.93L0 24l6.35-1.66a11.9 11.9 0 0 0 5.7 1.45h.01c6.55 0 11.88-5.33 11.88-11.88 0-3.17-1.24-6.15-3.42-8.43zM12.06 21.8h-.01a9.9 9.9 0 0 1-5.04-1.38l-.36-.22-3.77.99 1.01-3.67-.24-.38a9.88 9.88 0 0 1-1.52-5.27c0-5.45 4.44-9.88 9.9-9.88 2.64 0 5.13 1.03 6.99 2.9a9.84 9.84 0 0 1 2.9 6.99c-.01 5.45-4.44 9.88-9.86 9.88zm5.42-7.4c-.3-.15-1.76-.87-2.03-.97-.27-.1-.47-.15-.67.15-.2.3-.77.97-.94 1.17-.17.2-.35.22-.65.07-.3-.15-1.25-.46-2.39-1.47-.88-.79-1.48-1.76-1.66-2.06-.17-.3-.02-.46.13-.61.13-.13.3-.35.45-.52.15-.17.2-.3.3-.5.1-.2.05-.37-.02-.52-.07-.15-.67-1.62-.92-2.22-.24-.58-.49-.5-.67-.51l-.57-.01c-.2 0-.52.07-.8.37-.27.3-1.04 1.02-1.04 2.48s1.07 2.87 1.22 3.07c.15.2 2.1 3.21 5.08 4.5.71.3 1.26.48 1.69.62.71.23 1.36.19 1.87.12.57-.08 1.76-.72 2-1.41.25-.69.25-1.29.17-1.41-.07-.12-.27-.2-.57-.35z"/></svg>
-      Hablar por WhatsApp
-    </a>
-    <button class="btn btn-ghost" type="button" id="share">Compartir esta página</button>
+  <div class="bar" id="bar">
+    <b id="bar-n">Servicios</b>
+    <button type="button" id="bar-x" aria-expanded="false" aria-controls="bar-m">Ver otro</button>
+    <a class="btn" href="https://wa.me/526183259452?text=Hola%2C%20quiero%20informaci%C3%B3n%20sobre%20los%20servicios%20de%20Axionix" target="_blank" rel="noopener">Cotizar</a>
+    <div class="bar-m" id="bar-m" hidden><a href="#ai">Agente de IA</a><a href="#web">Páginas web</a><a href="#menu-digital">Menú digital</a><a href="#pos">Punto de venta</a><a href="#rsv">Reservaciones</a><a href="#inv">Inventario</a><a href="#maps">Reseñas</a><a href="#sun">Energía solar</a></div>
   </div>
 
-  <footer>
-    <a href="index.html">Ver sitio completo →</a>
-    <div>© 2026 Axionix · Durango, MX</div>
-  </footer>
+  <section class="port">
+    <h1><span>Servicios</span> <strong>Todo tu negocio.<br />Un solo lugar.</strong></h1>
+    <div class="set"><div class="grp"><div class="tab" role="img" aria-label="Ejemplo de punto de venta en una tableta: la cuenta de una mesa"><div class="tsc b-rest"><div class="t-izq"><div class="x-top"><div class="x-t">La Bodega</div></div><div class="x-tabs"><span>Entradas</span><span class="on">Fuertes</span><span>Postres</span></div><div class="t-gr"><div><img src="assets/paquetes/m/res-pizza-med.webp" alt="" decoding="async"><b>Pizza mediterránea</b><small>$210</small></div><div><img src="assets/paquetes/m/res-pizza-casa.webp" alt="" decoding="async"><b>Pizza de la casa</b><small>$230</small></div><div><img src="assets/paquetes/m/res-pasta.webp" alt="" decoding="async"><b>Pasta gratinada</b><small>$180</small></div><div><img src="assets/paquetes/m/res-ribeye.webp" alt="" decoding="async"><b>Rib eye</b><small>$420</small></div></div></div><div class="t-der"><div class="x-t">Mesa 7</div><div class="x-row"><div><b>1 × Rib eye</b></div><b>$420</b></div><div class="x-row"><div><b>1 × Pasta gratinada</b></div><b>$180</b></div><div class="x-row"><div><b>2 × Limonada</b></div><b>$90</b></div><div class="x-sum"><span>Total</span><b>$690</b></div><div class="x-go gh">Dividir cuenta</div><div class="x-go">Cobrar</div></div></div></div><div class="phone" role="img" aria-label="Ejemplo de menú digital de un café"><div class="screen"><div class="scr b-cafe x-menu"><div class="x-top"><div class="x-t">Menú</div><small>Café Aroma</small></div><div class="x-tabs"><span class="on">Calientes</span><span>Fríos</span><span>Para comer</span></div><div class="x-row"><img src="assets/paquetes/m/cafe-latte.webp" alt="" decoding="async"><div><b>Latte</b><small>Arte latte en cada taza</small></div><b>$55</b></div><div class="x-row"><img src="assets/paquetes/m/cafe-capuchino.webp" alt="" decoding="async"><div><b>Capuchino</b><small>Con un toque de canela</small></div><b>$50</b></div><div class="x-row"><img src="assets/paquetes/m/cafe-americano.webp" alt="" decoding="async"><div><b>Americano</b><small>Grano de Veracruz</small></div><b>$40</b></div><div class="x-row"><img src="assets/paquetes/m/cafe-croissant.webp" alt="" decoding="async"><div><b>Croissant</b><small>Jamón y queso</small></div><b>$65</b></div></div></div></div><div class="phone" role="img" aria-label="Ejemplo de chat: el agente de IA agenda una cita"><div class="screen"><div class="scr b-med x-chat"><div class="chat-top"><b>Clínica Vida</b></div><div class="chat-body"><div class="m me">Hola, ¿tienen cita mañana?</div><div class="m bot"><span>¡Claro! Tengo 10:30 o 12:00, ¿cuál te aparto?</span></div><div class="m me">10:30 porfa</div><div class="m bot"><span>Listo, te esperamos mañana a las 10:30</span></div></div><div class="x-esc">Mensaje</div></div></div></div></div></div>
+    <p class="wrap cuerpo">Un ecosistema completo para <b>operar, automatizar y hacer crecer tu negocio</b>.</p>
+  </section>
+
+  <section class="capi alt" id="ai" data-n="Agente de IA" aria-labelledby="h-ai">
+    <div class="wrap"><p class="eti">Agente de IA</p><h2 id="h-ai">Te escriben.<br />La IA contesta.</h2></div>
+    <div class="eq n3"><div class="phone" role="img" aria-label="Chat de ejemplo: un desayunador recibe un pedido"><div class="screen"><div class="scr b-des x-chat"><div class="chat-top"><b>Tu desayunador</b></div><div class="chat-body"><div class="m me">¿Hay chilaquiles hoy?</div><div class="m bot"><span>¡Sí! ¿Rojos o verdes? ¿Para llevar o aquí?</span></div><div class="m me">Verdes, para llevar</div><div class="m bot"><span>Listos en 15 minutos. Son $95</span></div></div><div class="x-esc">Mensaje</div></div></div></div><div class="phone" role="img" aria-label="Chat de ejemplo: una barbería agenda un corte"><div class="screen"><div class="scr b-barber x-chat"><div class="chat-top"><b>Don Filo</b></div><div class="chat-body"><div class="m me">¿Tienes lugar mañana?</div><div class="m bot"><span>Tengo 4:00 o 5:30, ¿cuál te aparto?</span></div><div class="m me">4:00 porfa</div><div class="m bot"><span>Listo, mañana a las 4:00</span></div></div><div class="x-esc">Mensaje</div></div></div></div><div class="phone" role="img" aria-label="Chat de ejemplo: un restaurante aparta una mesa"><div class="screen"><div class="scr b-rest x-chat"><div class="chat-top"><b>La Bodega</b></div><div class="chat-body"><div class="m me">¿Hay mesa para 4 hoy?</div><div class="m bot"><span>Sí, a las 8:30 pm. ¿La aparto?</span></div><div class="m me">Sí, gracias</div><div class="m bot"><span>Listo: mesa para 4, 8:30 pm</span></div></div><div class="x-esc">Mensaje</div></div></div></div></div>
+    <p class="wrap cuerpo"><b>Atiende, cotiza, reserva y vende</b> automáticamente en WhatsApp, con inteligencia artificial. En un desayunador, una barbería o un restaurante.</p>
+    <p class="acts"><a class="btn" href="https://wa.me/526183259452?text=Hola%2C%20me%20interesa%3A%20Agentes%20de%20IA%20para%20WhatsApp" target="_blank" rel="noopener" aria-label="Cotizar: Agentes de IA para WhatsApp">Cotizar</a></p>
+  </section>
+
+  <section class="capi pr" id="web" data-n="Páginas web" aria-labelledby="h-web">
+    <div class="wrap"><p class="eti">Páginas web</p><h2 id="h-web">Tu negocio,<br />en su mejor versión.</h2></div>
+    <div class="grp"><div class="web"><img src="assets/inicio/sitio-tracto-d.webp" alt="Sitio de Tracto Partes La Curva en computadora" width="1600" height="1000" loading="lazy" decoding="async" /></div><div class="phone"><div class="screen"><img src="assets/inicio/sitio-sirdomingo-m.webp" alt="Sitio de Sir Domingo en el celular" width="640" height="1385" loading="lazy" decoding="async" /></div></div><div class="phone"><div class="screen"><img src="assets/inicio/sitio-clamatos-m.webp" alt="Sitio de Clamatos JJ en el celular" width="640" height="1385" loading="lazy" decoding="async" /></div></div></div>
+    <p class="wrap cuerpo">Sitios <b>modernos, rápidos y optimizados</b> para impulsar tu marca. Estos ya son de nuestros clientes.</p>
+    <p class="acts"><a class="btn" href="https://wa.me/526183259452?text=Hola%2C%20me%20interesa%3A%20P%C3%A1ginas%20web%20empresariales" target="_blank" rel="noopener" aria-label="Cotizar: Páginas web empresariales">Cotizar</a><a class="link" href="Proyectos.html">Ver proyectos</a></p>
+  </section>
+
+  <section class="capi alt" id="menu-digital" data-n="Menú digital, QR y NFC" aria-labelledby="h-menu-digital">
+    <div class="wrap"><p class="eti">Menú digital, QR y NFC</p><h2 id="h-menu-digital">Se actualiza en línea.<br />Se abre con un toque.</h2></div>
+    <div class="wrap"><ul class="celdas">
+        <li id="menu-web"><h3>Menú digital</h3><p>En línea, siempre actualizado y con tu propia marca.</p><a class="link" href="https://wa.me/526183259452?text=Hola%2C%20me%20interesa%3A%20Men%C3%BAs%20digitales%20%28sitio%20web%29" target="_blank" rel="noopener" aria-label="Cotizar: Menús digitales (sitio web)">Cotizar</a><div class="phone" role="img" aria-label="Ejemplo de menú digital de un restaurante"><div class="screen"><div class="scr b-rest x-menu"><div class="x-top"><div class="x-t">La carta</div><small>La Bodega</small></div><div class="x-tabs"><span class="on">Entradas</span><span>Fuertes</span><span>Postres</span></div><div class="x-row"><img src="assets/paquetes/m/res-pizza-med.webp" alt="" loading="lazy" decoding="async"><div><b>Pizza mediterránea</b><small>Cherry y aceituna</small></div><b>$210</b></div><div class="x-row"><img src="assets/paquetes/m/res-pizza-casa.webp" alt="" loading="lazy" decoding="async"><div><b>Pizza de la casa</b><small>Arúgula y parmesano</small></div><b>$230</b></div><div class="x-row"><img src="assets/paquetes/m/res-pasta.webp" alt="" loading="lazy" decoding="async"><div><b>Pasta gratinada</b><small>Cuatro quesos</small></div><b>$180</b></div><div class="x-row"><img src="assets/paquetes/m/res-ribeye.webp" alt="" loading="lazy" decoding="async"><div><b>Rib eye</b><small>400 g a la parrilla</small></div><b>$420</b></div></div></div></div></li>
+        <li id="qr"><h3>QR y NFC</h3><p>Escanean el código o acercan el celular, y tu menú se abre al instante.</p><a class="link" href="https://wa.me/526183259452?text=Hola%2C%20me%20interesa%3A%20Acceso%20al%20men%C3%BA%20con%20NFC%20y%20QR" target="_blank" rel="noopener" aria-label="Cotizar: Acceso al menú con NFC y QR">Cotizar</a><div class="phone" role="img" aria-label="Ejemplo: el celular detecta la tarjeta NFC y ofrece abrir el menú"><div class="screen"><div class="scr b-cafe x-nfc"><img src="assets/inicio/giro-cafes.webp" alt="" loading="lazy" decoding="async"><div class="x-hora">9:41</div><div class="x-avi"><svg viewBox="0 0 24 24"><path d="M6 8.5a6 6 0 0 1 0 7M10 5.5a10 10 0 0 1 0 13M14 2.5a14 14 0 0 1 0 19"></path></svg><div><b>Menú de Café Aroma</b><small>Toca para abrir cafearoma.mx</small></div></div></div></div></div></li>
+      </ul></div>
+  </section>
+
+  <section class="capi" id="pos" data-n="Punto de venta" aria-labelledby="h-pos">
+    <div class="wrap"><p class="eti">Punto de venta</p><h2 id="h-pos">Toca. Cobra.<br />El que sigue.</h2></div>
+    <div class="eq con-t"><div class="tab" role="img" aria-label="Ejemplo de punto de venta de un café en una tableta"><div class="tsc b-cafe"><div class="t-izq"><div class="x-top"><div class="x-t">Café Aroma</div></div><div class="x-tabs"><span class="on">Calientes</span><span>Fríos</span><span>Para comer</span></div><div class="t-gr"><div><img src="assets/paquetes/m/cafe-latte.webp" alt="" loading="lazy" decoding="async"><b>Latte</b><small>$55</small></div><div><img src="assets/paquetes/m/cafe-capuchino.webp" alt="" loading="lazy" decoding="async"><b>Capuchino</b><small>$50</small></div><div><img src="assets/paquetes/m/cafe-americano.webp" alt="" loading="lazy" decoding="async"><b>Americano</b><small>$40</small></div><div><img src="assets/paquetes/m/cafe-croissant.webp" alt="" loading="lazy" decoding="async"><b>Croissant</b><small>$65</small></div></div></div><div class="t-der"><div class="x-t">Mesa 4</div><div class="x-row"><div><b>2 × Latte</b></div><b>$110</b></div><div class="x-row"><div><b>1 × Croissant</b></div><b>$65</b></div><div class="x-sum"><span>Total</span><b>$175</b></div><div class="x-go">Cobrar</div></div></div></div></div>
+    <p class="wrap cuerpo"><b>Vende, cobra y gestiona</b> tu negocio desde cualquier lugar.</p>
+    <p class="acts"><a class="btn" href="https://wa.me/526183259452?text=Hola%2C%20me%20interesa%3A%20Punto%20de%20venta%20%28POS%29" target="_blank" rel="noopener" aria-label="Cotizar: Punto de venta (POS)">Cotizar</a><a class="link" href="POS.html">Ver el punto de venta</a></p>
+  </section>
+
+  <section class="capi alt" id="mas" data-n="Más servicios" aria-labelledby="h-mas">
+    <div class="wrap"><p class="eti">Más servicios</p><h2 id="h-mas">Que reserven.<br />Que no falte.<br />Que te recomienden.</h2></div>
+    <div class="wrap"><ul class="celdas tres">
+        <li id="rsv"><h3>Reservaciones</h3><p>Tus clientes reservan citas, mesas o servicios en línea.</p><a class="link" href="https://wa.me/526183259452?text=Hola%2C%20me%20interesa%3A%20P%C3%A1ginas%20web%20con%20reservaciones" target="_blank" rel="noopener" aria-label="Cotizar: Páginas web con reservaciones">Cotizar</a><div class="phone" role="img" aria-label="Ejemplo de reservación en línea de una barbería"><div class="screen"><div class="scr b-barber x-rsv"><div class="x-top"><div class="x-t">Reserva tu corte</div><small>Don Filo</small></div><span class="x-lb">Servicio</span><div class="x-row x-box"><div><b>Corte clásico</b></div><b>$150</b></div><div class="x-row x-box on"><div><b>Corte + barba</b></div><b>$220</b></div><div class="x-row x-box"><div><b>Barba</b></div><b>$100</b></div><span class="x-lb">Mañana</span><div class="x-ops"><span>16:00</span><span class="on">17:30</span><span>19:00</span></div><div class="x-go dos"><span>Confirmar</span><span>Mañana, 17:30</span></div></div></div></div></li>
+        <li id="inv"><h3>Inventario</h3><p>En la nube, con stock, alertas y reportes.</p><a class="link" href="https://wa.me/526183259452?text=Hola%2C%20me%20interesa%3A%20Digitalizaci%C3%B3n%20de%20inventario" target="_blank" rel="noopener" aria-label="Cotizar: Digitalización de inventario">Cotizar</a><div class="phone" role="img" aria-label="Ejemplo de inventario con una alerta de stock bajo"><div class="screen"><div class="scr b-des "><div class="x-top"><div class="x-t">Inventario</div><small>Hoy</small></div><div class="x-bar x-box" style="--v:78%"><div><b>Tortilla</b><em>Bien</em></div><u><i></i></u></div><div class="x-bar x-box poco" style="--v:18%"><div><b>Huevo</b><em>Stock bajo</em></div><u><i></i></u></div><div class="x-bar x-box" style="--v:60%"><div><b>Salsa verde</b><em>Bien</em></div><u><i></i></u></div><div class="x-bar x-box" style="--v:82%"><div><b>Café de olla</b><em>Bien</em></div><u><i></i></u></div><div class="x-bar x-box" style="--v:47%"><div><b>Fruta</b><em>Bien</em></div><u><i></i></u></div></div></div></div></li>
+        <li id="maps"><h3>Reseñas en Google</h3><p>Facilita que tus clientes te recomienden en Google Maps.</p><a class="link" href="https://wa.me/526183259452?text=Hola%2C%20me%20interesa%3A%20Accesos%20directos%20a%20rese%C3%B1as%20en%20Google%20Maps" target="_blank" rel="noopener" aria-label="Cotizar: Accesos directos a reseñas en Google Maps">Cotizar</a><div class="phone" role="img" aria-label="Ejemplo de reseña de una clínica en Google"><div class="screen"><div class="scr b-med x-gm"><div class="x-top"><div class="x-t">Clínica Vida</div><small>Reseñas de Google</small></div><div class="x-row"><span class="x-av">SP</span><div><b>Sofía P.</b><small>Hace 1 semana</small></div></div><div class="x-est"><svg viewBox="0 0 24 24"><path d="M12 2l3 6.6 7.2.7-5.4 4.8 1.6 7.1L12 17.5l-6.4 3.7 1.6-7.1L1.8 9.3 9 8.6z"></path></svg><svg viewBox="0 0 24 24"><path d="M12 2l3 6.6 7.2.7-5.4 4.8 1.6 7.1L12 17.5l-6.4 3.7 1.6-7.1L1.8 9.3 9 8.6z"></path></svg><svg viewBox="0 0 24 24"><path d="M12 2l3 6.6 7.2.7-5.4 4.8 1.6 7.1L12 17.5l-6.4 3.7 1.6-7.1L1.8 9.3 9 8.6z"></path></svg><svg viewBox="0 0 24 24"><path d="M12 2l3 6.6 7.2.7-5.4 4.8 1.6 7.1L12 17.5l-6.4 3.7 1.6-7.1L1.8 9.3 9 8.6z"></path></svg><svg viewBox="0 0 24 24"><path d="M12 2l3 6.6 7.2.7-5.4 4.8 1.6 7.1L12 17.5l-6.4 3.7 1.6-7.1L1.8 9.3 9 8.6z"></path></svg></div><p>Agendé por WhatsApp en un minuto y me llegó recordatorio un día antes. La doctora, muy atenta.</p><div class="x-go">Escribir una reseña</div></div></div></div></li>
+      </ul></div>
+  </section>
+
+  <section class="capi" id="sun" data-n="Energía solar" aria-labelledby="h-sun">
+    <div class="wrap sol">
+      <div><p class="eti">Axionix Energy</p><h2 id="h-sun">Tu techo<br />también trabaja.</h2><p class="cuerpo"><b>Instalación, reparación y mantenimiento</b> de paneles solares.</p><p class="acts"><a class="btn" href="https://wa.me/526183259452?text=Hola%2C%20me%20interesa%3A%20Axionix%20Energy%20%28paneles%20solares%29" target="_blank" rel="noopener" aria-label="Cotizar: Axionix Energy (paneles solares)">Cotizar</a><a class="link" href="Energy.html">Ver Axionix Energy</a></p></div>
+      <img src="assets/energy/hero.webp" alt="Casa con paneles solares en el techo, de noche" width="942" height="420" loading="lazy" decoding="async" />
+    </div>
+  </section>
+
+  <section class="sec fin" id="contacto">
+    <div class="wrap">
+      <h2>¿Necesitas más de uno?</h2>
+      <p class="acts"><a class="btn" href="Paquetes.html">Ver paquetes por giro</a><a class="link" href="Paquetes.html#arma">Armar el mío</a><a class="link" href="https://wa.me/526183259452?text=Hola%2C%20quiero%20informaci%C3%B3n%20sobre%20los%20servicios%20de%20Axionix" target="_blank" rel="noopener">Escribir por WhatsApp</a></p>
+      <p class="ej">Las pantallas son ejemplos; los sitios de la sección de páginas web son de clientes.</p>
+      <p class="comp"><button type="button" id="share">Compartir esta página</button></p>
+    </div>
+  </section>
 </main>
 
-<div class="scrim" id="scrim" aria-hidden="true">
-  <div class="sheet" id="sheet" role="dialog" aria-modal="true" aria-labelledby="sh-t">
-    <div class="grab" id="grab"></div>
-    <button class="close" type="button" id="close" aria-label="Cerrar"><svg viewBox="0 0 24 24"><line x1="6" y1="6" x2="18" y2="18"/><line x1="18" y1="6" x2="6" y2="18"/></svg></button>
-    <div id="sh-i"></div>
-    <h2 id="sh-t"></h2>
-    <p id="sh-d"></p>
-    <div class="acts" id="sh-a"></div>
+<footer class="pie">
+  <div class="wrap">
+    <p>Axionix, Durango, México</p>
+    <nav aria-label="Pie de página"><a href="POS.html">Punto de venta</a><a href="FlowMind.html">FlowMind</a><a href="Energy.html">Energy</a><a href="Proyectos.html">Proyectos</a><a href="mailto:axionix.mx@gmail.com">axionix.mx@gmail.com</a></nav>
   </div>
-</div>
-<div class="toast" id="toast" role="status" aria-live="polite">Link copiado</div>
+</footer>
 
+<script src="nav.js" defer></script>
+<script src="barra.js" defer></script>
 <script>
-(function () {
-  var WA = 'https://wa.me/526183259452?text=';
-  var ICON = {
-    ai:   '<svg viewBox="0 0 24 24" fill="currentColor"><path d="M20.52 3.48A11.86 11.86 0 0 0 12.06 0C5.5 0 .17 5.32.17 11.87a11.8 11.8 0 0 0 1.59 5.93L0 24l6.35-1.66a11.9 11.9 0 0 0 5.7 1.45h.01c6.55 0 11.88-5.33 11.88-11.88 0-3.17-1.24-6.15-3.42-8.43zM12.06 21.8h-.01a9.9 9.9 0 0 1-5.04-1.38l-.36-.22-3.77.99 1.01-3.67-.24-.38a9.88 9.88 0 0 1-1.52-5.27c0-5.45 4.44-9.88 9.9-9.88 2.64 0 5.13 1.03 6.99 2.9a9.84 9.84 0 0 1 2.9 6.99c-.01 5.45-4.44 9.88-9.86 9.88zm5.42-7.4c-.3-.15-1.76-.87-2.03-.97-.27-.1-.47-.15-.67.15-.2.3-.77.97-.94 1.17-.17.2-.35.22-.65.07-.3-.15-1.25-.46-2.39-1.47-.88-.79-1.48-1.76-1.66-2.06-.17-.3-.02-.46.13-.61.13-.13.3-.35.45-.52.15-.17.2-.3.3-.5.1-.2.05-.37-.02-.52-.07-.15-.67-1.62-.92-2.22-.24-.58-.49-.5-.67-.51l-.57-.01c-.2 0-.52.07-.8.37-.27.3-1.04 1.02-1.04 2.48s1.07 2.87 1.22 3.07c.15.2 2.1 3.21 5.08 4.5.71.3 1.26.48 1.69.62.71.23 1.36.19 1.87.12.57-.08 1.76-.72 2-1.41.25-.69.25-1.29.17-1.41-.07-.12-.27-.2-.57-.35z"/></svg>',
-    inv:  '<svg viewBox="0 0 24 24"><path d="M21 8 12 3 3 8v8l9 5 9-5z"/><path d="m3 8 9 5 9-5M12 13v8"/></svg>',
-    rsv:  '<svg viewBox="0 0 24 24"><rect x="3.5" y="5" width="17" height="15.5" rx="3"/><path d="M3.5 10h17M8 3v4M16 3v4M8.5 14h2M13.5 14h2M8.5 17h2"/></svg>',
-    web:  '<svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="12" rx="2"/><path d="M8 21h8M12 16v5"/></svg>',
-    pos:  '<svg viewBox="0 0 24 24"><rect x="5" y="3" width="14" height="18" rx="2"/><rect x="8" y="6" width="8" height="4" rx="1"/><path d="M8 14h2M12 14h2M8 17h2M12 17h2"/></svg>',
-    menu: '<svg viewBox="0 0 24 24"><path d="M4 16a8 8 0 0 1 16 0"/><path d="M2 16h20v2.5H2zM12 8V6"/></svg>',
-    qr:   '<svg viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><path d="M14 14h3v3h-3zM20 14v.01M17 20h4M20 17v.01"/></svg>',
-    maps: '<svg viewBox="0 0 24 24"><path d="M12 22s-8-4.5-8-11.8A8 8 0 0 1 12 2a8 8 0 0 1 8 8.2c0 7.3-8 11.8-8 11.8z"/><circle cx="12" cy="10" r="3"/></svg>',
-    sun:  '<svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2.5v2.5M12 19v2.5M2.5 12H5M19 12h2.5M5.3 5.3l1.8 1.8M16.9 16.9l1.8 1.8M5.3 18.7l1.8-1.8M16.9 7.1l1.8-1.8"/></svg>',
-    cafe: '<svg viewBox="0 0 24 24"><path d="M4 8h13v6a5 5 0 0 1-5 5H9a5 5 0 0 1-5-5z"/><path d="M17 10h1.5a2.5 2.5 0 0 1 0 5H17M7 3v2M11 3v2M14 3v2"/></svg>',
-    des:  '<svg viewBox="0 0 24 24"><circle cx="12" cy="13" r="7"/><circle cx="12" cy="13" r="3"/><path d="M12 3v3"/></svg>',
-    bar:  '<svg viewBox="0 0 24 24"><circle cx="6" cy="6" r="3"/><circle cx="6" cy="18" r="3"/><path d="M8.1 8.1 20 20M8.1 15.9 20 4"/></svg>',
-    con:  '<svg viewBox="0 0 24 24"><path d="M12 21s-8-5-8-11a4.5 4.5 0 0 1 8-2.8A4.5 4.5 0 0 1 20 10c0 6-8 11-8 11z"/><path d="M12 9v5M9.5 11.5h5"/></svg>',
-    res:  '<svg viewBox="0 0 24 24"><path d="M7 3v8a2 2 0 0 0 2 2v8M7 3v5M5 3v5M9 3v5"/><path d="M17 3c-2 2-3 4.5-3 7.5h3V21"/></svg>'
-  };
-  var S = [
-    { id:'ai', img:'ai',   t:'Agentes de IA',        c:'37,211,102',  i:'ai',   d:'Atiende, cotiza, reserva y vende automáticamente en WhatsApp con inteligencia artificial.', m:'Agentes de IA para WhatsApp' },
-    { id:'inv', img:'inventario',  t:'Inventario',           c:'99,140,255',  i:'inv',  d:'Controla tu inventario en la nube, con stock, alertas y reportes.', m:'Digitalización de inventario' },
-    { id:'rsv', img:'reservaciones',  t:'Reservaciones',        c:'34,211,238',  i:'rsv',  d:'Permite a tus clientes reservar citas, mesas o servicios en línea.', m:'Páginas web con reservaciones' },
-    { id:'web', img:'web',  t:'Páginas web',          c:'34,211,238',  i:'web',  d:'Sitios modernos, rápidos y optimizados para impulsar tu marca.', m:'Páginas web empresariales' },
-    { id:'pos', img:'pos',  t:'Punto de venta',       c:'99,140,255',  i:'pos',  d:'Vende, cobra y gestiona tu negocio desde cualquier lugar.', m:'Punto de venta (POS)', link:{ h:'POS.html', t:'Ver el punto de venta' } },
-    { id:'menu', img:'menu', t:'Menú digital',         c:'34,211,238',  i:'menu', d:'Muestra tu menú en línea, siempre actualizado y con tu propia marca.', m:'Menús digitales (sitio web)' },
-    { id:'qr', img:'qr',   t:'Menú con QR y NFC',    c:'34,211,238',  i:'qr',   d:'Conecta a tus clientes con tu menú digital al instante, con un código QR o un toque NFC.', m:'Acceso al menú con NFC y QR' },
-    { id:'maps', img:'resenas', t:'Reseñas en Google',    c:'248,113,113', i:'maps', d:'Facilita que tus clientes te recomienden y mejora tu reputación en línea.', m:'Accesos directos a reseñas en Google Maps' },
-    { id:'sun', img:'energia', t:'Energía solar',        c:'74,222,128',  i:'sun',  d:'Axionix Energy: instalación, reparación y mantenimiento de paneles solares.', m:'Axionix Energy (paneles solares)', link:{ h:'Energy.html', t:'Ver Axionix Energy' }, isNew:true }
-  ];
-  var $ = function (id) { return document.getElementById(id); };
-  var grid = $('grid'), scrim = $('scrim'), sheet = $('sheet'), main = $('main'), last = null;
-
-  grid.innerHTML = S.map(function (s, n) {
-    return '<button type="button" class="tile' + (s.isNew ? ' wide' : '') + '" data-id="' + s.id + '" style="--c:' + s.c + ';--i:' + n + '" aria-haspopup="dialog">' +
-      (s.isNew ? '<span class="new" title="Nuevo"></span>' : '') +
-      (s.img ? '<span class="pic"><img src="assets/servicios/' + s.img + '.webp" alt="" width="300" height="300" loading="' + (n < 4 ? 'eager' : 'lazy') + '" decoding="async"></span>' : '<span class="ico">' + ICON[s.i] + '</span>') +
-      '<span class="lbl">' + s.t + '</span></button>';
-  }).join('');
-  $('pk-ic').innerHTML = [['245,158,11','cafe'],['163,230,53','des'],['248,113,113','bar'],['34,211,238','con'],['167,139,250','res']].map(function (p) {
-    return '<i style="--c:' + p[0] + '">' + ICON[p[1]] + '</i>';
-  }).join('');
-
-  function waHref(s) { return WA + encodeURIComponent('Hola, me interesa: ' + s.m); }
-  function open(s, from) {
-    last = from;
-    sheet.style.setProperty('--c', s.c);
-    tint(s.c);
-    var hi = $('sh-i');
-    hi.className = s.img ? 'pic' : 'ico';
-    hi.style.setProperty('--c', s.c);
-    hi.innerHTML = s.img ? '<img src="assets/servicios/' + s.img + '.webp" alt="" width="240" height="240">' : ICON[s.i];
-    $('sh-t').textContent = s.t;
-    $('sh-d').textContent = s.d;
-    var wa = '<a class="btn btn-wa" href="' + waHref(s) + '" target="_blank" rel="noopener">' + ICON.ai.replace('<svg ', '<svg aria-hidden="true" ') + 'Cotizar por WhatsApp</a>';
-    var go = s.link ? '<a class="btn btn-ghost" href="' + s.link.h + '">' + s.link.t + '</a>' : '';
-    $('sh-a').innerHTML = wa + go;
-    scrim.classList.add('open'); scrim.setAttribute('aria-hidden', 'false');
-    try { main.inert = true; } catch (e) {}
-    setTimeout(function () { $('close').focus(); }, 30);
-  }
-  var bgEl = $('bg'), DEF = '34,211,238';
-  function tint(c) { var v = (c || DEF).split(','); bgEl.style.setProperty('--r', v[0]); bgEl.style.setProperty('--g', v[1]); bgEl.style.setProperty('--b', v[2]); }
-  grid.addEventListener('mouseover', function (e) { var b = e.target.closest('.tile'); if (b && !scrim.classList.contains('open')) tint(b.style.getPropertyValue('--c').trim()); });
-  grid.addEventListener('mouseleave', function () { if (!scrim.classList.contains('open')) tint(); });
-  grid.addEventListener('focusin', function (e) { var b = e.target.closest('.tile'); if (b) tint(b.style.getPropertyValue('--c').trim()); });
-  function close() {
-    scrim.classList.remove('open'); scrim.setAttribute('aria-hidden', 'true');
-    try { main.inert = false; } catch (e) {}
-    sheet.style.transform = '';
-    if (last) last.focus();
-    tint();
-  }
-  grid.addEventListener('click', function (e) {
-    var b = e.target.closest('.tile'); if (!b) return;
-    open(S.filter(function (s) { return s.id === b.dataset.id; })[0], b);
-  });
-  $('close').addEventListener('click', close);
-  scrim.addEventListener('click', function (e) { if (e.target === scrim) close(); });
-  document.addEventListener('keydown', function (e) {
-    if (!scrim.classList.contains('open')) return;
-    if (e.key === 'Escape') { close(); return; }
-    if (e.key === 'Tab') {
-      var f = [].slice.call(sheet.querySelectorAll('a[href],button')); if (!f.length) return;
-      var a = f[0], z = f[f.length - 1];
-      if (e.shiftKey && document.activeElement === a) { e.preventDefault(); z.focus(); }
-      else if (!e.shiftKey && document.activeElement === z) { e.preventDefault(); a.focus(); }
-    }
-  });
-  // swipe down to dismiss (mobile bottom sheet)
-  var y0 = null, dy = 0;
-  sheet.addEventListener('touchstart', function (e) { if (matchMedia('(min-width:700px)').matches) return; y0 = e.touches[0].clientY; dy = 0; sheet.classList.add('drag'); }, { passive: true });
-  sheet.addEventListener('touchmove', function (e) { if (y0 === null) return; dy = Math.max(0, e.touches[0].clientY - y0); sheet.style.transform = 'translateY(' + dy + 'px)'; }, { passive: true });
-  sheet.addEventListener('touchend', function () { if (y0 === null) return; sheet.classList.remove('drag'); y0 = null; if (dy > 90) close(); else sheet.style.transform = ''; });
-
-  var sb = $('share'), t = $('toast');
-  function toast(m) { t.textContent = m; t.classList.add('show'); setTimeout(function () { t.classList.remove('show'); }, 1800); }
-  sb.addEventListener('click', function () {
-    var url = location.href.split('#')[0];
-    if (navigator.share) { navigator.share({ title: 'Servicios de Axionix', url: url }).catch(function () {}); return; }
-    if (navigator.clipboard) { navigator.clipboard.writeText(url).then(function () { toast('Link copiado'); }, function () { toast(url); }); }
-    else { toast(url); }
-  });
-})();
+document.getElementById('share').addEventListener('click', function () {
+  var b = this, url = location.href.split('#')[0];
+  function ok() { b.textContent = 'Link copiado'; setTimeout(function () { b.textContent = 'Compartir esta página'; }, 1800); }
+  if (navigator.share) navigator.share({ title: 'Servicios de Axionix', url: url }).catch(function () {});
+  else if (navigator.clipboard) navigator.clipboard.writeText(url).then(ok, function () { b.textContent = url; });
+  else b.textContent = url;
+});
 </script>
 </body>
 </html>

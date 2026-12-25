@@ -1,4 +1,4 @@
-/* AXIONIX · Menú del celular (inicio, paquetes y proyectos) */
+/* AXIONIX · Menú del celular (inicio, paquetes, proyectos y servicios) */
 (function () {
   'use strict';
   var $ = function (s) { return document.querySelector(s); };
