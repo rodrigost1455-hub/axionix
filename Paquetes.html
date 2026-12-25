@@ -46,29 +46,37 @@
 <main id="contenido">
   <nav class="pick" id="pick" aria-label="Tipo de negocio"></nav>
 
-  <section class="wrap look" id="look" aria-labelledby="pk-n">
-    <div class="intro" id="intro" aria-live="polite">
-      <h1 id="pk-n">Axionix Café</h1>
-      <p class="lead" id="pk-t"></p>
-      <p class="acts"><a class="btn" id="pk-wa" href="https://wa.me/526183259452" target="_blank" rel="noopener">Cotizar paquete</a><a class="link" id="pk-mod" href="#arma">Cambiar servicios</a></p>
-    </div>
-    <div class="stage" aria-hidden="true">
-      <div class="photo" id="photo"></div>
-      <div class="phone" id="phone"><div class="screen" id="screen"></div></div>
-      <small>Marca y datos de ejemplo</small>
-    </div>
-    <div class="feats">
-      <h2 class="sr">Incluye</h2>
-      <ul id="feats"></ul>
-      <p class="opt" id="opt"></p>
-      <p class="ej">La marca y los datos del celular son de ejemplo.</p>
-    </div>
+  <div class="bar" id="bar">
+    <b id="bar-n">Axionix Café</b>
+    <button type="button" id="bar-x" aria-expanded="false" aria-controls="bar-m">Otro giro</button>
+    <a class="btn" data-wa href="https://wa.me/526183259452" target="_blank" rel="noopener">Cotizar</a>
+    <div class="bar-m" id="bar-m" hidden></div>
+  </div>
+
+  <section class="port" aria-labelledby="pk-n">
+    <h1><span id="pk-n">Axionix Café</span> <strong id="pk-t"></strong></h1>
+    <div class="set" id="set" role="img" aria-label="Pantallas de ejemplo del paquete"></div>
+    <div class="buy wrap"><p id="pk-s"></p><p class="acts"><a class="btn" data-wa href="https://wa.me/526183259452" target="_blank" rel="noopener">Cotizar paquete</a><a class="link" id="pk-mod" href="#arma">Cambiar servicios</a></p></div>
   </section>
 
-  <section class="sec site" id="site" aria-labelledby="site-h">
-    <h2 id="site-h">Tu página, con tu marca.</h2>
-    <div class="shot" id="shot" role="img" aria-label="Página web de ejemplo"></div>
-    <p>Ejemplo. La tuya lleva tu logo, tus colores y tus fotos.</p>
+  <section class="alt dest" aria-labelledby="dest-h">
+    <div class="wrap"><h2 id="dest-h">Mira lo más destacado.</h2></div>
+    <ul class="cards" id="cards" tabindex="0" aria-label="Lo más destacado"></ul>
+    <div class="ctl"><div class="pts" id="dots"></div><button type="button" id="prev" aria-label="Anterior"><svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg></button><button type="button" id="next" aria-label="Siguiente"><svg viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></svg></button></div>
+  </section>
+
+  <div id="caps"></div>
+
+  <section class="alt ver" aria-labelledby="ver-h">
+    <div class="wrap">
+      <p class="eti">Todo lo que incluye</p>
+      <h2 id="ver-h"></h2>
+      <div class="look">
+        <div class="phone" id="phone" aria-hidden="true"><div class="screen" id="screen"></div></div>
+        <div class="feats"><ul id="feats"></ul><p id="vt" aria-live="polite"></p><p class="opt" id="opt"></p></div>
+      </div>
+      <p class="ej">Las marcas, fotos y datos de las pantallas son de ejemplo. Lo tuyo lleva tu logo y tus colores.</p>
+    </div>
   </section>
 
   <section class="sec arma" id="arma" aria-labelledby="arma-h">

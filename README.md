@@ -30,7 +30,7 @@ axionix/
 
 ├── home.css / home.js  # Estilos y animaciones por scroll del inicio
 ├── nav.js              # Menú del celular (inicio y paquetes)
-├── paquetes.css / .js  # Paquetes: usa home.css, celular de ejemplo por giro y "arma el tuyo"
+├── paquetes.css / .js  # Paquetes: cada giro como página de producto y "arma el tuyo"
 
 ├── hero-core.js        # Esfera 3D del inicio (Three.js)
 
