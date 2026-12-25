@@ -29,14 +29,14 @@ axionix/
 ├── Energy.html         # Axionix Energy — paneles solares (instalación, reparación, mantenimiento)
 
 ├── home.css / home.js  # Estilos y animaciones por scroll del inicio
-├── nav.js              # Menú del celular (inicio y paquetes)
+├── nav.js              # Menú del celular (inicio, paquetes y proyectos)
 ├── paquetes.css / .js  # Paquetes: cada giro como página de producto y "arma el tuyo"
 
 ├── hero-core.js        # Esfera 3D del inicio (Three.js)
 
 ├── pos.jsx             # Componente de la división POS
 
-├── proyectos.jsx       # Componente de proyectos y portafolio
+├── proyectos.css / .js # Proyectos: usa home.css y paquetes.css, con capturas reales en assets/proyectos
 
 ├── assets/             # Imágenes, íconos y recursos estáticos
 

@@ -2,7 +2,8 @@
 <html lang="es">
 <head>
 <meta charset="UTF-8" />
-<meta name="viewport" content="width=device-width, initial-scale=1" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<meta name="theme-color" content="#05070d" />
 <link rel="icon" type="image/png" href="assets/axionix-mark.png" />
 <title>Axionix — Proyectos & Casos de Éxito</title>
 <link rel="canonical" href="https://www.axionixco.com/proyectos" />
@@ -20,142 +21,124 @@
 <meta name="twitter:image" content="https://www.axionixco.com/assets/og/proyectos.jpg" />
 <link rel="preconnect" href="https://fonts.googleapis.com" />
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
-<script src="https://unpkg.com/react@18.3.1/umd/react.production.min.js" integrity="sha384-DGyLxAyjq0f9SPpVevD6IgztCFlnMF6oW/XQGmfe+IsZ8TqEiDrcHkMLKI6fiB/Z" crossorigin="anonymous"></script>
-<script src="https://unpkg.com/react-dom@18.3.1/umd/react-dom.production.min.js" integrity="sha384-gTGxhz21lVGYNMcdJOyq01Edg0jhn/c22nsx0kyqP0TxaV5WVdsSH1fSDUf5YJj1" crossorigin="anonymous"></script>
-<script src="https://unpkg.com/@babel/standalone@7.29.0/babel.min.js" integrity="sha384-m08KidiNqLdpJqLq95G/LEi8Qvjl/xUYll3QILypMoQ65QorJ9Lvtp2RXYGBFj1y" crossorigin="anonymous"></script>
-<link rel="stylesheet" href="responsive.css" />
-<style>
-  :root {
-    --bg: #05070d;
-    --bg-elev: #0b1020;
-    --bg-card: #0d1426;
-    --line: rgba(148, 184, 255, 0.08);
-    --line-strong: rgba(148, 184, 255, 0.16);
-    --text: #e6ecff;
-    --text-dim: #8a96b3;
-    --text-faint: #53607d;
-    --accent: #22d3ee;
-    --accent-2: #3b82f6;
-    --accent-glow: rgba(34, 211, 238, 0.35);
-  }
-  * { box-sizing: border-box; }
-  html, body { margin: 0; padding: 0; background: var(--bg); color: var(--text); font-family: 'Inter', system-ui, sans-serif; -webkit-font-smoothing: antialiased; overflow-x: hidden; }
-  body::before {
-    content: "";
-    position: fixed; inset: 0;
-    background-image:
-      radial-gradient(ellipse 80% 50% at 50% -10%, rgba(59, 130, 246, 0.16), transparent 60%),
-      radial-gradient(ellipse 60% 40% at 85% 30%, rgba(34, 211, 238, 0.08), transparent 70%),
-      linear-gradient(to bottom, #05070d, #05070d);
-    pointer-events: none; z-index: 0;
-  }
-  body::after {
-    content: "";
-    position: fixed; inset: 0;
-    background-image:
-      linear-gradient(rgba(148, 184, 255, 0.035) 1px, transparent 1px),
-      linear-gradient(90deg, rgba(148, 184, 255, 0.035) 1px, transparent 1px);
-    background-size: 56px 56px;
-    mask-image: radial-gradient(ellipse at center, black 30%, transparent 75%);
-    -webkit-mask-image: radial-gradient(ellipse at center, black 30%, transparent 75%);
-    pointer-events: none; z-index: 0;
-  }
-  .mono { font-family: 'JetBrains Mono', ui-monospace, monospace; }
-  #root { position: relative; z-index: 1; }
-  .container { max-width: 1240px; margin: 0 auto; padding: 0 32px; }
-  @media (max-width: 640px) { .container { padding: 0 20px; } }
-
-  .btn { display: inline-flex; align-items: center; gap: 8px; padding: 12px 20px; border-radius: 10px; font-weight: 500; font-size: 14px; cursor: pointer; transition: all 0.2s ease; text-decoration: none; border: 1px solid transparent; white-space: nowrap; }
-  .btn-primary { background: linear-gradient(135deg, var(--accent), var(--accent-2)); color: #02111f; font-weight: 600; box-shadow: 0 0 0 1px rgba(34,211,238,0.3), 0 8px 24px -8px var(--accent-glow); }
-  .btn-primary:hover { transform: translateY(-1px); }
-  .btn-outline { background: rgba(255,255,255,0.02); color: var(--text); border-color: var(--line-strong); }
-  .btn-outline:hover { background: rgba(34,211,238,0.06); border-color: var(--accent); color: var(--accent); }
-  .btn-glow { background: rgba(10,18,36,0.6); color: var(--text); border: 1px solid var(--accent); box-shadow: 0 0 0 1px var(--accent), 0 0 20px -4px var(--accent-glow); }
-  .btn-ghost { background: transparent; color: var(--text-dim); }
-  .btn-ghost:hover { color: var(--text); }
-
-  .tag { display: inline-flex; align-items: center; gap: 8px; padding: 6px 12px; border-radius: 999px; border: 1px solid var(--line-strong); background: rgba(34, 211, 238, 0.04); font-size: 12px; color: var(--text-dim); font-family: 'JetBrains Mono', monospace; letter-spacing: 0.02em; }
-
-  .nav { position: sticky; top: 0; z-index: 50; backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px); background: rgba(5,7,13,0.7); border-bottom: 1px solid var(--line); }
-  .nav-link { color: var(--text-dim); font-size: 14px; font-weight: 500; padding: 8px 14px; border-radius: 8px; text-decoration: none; transition: all 0.15s ease; }
-  .nav-link:hover { color: var(--text); background: rgba(255,255,255,0.03); }
-  .nav-link.active { color: var(--accent); }
-
-  .logo-mark { width: 40px; height: 32px; background: url(assets/axionix-mark.png) center / contain no-repeat; flex: none; filter: drop-shadow(0 0 10px rgba(34,211,238,0.35)); }
-  .logo-mark::after { content: none; }
-
-  h1, h2, h3, h4 { font-family: 'Inter', sans-serif; letter-spacing: -0.02em; margin: 0; }
-  h1 { font-size: clamp(40px, 5.5vw, 64px); font-weight: 700; line-height: 1.04; letter-spacing: -0.035em; }
-  h2 { font-size: clamp(28px, 3.5vw, 42px); font-weight: 600; line-height: 1.1; letter-spacing: -0.03em; }
-  h3 { font-size: 22px; font-weight: 600; letter-spacing: -0.015em; }
-  p { margin: 0; line-height: 1.55; color: var(--text-dim); }
-
-  .gradient-text { background: linear-gradient(135deg, var(--accent) 0%, #fff 50%, var(--accent-2) 100%); -webkit-background-clip: text; background-clip: text; -webkit-text-fill-color: transparent; }
-
-  @keyframes pulse-dot { 0%, 100% { box-shadow: 0 0 0 0 rgba(34,211,238,0.6); } 50% { box-shadow: 0 0 0 6px rgba(34,211,238,0); } }
-  .pulse-dot { width: 7px; height: 7px; border-radius: 50%; background: var(--accent); animation: pulse-dot 2s infinite; }
-
-  @keyframes fadeUp { from { transform: translateY(24px); } to { transform: translateY(0); } }
-  .fade-up { animation: fadeUp 0.8s cubic-bezier(0.16, 1, 0.3, 1) both; }
-
-  /* Project card */
-  .proj-card {
-    position: relative;
-    border-radius: 20px;
-    background: linear-gradient(180deg, rgba(13,20,38,0.8), rgba(10,15,28,0.6));
-    border: 1px solid var(--line);
-    overflow: hidden;
-    transition: all 0.35s cubic-bezier(0.16, 1, 0.3, 1);
-    display: flex; flex-direction: column;
-  }
-  .proj-card::before {
-    content: ""; position: absolute; inset: -1px;
-    border-radius: 20px;
-    background: linear-gradient(135deg, var(--accent), var(--accent-2), var(--accent));
-    opacity: 0; z-index: -1;
-    transition: opacity 0.35s ease;
-    filter: blur(12px);
-  }
-  .proj-card::after {
-    content: ""; position: absolute; inset: 0;
-    border-radius: 20px; pointer-events: none;
-    box-shadow: inset 0 0 0 1px transparent;
-    transition: box-shadow 0.35s ease;
-  }
-  .proj-card:hover {
-    transform: translateY(-6px);
-    border-color: rgba(34, 211, 238, 0.45);
-  }
-  .proj-card:hover::before { opacity: 0.5; }
-  .proj-card:hover::after { box-shadow: inset 0 0 0 1px rgba(34, 211, 238, 0.5), inset 0 0 40px -10px rgba(34, 211, 238, 0.2); }
-
-  .proj-visual {
-    aspect-ratio: 16 / 10;
-    position: relative;
-    overflow: hidden;
-    border-bottom: 1px solid var(--line);
-  }
-  .proj-body { padding: 28px 28px 32px; display: flex; flex-direction: column; gap: 12px; }
-  .proj-tag {
-    display: inline-flex; align-items: center; gap: 8px; padding: 4px 10px;
-    border-radius: 6px; font-family: 'JetBrains Mono', monospace;
-    font-size: 10.5px; font-weight: 500; letter-spacing: 0.08em;
-    width: fit-content;
-  }
-
-  .wa-btn { display: inline-flex; align-items: center; gap: 10px; padding: 14px 22px; background: linear-gradient(135deg, #25D366, #128C7E); color: white; font-weight: 600; font-size: 15px; border-radius: 12px; text-decoration: none; box-shadow: 0 10px 30px -10px rgba(37, 211, 102, 0.6); transition: all 0.2s ease; border: 1px solid rgba(255,255,255,0.1); }
-  .wa-btn:hover { transform: translateY(-1px); }
-
-  .corner-marks { position: relative; }
-  .corner-marks::before, .corner-marks::after { content: ""; position: absolute; width: 10px; height: 10px; border: 1px solid var(--accent); opacity: 0.5; z-index: 2; }
-  .corner-marks::before { top: -1px; left: -1px; border-right: none; border-bottom: none; }
-  .corner-marks::after { bottom: -1px; right: -1px; border-left: none; border-top: none; }
-</style>
+<link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,400..700&display=swap" rel="stylesheet" />
+<link rel="stylesheet" href="home.css" />
+<link rel="stylesheet" href="paquetes.css" />
+<link rel="stylesheet" href="proyectos.css" />
+<script>if(!matchMedia('(prefers-reduced-motion: reduce)').matches)document.documentElement.classList.add('js')</script>
 </head>
-<body>
-<div id="root"></div>
-<script type="text/babel" src="proyectos.jsx"></script>
-<script src="mobile-nav.js" defer></script>
+<body class="pq pr">
+<a class="skip" href="#contenido">Ir al contenido</a>
+
+<header class="nav" id="nav">
+  <div class="nav-in">
+    <a class="brand" href="/" aria-label="Axionix, inicio"><img src="assets/inicio/marca.webp" alt="" width="28" height="22" /><span>Axionix</span></a>
+    <button class="burger" type="button" aria-expanded="false" aria-controls="menu" aria-label="Menú"><i></i><i></i></button>
+    <nav id="menu" aria-label="Principal">
+      <a href="Servicios.html">Servicios</a>
+      <a href="Paquetes.html">Paquetes</a>
+      <a href="Proyectos.html" aria-current="page">Proyectos</a>
+      <a href="Energy.html">Energy</a>
+      <a class="nav-wa" href="https://wa.me/526183259452?text=Hola%2C%20quiero%20informaci%C3%B3n%20de%20Axionix" target="_blank" rel="noopener">WhatsApp</a>
+    </nav>
+  </div>
+</header>
+
+<main id="contenido">
+  <nav class="pick" aria-label="Proyectos"><a href="#sir-domingo">Sir Domingo</a><a href="#tracto-partes">Tracto Partes</a><a href="#clamatos-jj">Clamatos JJ</a><a href="#quantum">Quantum Performance</a><a href="#demos">Demos</a></nav>
+
+  <div class="bar" id="bar">
+    <b id="bar-n">Proyectos</b>
+    <button type="button" id="bar-x" aria-expanded="false" aria-controls="bar-m">Ver otro</button>
+    <a class="btn" href="https://wa.me/526183259452?text=Hola%2C%20quiero%20informaci%C3%B3n%20de%20Axionix" target="_blank" rel="noopener">Cotizar</a>
+    <div class="bar-m" id="bar-m" hidden><a href="#sir-domingo">Sir Domingo</a><a href="#tracto-partes">Tracto Partes</a><a href="#clamatos-jj">Clamatos JJ</a><a href="#quantum">Quantum Performance</a><a href="#demos">Demos</a></div>
+  </div>
+
+  <section class="port" aria-labelledby="pr-h">
+    <h1 id="pr-h"><span>Proyectos</span> <strong>Cada negocio,<br />con su propia cara.</strong></h1>
+    <div class="fila"><div class="phone"><div class="screen"><img src="assets/proyectos/quantum-m.webp" alt="Quantum Performance" width="640" height="1385" decoding="async" /></div></div><div class="phone"><div class="screen"><img src="assets/inicio/sitio-tracto-m.webp" alt="Tracto Partes La Curva" width="640" height="1385" decoding="async" /></div></div><div class="phone"><div class="screen"><img src="assets/inicio/sitio-clamatos-m.webp" alt="Clamatos JJ" width="640" height="1385" decoding="async" /></div></div><div class="phone"><div class="screen"><img src="assets/inicio/sitio-sirdomingo-m.webp" alt="Sir Domingo" width="640" height="1385" decoding="async" /></div></div><div class="phone"><div class="screen"><img src="assets/proyectos/origen-m.webp" alt="Demo Café Origen" width="640" height="1385" decoding="async" /></div></div></div>
+    <p class="wrap cuerpo">Sitios de clientes reales y demos por giro <b>que puedes abrir y probar</b>.</p>
+  </section>
+
+  <section class="capi pro alt" id="sir-domingo" data-n="Sir Domingo" aria-labelledby="h-sir-domingo">
+    <div class="wrap"><p class="eti">Sir Domingo</p><h2 id="h-sir-domingo">Una barbería<br />con presencia.</h2></div>
+    <div class="grp"><div class="web"><img src="assets/inicio/sitio-sirdomingo-d.webp" alt="Sitio de Sir Domingo en computadora" width="1600" height="1000" loading="lazy" decoding="async" /></div><div class="phone"><div class="screen"><img src="assets/inicio/sitio-sirdomingo-m.webp" alt="Inicio de Sir Domingo en el celular" width="640" height="1385" loading="lazy" decoding="async" /></div></div><div class="phone"><div class="screen"><img src="assets/proyectos/sir-m2.webp" alt="Lista de servicios" width="640" height="1385" loading="lazy" decoding="async" /></div></div></div>
+    <p class="wrap cuerpo">Barbería clásica en el centro de Durango. Su página cuenta <b>la experiencia de la casa</b>, muestra <b>cada servicio con su duración</b> y dice cómo llegar.</p>
+    <p class="acts"><a class="btn" href="https://sir-domingo-dgo.vercel.app/" target="_blank" rel="noopener" aria-label="Abrir el sitio de Sir Domingo">Abrir el sitio</a><a class="link" href="https://wa.me/526183259452?text=Hola%2C%20me%20interesa%20una%20p%C3%A1gina%20como%20la%20de%20Sir%20Domingo" target="_blank" rel="noopener">Quiero algo así</a></p>
+    <ul class="tiles">
+      <li><img src="assets/proyectos/sir-experiencia.webp" alt="" width="600" height="831" loading="lazy" decoding="async" /><p><b>La experiencia.</b> Cómo te reciben, contado con calma.</p></li>
+      <li><img src="assets/proyectos/sir-servicios.webp" alt="" width="600" height="831" loading="lazy" decoding="async" /><p><b>Los servicios.</b> Qué incluye cada uno y cuánto dura.</p></li>
+      <li><img src="assets/proyectos/sir-ubicacion.webp" alt="" width="600" height="831" loading="lazy" decoding="async" /><p><b>Cómo llegar.</b> Dirección, mapa, horario y WhatsApp.</p></li>
+    </ul>
+  </section>
+
+  <section class="capi pro" id="tracto-partes" data-n="Tracto Partes La Curva" aria-labelledby="h-tracto-partes">
+    <div class="wrap"><p class="eti">Tracto Partes La Curva</p><h2 id="h-tracto-partes">La pieza que buscan.<br />Lista para cotizar.</h2></div>
+    <div class="grp"><div class="web"><img src="assets/inicio/sitio-tracto-d.webp" alt="Sitio de Tracto Partes La Curva en computadora" width="1600" height="1000" loading="lazy" decoding="async" /></div><div class="phone"><div class="screen"><img src="assets/inicio/sitio-tracto-m.webp" alt="Inicio de Tracto Partes La Curva en el celular" width="640" height="1385" loading="lazy" decoding="async" /></div></div><div class="phone"><div class="screen"><img src="assets/proyectos/tracto-m2.webp" alt="Rulo, el asistente virtual" width="640" height="1385" loading="lazy" decoding="async" /></div></div></div>
+    <p class="wrap cuerpo">Refaccionaria para camiones, desarrollada a la medida. El cliente <b>busca su pieza, arma la cotización y la manda por WhatsApp</b>. Y si tiene dudas, <b>platica con un asistente</b>.</p>
+    <p class="acts"><a class="btn" href="https://la-curva-sistema.vercel.app/" target="_blank" rel="noopener" aria-label="Abrir el sitio de Tracto Partes La Curva">Abrir el sitio</a><a class="link" href="https://wa.me/526183259452?text=Hola%2C%20me%20interesa%20un%20desarrollo%20a%20la%20medida%20como%20el%20de%20Tracto%20Partes" target="_blank" rel="noopener">Quiero algo así</a></p>
+    <ul class="tiles">
+      <li><img src="assets/proyectos/tracto-buscador.webp" alt="" width="600" height="831" loading="lazy" decoding="async" /><p><b>Buscador de piezas.</b> Por nombre o por número de parte.</p></li>
+      <li><img src="assets/proyectos/tracto-cotiza.webp" alt="" width="600" height="831" loading="lazy" decoding="async" /><p><b>Cotización.</b> Llenan los datos y el mensaje queda listo para WhatsApp.</p></li>
+      <li><img src="assets/proyectos/tracto-rulo.webp" alt="" width="600" height="831" loading="lazy" decoding="async" /><p><b>Rulo, el asistente.</b> Ayuda a cotizar, da el horario o pasa con un vendedor.</p></li>
+      <li><img src="assets/proyectos/tracto-pasos.webp" alt="" width="600" height="831" loading="lazy" decoding="async" /><p><b>Así compras.</b> De la cotización al envío, en cuatro pasos.</p></li>
+    </ul>
+  </section>
+
+  <section class="capi pro alt" id="clamatos-jj" data-n="Clamatos JJ" aria-labelledby="h-clamatos-jj">
+    <div class="wrap"><p class="eti">Clamatos JJ</p><h2 id="h-clamatos-jj">Se antoja. Se arma.<br />Se pide.</h2></div>
+    <div class="grp"><div class="web"><img src="assets/inicio/sitio-clamatos-d.webp" alt="Sitio de Clamatos JJ en computadora" width="1600" height="1000" loading="lazy" decoding="async" /></div><div class="phone"><div class="screen"><img src="assets/inicio/sitio-clamatos-m.webp" alt="Inicio de Clamatos JJ en el celular" width="640" height="1385" loading="lazy" decoding="async" /></div></div><div class="phone"><div class="screen"><img src="assets/proyectos/jj-m2.webp" alt="Menú de clamatos con precios" width="640" height="1385" loading="lazy" decoding="async" /></div></div></div>
+    <p class="wrap cuerpo">Clamatos, micheladas y botanas. Un menú con los productos y precios del negocio, donde <b>cada cliente arma su pedido</b> y <b>pasa a recogerlo</b>.</p>
+    <p class="acts"><a class="btn" href="https://clamatos-jj-eight.vercel.app" target="_blank" rel="noopener" aria-label="Abrir el sitio de Clamatos JJ">Abrir el sitio</a><a class="link" href="https://wa.me/526183259452?text=Hola%2C%20me%20interesa%20un%20men%C3%BA%20con%20pedidos%20como%20el%20de%20Clamatos%20JJ" target="_blank" rel="noopener">Quiero algo así</a></p>
+    <ul class="tiles">
+      <li><img src="assets/proyectos/jj-menu.webp" alt="" width="600" height="831" loading="lazy" decoding="async" /><p><b>El menú.</b> Con fotos, precios y todo por categoría.</p></li>
+      <li><img src="assets/proyectos/jj-agregar.webp" alt="" width="600" height="831" loading="lazy" decoding="async" /><p><b>A su gusto.</b> Eligen cantidad y qué agregarle.</p></li>
+      <li><img src="assets/proyectos/jj-pedido.webp" alt="" width="600" height="831" loading="lazy" decoding="async" /><p><b>Su pedido.</b> Notas y total antes de confirmar.</p></li>
+      <li><img src="assets/proyectos/jj-ubicacion.webp" alt="" width="600" height="831" loading="lazy" decoding="async" /><p><b>Pásale por él.</b> Dirección, horario y mapa.</p></li>
+    </ul>
+  </section>
+
+  <section class="capi pro" id="quantum" data-n="Quantum Performance" aria-labelledby="h-quantum">
+    <div class="wrap"><p class="eti">Quantum Performance</p><h2 id="h-quantum">Coaching con intención.<br />Citas en línea.</h2></div>
+    <div class="grp"><div class="web"><img src="assets/proyectos/quantum-d.webp" alt="Sitio de Quantum Performance en computadora" width="1600" height="1000" loading="lazy" decoding="async" /></div><div class="phone"><div class="screen"><img src="assets/proyectos/quantum-m.webp" alt="Inicio de Quantum Performance en el celular" width="640" height="1385" loading="lazy" decoding="async" /></div></div><div class="phone"><div class="screen"><img src="assets/proyectos/quantum-m2.webp" alt="Agenda de citas" width="640" height="1385" loading="lazy" decoding="async" /></div></div></div>
+    <p class="wrap cuerpo">Coaching deportivo con entrenamiento y nutrición. Desde su página <b>eligen servicio, modalidad y horario</b>.</p>
+    <p class="acts"><a class="btn" href="https://quantumperformance.vercel.app/" target="_blank" rel="noopener" aria-label="Abrir el sitio de Quantum Performance">Abrir el sitio</a><a class="link" href="https://wa.me/526183259452?text=Hola%2C%20me%20interesa%20una%20p%C3%A1gina%20con%20citas%20como%20la%20de%20Quantum%20Performance" target="_blank" rel="noopener">Quiero algo así</a></p>
+  </section>
+
+  <section class="capi pro alt" id="demos" data-n="Demos" aria-labelledby="h-demos">
+    <div class="wrap">
+      <p class="eti">Demos por giro</p>
+      <h2 id="h-demos">Así se vería<br />tu negocio.</h2>
+      <p class="cuerpo">Negocios de ejemplo, con productos y precios de muestra, para que veas <b>cómo funciona cada solución en tu giro</b>.</p>
+      <ul class="demos">
+        <li><a href="https://casa-manana.vercel.app/" target="_blank" rel="noopener"><div class="duo"><div class="web"><img src="assets/proyectos/manana-d.webp" alt="Demo de Casa Mañana en computadora" width="1600" height="1000" loading="lazy" decoding="async" /></div><div class="phone"><div class="screen"><img src="assets/proyectos/manana-m.webp" alt="Demo de Casa Mañana en el celular" width="640" height="1385" loading="lazy" decoding="async" /></div></div></div><h3>Casa Mañana</h3><p>Desayunos y brunch con menú en línea, pedidos y reservación de mesa.</p><span class="link">Probar la demo</span></a></li>
+        <li><a href="https://cafe-beta-nine.vercel.app/" target="_blank" rel="noopener"><div class="duo"><div class="web"><img src="assets/proyectos/origen-d.webp" alt="Demo de Café Origen en computadora" width="1600" height="1000" loading="lazy" decoding="async" /></div><div class="phone"><div class="screen"><img src="assets/proyectos/origen-m.webp" alt="Demo de Café Origen en el celular" width="640" height="1385" loading="lazy" decoding="async" /></div></div></div><h3>Café Origen</h3><p>Pide desde tu mesa, recoge en tienda, reserva y acumula puntos.</p><span class="link">Probar la demo</span></a></li>
+      </ul>
+    </div>
+    <ul class="tiles">
+      <li><img src="assets/proyectos/manana-menu.webp" alt="" width="600" height="831" loading="lazy" decoding="async" /><p><b>Menú en línea.</b> Los platillos por categoría, con precio.</p></li>
+      <li><img src="assets/proyectos/manana-reserva.webp" alt="" width="600" height="831" loading="lazy" decoding="async" /><p><b>Reservaciones.</b> Apartan su mesa desde el celular.</p></li>
+      <li><img src="assets/proyectos/origen-mesa.webp" alt="" width="600" height="831" loading="lazy" decoding="async" /><p><b>Pedido desde la mesa.</b> Escanean el código y el número de mesa se detecta solo.</p></li>
+      <li><img src="assets/proyectos/origen-puntos.webp" alt="" width="600" height="831" loading="lazy" decoding="async" /><p><b>Puntos.</b> Cada compra suma para una recompensa.</p></li>
+    </ul>
+  </section>
+
+  <section class="sec fin" id="contacto">
+    <div class="wrap">
+      <h2>¿El siguiente es el tuyo?</h2>
+      <p class="acts"><a class="btn" href="https://wa.me/526183259452?text=Hola%20Axionix%2C%20tengo%20un%20proyecto" target="_blank" rel="noopener">Escribir por WhatsApp</a><a class="link" href="Paquetes.html">Ver paquetes</a></p>
+    </div>
+  </section>
+</main>
+
+<footer class="pie">
+  <div class="wrap">
+    <p>Axionix, Durango, México</p>
+    <nav aria-label="Pie de página"><a href="POS.html">Punto de venta</a><a href="FlowMind.html">FlowMind</a><a href="Energy.html">Energy</a><a href="Proyectos.html">Proyectos</a><a href="mailto:axionix.mx@gmail.com">axionix.mx@gmail.com</a></nav>
+  </div>
+</footer>
+
+<script src="nav.js" defer></script>
+<script src="proyectos.js" defer></script>
 </body>
 </html>
