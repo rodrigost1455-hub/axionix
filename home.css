@@ -173,7 +173,7 @@ h3 { font-size: var(--t3); line-height: 1.2; letter-spacing: -.02em; font-weight
   .nav nav { position: fixed; inset: var(--nav) 0 auto; height: calc(100vh - var(--nav)); height: calc(100dvh - var(--nav)); flex-direction: column; align-items: flex-start; gap: 4px; padding: 20px 22px; background: var(--bg); visibility: hidden; opacity: 0; transition: opacity .25s, visibility .25s; }
   .nav.open nav { visibility: visible; opacity: 1; }
   .nav.open { background: var(--bg); -webkit-backdrop-filter: none; backdrop-filter: none; }
-  .nav:not(.open) { -webkit-backdrop-filter: none; backdrop-filter: none; background: rgba(5,7,13,.93); }  /* sin filtro: así el panel fijo mide la pantalla y no la barra */
+  .nav:not(.open) { -webkit-backdrop-filter: none; backdrop-filter: none; background: var(--bg); }  /* sin filtro: así el panel fijo mide la pantalla y no la barra */
   .nav nav a { font-size: 28px; font-weight: 600; letter-spacing: -.03em; min-height: 56px; color: var(--text); }
   .nav nav .nav-wa { margin-top: 18px; min-height: 48px; padding: 0 26px; font-size: var(--t4); letter-spacing: -.01em; }
 

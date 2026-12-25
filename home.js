@@ -1,4 +1,4 @@
-/* AXIONIX · Inicio: menú y capítulos ligados al scroll (sin librerías) */
+/* AXIONIX · Inicio: capítulos ligados al scroll (sin librerías). El menú está en nav.js */
 (function () {
   'use strict';
   var $ = function (s, r) { return (r || document).querySelector(s); };
@@ -10,17 +10,6 @@
   var out = function (x) { return 1 - Math.pow(1 - x, 3); };
   var reduced = matchMedia('(prefers-reduced-motion: reduce)').matches;
   var narrow = matchMedia('(max-width: 860px)');
-
-  /* ---- menú del celular ---- */
-  var nav = $('#nav'), burger = $('.burger');
-  function menu(open) {
-    nav.classList.toggle('open', open); burger.setAttribute('aria-expanded', open);
-    document.body.style.overflow = open ? 'hidden' : '';
-  }
-  burger.addEventListener('click', function () { menu(!nav.classList.contains('open')); });
-  $('#menu').addEventListener('click', function (e) { if (e.target.closest('a')) menu(false); });
-  addEventListener('keydown', function (e) { if (e.key === 'Escape' && nav.classList.contains('open')) { menu(false); burger.focus(); } });
-  narrow.addEventListener('change', function () { menu(false); });
 
   /* ---- capítulo 1: el chat se escribe conforme bajas ---- */
   var waPhone = $('#wa-phone'), msgs = $$('.m');
