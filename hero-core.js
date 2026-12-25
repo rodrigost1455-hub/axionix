@@ -6,7 +6,9 @@
 
    Stack: Three.js (WebGL) · GSAP · ScrollTrigger — cargados bajo demanda desde
    unpkg con SRI, solo después del primer pintado. Sin videos ni APIs de pago.
-   Marcado: Hero() en app.jsx · estilos: hero.css
+   Marcado: index.html · estilos: home.css
+   Con data-simple en #hero (inicio actual): sin tarjetas ni recorrido; la esfera
+   se arma sola al cargar y el scroll entra en ella.
    ========================================================================== */
 (function () {
   'use strict';
@@ -77,7 +79,8 @@
       var anchor = root.querySelector('.hx-anchor');
       var copy = root.querySelector('.hx-copy');
       var cardEls = [].slice.call(root.querySelectorAll('.hx-card'));
-      if (!fxHost || !anchor || !cardEls.length) { fallback(); return; }
+      var simple = root.hasAttribute('data-simple');
+      if (!fxHost || !anchor || (!cardEls.length && !simple)) { fallback(); return; }
 
       var canvas = document.createElement('canvas');
       var renderer;
@@ -430,7 +433,7 @@
         world.position.x = cx - W / 2;
         var lw = R * 0.92; logo.scale.set(lw, lw / logoAspect, 1); logo.position.set(0, R * 0.02, 1);
         logoGlow.scale.set(R * 1.15, R * 1.15, 1);
-        halo.scale.set(R * 5.2, R * 5.2, 1);
+        halo.scale.setScalar(R * (simple ? 4 : 5.2));
         backing.scale.set(R * 2.2, R * 2.2, 1);
         ringMats.forEach(function (m, ri) { m.uniforms.uRad.value = R * RING[ri].r * rx; });
         var k = Math.round(cx) + ',' + Math.round(cy);
@@ -439,7 +442,7 @@
       var lastVW = 0, lastVH = 0, panelH = [], sheetKey = -9;
       function layout() {
         small = mqStack.matches;
-        var stackTour = small && !!scrolly;
+        var stackTour = small && !!scrolly && !simple;
         root.classList.toggle('is-stack', stackTour);
         var rr = root.getBoundingClientRect(), ar = anchor.getBoundingClientRect();
         W = Math.max(1, rr.width); H = Math.max(1, rr.height);
@@ -478,6 +481,7 @@
           var halfAvail2 = Math.min(W - cx - 10, ar.width / 2 + (small ? 0 : 90));
           var Rpx = small ? Math.min(ar.width * .31, ar.height * .27)
                           : Math.min(ar.height * .31, (halfAvail2 - hw * .85) / 2.1);
+          if (simple) Rpx = Math.min(ar.height * .4, ar.width * .3);
           var Rv = Math.max(70, Rpx);
           rx = Math.max(.6, Math.min(1, (halfAvail2 - hw * .85) / (Rv * 2.1)));
           xsq = 1; if (small) { xsq = Math.max(.5, Math.min(1, (halfAvail2 - hw * .85) / (Rv * 2.1))); rx = 1; }
@@ -520,7 +524,7 @@
                      gira al frente y se presenta a la izquierda; el núcleo toma su color
            90–96 %   "Todo conectado": los servicios orbitan juntos
            96–100 %  salida hacia la sección de servicios */
-      root.classList.add('is-live', 'is-tour');
+      root.classList.add('is-live'); if (!simple) root.classList.add('is-tour');
       var track = root.parentElement && root.parentElement.classList.contains('hx-track') ? root.parentElement : null;
       var hint = root.querySelector('.hx-scroll');
       var panels = [].slice.call(root.querySelectorAll('.hx-svc'));
@@ -535,6 +539,7 @@
         var vh = window.innerHeight;
         track.classList.add('is-scrolly');
         var hh = root.offsetHeight;
+        if (simple) { dist = Math.max(1, track.offsetHeight - hh); return; }   // el alto lo fija el CSS: no brinca al cargar
         stickyTop = Math.min(0, vh - hh);                 // si el hero es más alto que la pantalla, se fija por abajo
         dist = Math.round(vh * (small ? .42 : (coarse ? .5 : .62)) * (CN + 2));
         root.style.setProperty('--hx-top', stickyTop + 'px');
@@ -545,12 +550,18 @@
           .to(state, { part: 1, duration: 1.2, ease: 'power1.out' }, 0)
           .to(state, { floor: 1, duration: 2.4, ease: 'power1.out' }, .3)
           .to(state, { form: .1, duration: 1.4, ease: 'power2.out' }, .2);   // la nube "respira" hacia el centro
+        if (simple) gsap.timeline({ delay: .1 })                             // se arma sola, una vez, al cargar
+          .to(state, { form: 1, duration: 2.6, ease: 'power2.inOut', overwrite: 'auto' }, .2)
+          .to(state, { logo: 1, duration: 1.1, ease: 'power2.out' }, 1.7)
+          .to(state, { net: 1, duration: 1.2, ease: 'power1.out' }, 1.9)
+          .to(state, { rings: 1, duration: 1.6, ease: 'power2.inOut' }, 1.9)
+          .to(state, { link: 1, duration: .8 }, 2.8);
         measureTrack();
         ScrollTrigger.config({ ignoreMobileResize: true });       // la barra del navegador móvil no recalcula todo
         var SNAPS = [0];
         for (var si = 0; si < CN; si++) SNAPS.push(C0 + (si + .5) * SPAN);
         SNAPS.push((FINAL0 + FINAL1) / 2, 1);
-        var useSnap = coarse || small;
+        var useSnap = (coarse || small) && !simple;
         stI = ScrollTrigger.create({
           trigger: track, invalidateOnRefresh: true,
           start: function () { return 'top ' + stickyTop + 'px'; },
@@ -582,8 +593,16 @@
       var BASE_TINT = [.231, .51, .965], tint = BASE_TINT.slice(), tintCss = '';
       var lastActive = -2, panelCache = [];
 
+      function storySimple(p) {
+        state.formS = state.form; state.logoS = state.logo; state.netS = state.net; state.ringsS = state.rings; state.linkS = state.link;
+        state.exit = seg(p, .08, 1);
+        var cf = 1 - seg(p, .1, .5);
+        if (copy) { copy.style.opacity = cf.toFixed(3); copy.style.transform = 'translateY(' + ((1 - cf) * -48).toFixed(1) + 'px)'; copy.style.pointerEvents = cf > .5 ? '' : 'none'; }
+      }
+
       function story(dt) {
         var p = state.p;
+        if (simple) { storySimple(p); return; }
         // núcleo
         state.formS = Math.max(state.form, easeIO(seg(p, 0, .08)));
         state.logoS = Math.max(state.logo, seg(p, .03, .08));
@@ -684,8 +703,8 @@
         var tx = reduced ? 0 : (coarse ? Math.cos(state.time * .27) * .04 : state.my * .16);
         world.rotation.y = smooth(world.rotation.y, ty, 1 - Math.pow(.02, dt));
         world.rotation.x = smooth(world.rotation.x, tx, 1 - Math.pow(.02, dt));
-        world.position.y = -(layoutInfo.cy - H / 2) + s * H * .13;
-        var ws = 1 + sx * .28; world.scale.setScalar(ws);
+        world.position.y = -(layoutInfo.cy - H / 2) - (simple ? s * (H / 2 - layoutInfo.cy) : -s * H * .13);
+        var ws = 1 + (simple ? sx * sx * 1.9 : sx * .28); world.scale.setScalar(ws);
         world.updateMatrixWorld(true);
 
         // giro del núcleo
@@ -700,10 +719,10 @@
         lMat.uniforms.uNet.value = state.netS; lMat.uniforms.uLink.value = state.linkS; lMat.uniforms.uAlpha.value = fade;
         ringMats.forEach(function (m) { m.uniforms.uRing.value = state.ringsS; m.uniforms.uAlpha.value = fade; });
         bMat.uniforms.uLink.value = state.linkS; bMat.uniforms.uAlpha.value = fade;
-        fMat.uniforms.uFloor.value = state.floor; fMat.uniforms.uAlpha.value = 1 - sx * .6;
+        fMat.uniforms.uFloor.value = simple ? 0 : state.floor; fMat.uniforms.uAlpha.value = 1 - sx * .6;
         var lo = state.logoS * (1 - sx * 1.3); lo = lo < 0 ? 0 : lo;
         logoMat.opacity = lo; backing.material.opacity = state.logoS * .95 * fade;
-        halo.material.opacity = state.part * (.55 + .45 * state.formS) * fade;
+        halo.material.opacity = state.part * (.55 + .45 * state.formS) * fade * (simple ? .45 : 1);
         logoGlow.material.opacity = lo * (.55 + .25 * Math.sin(state.time * 1.7));
         var lsc = (.86 + .14 * state.logoS) * (1 + Math.sin(state.time * 1.7) * .012);
         var lw = R * .92 * lsc; logo.scale.set(lw, lw / logoAspect, 1);

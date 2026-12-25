@@ -258,7 +258,7 @@ function Projects() {
               { k: 'Deploy', v: 'Vercel' },
               { k: 'Modalidad', v: 'Compromiso directo' },
             ]}
-            href="https://la-curva-prototipo.vercel.app/"
+            href="https://la-curva-sistema.vercel.app/"
             visual={<TractoVisual />}
           />
           <ProjectCard

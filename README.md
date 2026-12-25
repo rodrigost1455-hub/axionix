@@ -28,13 +28,13 @@ axionix/
 
 ├── Energy.html         # Axionix Energy — paneles solares (instalación, reparación, mantenimiento)
 
-├── app.jsx             # Componente principal / app React
+├── home.css / home.js  # Estilos y animaciones por scroll del inicio
+
+├── hero-core.js        # Esfera 3D del inicio (Three.js)
 
 ├── pos.jsx             # Componente de la división POS
 
 ├── proyectos.jsx       # Componente de proyectos y portafolio
-
-├── tweaks-panel.jsx    # Panel de configuración / tweaks
 
 ├── assets/             # Imágenes, íconos y recursos estáticos
 
