@@ -102,7 +102,7 @@ h3 { font-size: var(--t3); line-height: 1.2; letter-spacing: -.02em; font-weight
 @keyframes tecla { 0%, 60%, 100% { transform: none; opacity: .5; } 30% { transform: translateY(-.32em); opacity: 1; } }
 
 /* tarjeta NFC */
-.ch-nfc { --len: 330vh; }
+.ch-nfc { --len: 220vh; }
 .film { position: absolute; inset: 0; }
 .film img, .film canvas { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
 .film::before, .film::after { content: ""; position: absolute; inset: 0; z-index: 1; pointer-events: none; }

@@ -64,7 +64,7 @@
   function nfc(p) {
     var w = film.clientWidth, h = film.clientHeight, dpr = Math.min(devicePixelRatio || 1, 1.5);
     var last = narrow.matches ? 40 : N - 1;
-    var want = Math.round(io(seg(p, 0, .56)) * .35 * last + seg(p, 0, .56) * .65 * last), i = nearest(want);
+    var want = Math.round(io(seg(p, 0, .44)) * .35 * last + seg(p, 0, .44) * .65 * last), i = nearest(want);
     var pw = Math.round(w * dpr), ph = Math.round(h * dpr);
     if (cv.width !== pw || cv.height !== ph) { cv.width = pw; cv.height = ph; drawn = -1; }
     if (i >= 0 && i !== drawn) {
@@ -72,17 +72,17 @@
     }
     var fr = want / (N - 1), card = place(w, h, mix(.602, .527, fr), mix(.73, .65, fr));
     tap.style.left = card.px + 'px'; tap.style.top = card.py + 'px';
-    var t = seg(p, .54, .74);
+    var t = seg(p, .4, .62);
     tap.style.opacity = t > 0 && t < 1 ? 1 : 0;
     rings.forEach(function (r, k) {
       var q = seg(t, k * .16, .68 + k * .16);
       r.style.transform = 'scale(' + mix(.15, narrow.matches ? 1.1 : 1.9, out(q)).toFixed(3) + ')'; r.style.opacity = (q > 0 ? (1 - q) * .9 : 0).toFixed(3);
     });
-    var a = 1 - seg(p, .36, .46), b = seg(p, .5, .6), up = out(seg(p, .58, .78));
+    var a = 1 - seg(p, .24, .33), b = seg(p, .35, .45), up = out(seg(p, .42, .64));
     A.style.opacity = a; A.style.transform = 'translateY(' + ((1 - a) * -24).toFixed(1) + 'px)';
     B.forEach(function (el) { el.style.opacity = b; el.style.transform = 'translateY(' + ((1 - b) * 24).toFixed(1) + 'px)'; el.style.visibility = b > .02 ? '' : 'hidden'; });
     nfcPhone.style.transform = 'translateY(' + mix(120, 0, up).toFixed(2) + 'vh) rotate(' + mix(14, 0, up).toFixed(2) + 'deg)';
-    var o = io(seg(p, .67, .82));
+    var o = io(seg(p, .52, .72));
     nfcImg.style.clipPath = 'circle(' + (o * 140).toFixed(1) + '% at 50% 100%)';
   }
 
