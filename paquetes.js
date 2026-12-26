@@ -223,8 +223,7 @@
     $('pk-n').textContent = $('bar-n').textContent = p.n; $('pk-t').innerHTML = br(c.h); $('pk-s').textContent = p.tag;
     each(document.querySelectorAll('[data-wa]'), function (a) { a.href = WA + encodeURIComponent('Hola, me interesa el paquete ' + p.wa); });
     $('pk-mod').href = '#arma=' + p.inc.map(function (x) { return x[0]; }).join(',');
-    var ph = '<img class="fondo" src="assets/inicio/giro-' + p.id + '.webp" alt="">';
-    $('set').innerHTML = ph + '<div class="grp">' + (c.set[0] === 'web' && W[p.id] ? '<div class="shot">' + W[p.id]() + '</div>' : dev(c.set[0], p)) + dev(c.set[1], p) + dev(c.set[2], p) + '</div>';
+    $('set').innerHTML = '<div class="grp">' + (c.set[0] === 'web' && W[p.id] ? '<div class="shot">' + W[p.id]() + '</div>' : dev(c.set[0], p)) + dev(c.set[1], p) + dev(c.set[2], p) + '</div>';
     cards.innerHTML = c.hi.map(function (x) { return '<li' + (x[0][1] === ':' ? ' class="ct"' : '') + '><p>' + x[1] + '</p><div aria-hidden="true">' + dev(x[0], p) + '</div></li>'; }).join('');
     dots.innerHTML = c.hi.map(function (x, i) { return '<button type="button" aria-label="Destacado ' + (i + 1) + ' de ' + c.hi.length + '"></button>'; }).join('');
     cards.scrollLeft = 0; mark();
